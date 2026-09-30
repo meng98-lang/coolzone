@@ -191,11 +191,12 @@ function SquareCardModal({
         </div>
 
         {/* Square card field */}
-        <div className="rounded-xl bg-white/[.04] border border-white/10 p-3 min-h-[56px]">
-          {loadingSdk ? (
-            <div className="flex items-center justify-center h-8 text-sm text-gray-400">Loading secure payment…</div>
-          ) : (
-            <div id="card-container" />
+        <div className="relative rounded-xl bg-white/[.04] border border-white/10 p-3 min-h-[56px]">
+          <div id="card-container" />
+          {loadingSdk && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-[#14161c] text-sm text-gray-400">
+              Loading secure payment…
+            </div>
           )}
         </div>
 
