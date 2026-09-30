@@ -86,22 +86,39 @@ function SquareCardModal({
 }) {
   const [card, setCard] = useState<CardInstance | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [loadingSdk, setLoadingSdk] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let destroyed = false;
     const init = async () => {
-      // 等待 Square SDK 脚本加载
-      let tries = 0;
-      while (!window.Square && tries < 50) {
-        await new Promise((r) => setTimeout(r, 100));
-        tries++;
+      try {
+        // 等待 Square SDK 脚本加载（最长 15 秒）
+        let tries = 0;
+        while (!window.Square && tries < 150) {
+          await new Promise((r) => setTimeout(r, 100));
+          tries++;
+        }
+        if (destroyed) return;
+        if (!window.Square) {
+          setError('Square SDK failed to load from web.squarecdn.com. Please check your network and refresh.');
+          setLoadingSdk(false);
+          return;
+        }
+        const payments = await window.Square.payments(applicationId, locationId || undefined);
+        const cardInstance = await payments.card();
+        await cardInstance.attach('#card-container');
+        if (!destroyed) {
+          setCard(cardInstance);
+          setError('');
+        }
+      } catch (e) {
+        if (!destroyed) {
+          setError(e instanceof Error ? e.message : 'Failed to initialize card form.');
+        }
+      } finally {
+        if (!destroyed) setLoadingSdk(false);
       }
-      if (!window.Square || destroyed) return;
-      const payments = await window.Square.payments(applicationId, locationId || undefined);
-      const cardInstance = await payments.card();
-      await cardInstance.attach('#card-container');
-      if (!destroyed) setCard(cardInstance);
     };
     init();
     return () => {
@@ -162,7 +179,13 @@ function SquareCardModal({
         </div>
 
         {/* Square card field */}
-        <div id="card-container" className="rounded-xl bg-white/[.04] border border-white/10 p-3 min-h-[56px]" />
+        <div className="rounded-xl bg-white/[.04] border border-white/10 p-3 min-h-[56px]">
+          {loadingSdk ? (
+            <div className="flex items-center justify-center h-8 text-sm text-gray-400">Loading secure payment…</div>
+          ) : (
+            <div id="card-container" />
+          )}
+        </div>
 
         {error && (
           <div className="mt-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm p-3">
