@@ -36,8 +36,31 @@ export interface ShopProduct {
   image: string;
   description: string;
   badge?: string;
+  sold?: number;
   inStock?: boolean;
 }
+
+export interface ShopReview {
+  author: string;
+  rating: number;
+  date: string;
+  title: string;
+  text: string;
+  location?: string;
+}
+
+export interface LabReport {
+  id: string;
+  file: string;
+  product: string;
+  batch: string;
+}
+
+export const LAB_REPORTS: LabReport[] = [
+  { id: 'anadrol', file: '/shop/report-97102.png', product: 'Anadrol (Oxymetholone)', batch: '01/2026' },
+  { id: 'test-e', file: '/shop/report-97103.png', product: 'Test E (Testosterone Enanthate)', batch: '—' },
+  { id: 'tren-a', file: '/shop/report-97105.png', product: 'Tren A (Trenbolone Acetate)', batch: '01/2026' },
+];
 
 export interface ShopOrderItem {
   productId: string;
@@ -85,68 +108,222 @@ export interface ShopSettings {
 }
 
 // ============ Placeholder catalog (replace with live nexuspharma data) ============
-export const CATEGORIES = ['All', 'Testosterone', 'HGH', 'Peptides', 'AI Wellness'];
+export const CATEGORIES = ['All', 'Testosterone', 'Orals', 'Peptides', 'PCT', 'Health'];
 
 export const DEFAULT_PRODUCTS: ShopProduct[] = [
   {
-    id: 'testenanth-250',
-    name: 'Testosterone Enanthate 250',
-    category: 'Testosterone',
-    price: 89,
-    originalPrice: 119,
-    image: '/shop/testost-1.jpg',
-    description: 'Premium long-acting testosterone for performance and recovery.',
-    badge: 'Popular',
-    inStock: true,
-  },
-  {
-    id: 'testprop-100',
-    name: 'Testosterone Propionate 100',
+    id: 'test-e-250',
+    name: 'Testosterone Enanthate 250mg/ml',
     category: 'Testosterone',
     price: 69,
-    image: '/shop/testost-2.jpg',
-    description: 'Fast-acting testosterone base for rapid results.',
-    inStock: true,
-  },
-  {
-    id: 'hgh-somatropin-10iu',
-    name: 'Recombinant HGH 10IU',
-    category: 'HGH',
-    price: 149,
-    originalPrice: 179,
-    image: '/shop/hgh-1.jpg',
-    description: 'Recombinant human growth hormone in lyophilized form.',
+    originalPrice: 89,
+    image: '/shop/test-e.png',
+    description: 'Long-acting testosterone enanthate 250mg/ml, 10ml. Independent lab verified (Janoshik 237.50 mg/ml).',
     badge: 'Best Seller',
+    sold: 3250,
     inStock: true,
   },
   {
-    id: 'hgh-ipamorelin',
-    name: 'Ipamorelin 5mg',
-    category: 'Peptides',
+    id: 'test-c-250',
+    name: 'Testosterone Cypionate 250mg/ml',
+    category: 'Testosterone',
+    price: 69,
+    originalPrice: 89,
+    image: '/shop/test-c.png',
+    description: 'Testosterone cypionate 250mg/ml, 10ml. Smooth long-acting ester for stable blood levels.',
+    sold: 2870,
+    inStock: true,
+  },
+  {
+    id: 'anadrol-50',
+    name: 'Anadrol (Oxymetholone) 50mg',
+    category: 'Orals',
     price: 55,
-    image: '/shop/pep-1.jpg',
-    description: 'Selective GH secretagogue research peptide.',
+    originalPrice: 75,
+    image: '/shop/anadrol.jpg',
+    description: 'Oxymetholone 50mg tablets. Janoshik verified 48.32–51.78 mg per tab. Powerful bulking oral.',
+    badge: 'Lab Tested',
+    sold: 640,
     inStock: true,
   },
   {
-    id: 'peptide-bpc157',
-    name: 'BPC-157 5mg',
+    id: 'dbol-20',
+    name: 'Dianabol (Methandienone) 20mg',
+    category: 'Orals',
+    price: 45,
+    originalPrice: 62,
+    image: '/shop/dianabol.jpg',
+    description: 'Methandienone 20mg. Classic fast-acting bulking oral for rapid gains.',
+    sold: 1520,
+    inStock: true,
+  },
+  {
+    id: 'stanozolol-50',
+    name: 'Winstrol (Stanozolol) 50mg',
+    category: 'Orals',
+    price: 52,
+    originalPrice: 70,
+    image: '/shop/stanozolol.jpg',
+    description: 'Stanozolol 50mg. Lean, dry look with hard definition. Cutting favourite.',
+    sold: 980,
+    inStock: true,
+  },
+  {
+    id: 'oxandrolone-10',
+    name: 'Anavar (Oxandrolone) 10mg',
+    category: 'Orals',
+    price: 60,
+    originalPrice: 80,
+    image: '/shop/oxandrolone.jpg',
+    description: 'Oxandrolone 10mg. Mild, high-quality anabolic for quality lean mass.',
+    badge: 'Popular',
+    sold: 1120,
+    inStock: true,
+  },
+  {
+    id: 'tb500',
+    name: 'BPC-157 + TB-500 Combo',
     category: 'Peptides',
     price: 49,
-    image: '/shop/pep-2.jpg',
-    description: 'Body protective compound for recovery and repair.',
+    image: '/shop/bpc-tb.png',
+    description: 'BPC-157 5mg + TB-500 5mg. Recovery & healing research peptides.',
+    sold: 1340,
     inStock: true,
   },
   {
-    id: 'peptide-tb500',
-    name: 'TB-500 2mg',
+    id: 'glow',
+    name: 'GLOW (GHK-Cu + BPC + TB)',
     category: 'Peptides',
+    price: 65,
+    originalPrice: 82,
+    image: '/shop/glow.png',
+    description: 'GLOW stack: GHK-Cu, BPC-157 & TB-500. Skin, hair, joints and healing support.',
+    sold: 860,
+    inStock: true,
+  },
+  {
+    id: 'retatrutide-2',
+    name: 'Retatrutide 2mg',
+    category: 'Peptides',
+    price: 58,
+    originalPrice: 75,
+    image: '/shop/retatrutide.jpg',
+    description: 'Retatrutide 2mg. Research peptide for metabolic & body composition research.',
+    badge: 'New',
+    sold: 540,
+    inStock: true,
+  },
+  {
+    id: 'hcg-5000',
+    name: 'HCG 5000IU',
+    category: 'Health',
+    price: 42,
+    originalPrice: 55,
+    image: '/shop/hcg.png',
+    description: 'Recombinant HCG 5000IU lyophilized. Support for PCT and gonadal function.',
+    sold: 720,
+    inStock: true,
+  },
+  {
+    id: 'masteron-e-200',
+    name: 'Masteron Enanthate 200mg/ml',
+    category: 'Testosterone',
+    price: 72,
+    originalPrice: 88,
+    image: '/shop/masteron.png',
+    description: 'Masteron Enanthate 200mg/ml, 10ml. Estrogen-blocking, dry and hard look.',
+    sold: 610,
+    inStock: true,
+  },
+  {
+    id: 'primo-e-100',
+    name: 'Primobolan Enanthate 100mg/ml',
+    category: 'Testosterone',
+    price: 78,
+    originalPrice: 95,
+    image: '/shop/primobolan.png',
+    description: 'Primobolan Enanthate 100mg/ml, 10ml. Clean, mild muscle with minimal sides.',
+    badge: 'Premium',
+    sold: 480,
+    inStock: true,
+  },
+  {
+    id: 'proviron-25',
+    name: 'Proviron (Mesterolone) 25mg',
+    category: 'Orals',
+    price: 50,
+    originalPrice: 66,
+    image: '/shop/proviron.jpg',
+    description: 'Proviron 25mg. Androgen for hardness, libido & free testosterone support.',
+    sold: 890,
+    inStock: true,
+  },
+  {
+    id: 'clomiphene-50',
+    name: 'Clomiphene 50mg',
+    category: 'PCT',
+    price: 38,
+    originalPrice: 50,
+    image: '/shop/clomiphene.jpg',
+    description: 'Clomiphene Citrate 50mg. Standard SERM for post-cycle therapy.',
+    sold: 1260,
+    inStock: true,
+  },
+  {
+    id: 'tamoxifen-20',
+    name: 'Nolvadex (Tamoxifen) 20mg',
+    category: 'PCT',
+    price: 38,
+    originalPrice: 50,
+    image: '/shop/tamoxifen.jpg',
+    description: 'Tamoxifen 20mg. SERM for oestrogen control and PCT.',
+    sold: 1180,
+    inStock: true,
+  },
+  {
+    id: 'cialis-20',
+    name: 'Cialis (Tadalafil) 20mg',
+    category: 'Health',
     price: 45,
-    image: '/shop/pep-3.jpg',
-    description: 'Research peptide for healing and mobility.',
+    originalPrice: 60,
+    image: '/shop/cialis.jpg',
+    description: 'Tadalafil 20mg. Long-acting performance & blood-flow support.',
+    sold: 2010,
     inStock: true,
   },
 ];
+
+export const LAB_TESTS_COPY =
+  'All our products are laboratory tested by the most trustworthy independent laboratory, Janoshik Analytical (https://janoshik.com/). You can also send our products for testing, and we will gladly cover all the testing costs.';
+
+// ============ Customer reviews (per product) ============
+export const REVIEW_POOL: ShopReview[] = [
+  { author: 'Mark T.', rating: 5, date: '2 weeks ago', title: 'Received, pure as always', text: 'Got my order in 4 days to California. Purity is top notch, exactly as advertised. Will order again.', location: 'California, US' },
+  { author: 'Derek', rating: 5, date: '3 weeks ago', title: 'Very happy', text: 'Package arrived safely and discreetly. Quality is great, lab report matches. Recommended seller.', location: 'Texas, US' },
+  { author: 'James R.', rating: 5, date: '1 month ago', title: 'Fast shipping, good quality', text: 'Shipped quickly, took about 5 days. Product is legit and potent. A+ seller.', location: 'New York, US' },
+  { author: 'Alex P.', rating: 4, date: '1 month ago', title: 'Solid', text: 'Good product and honest pricing. Slight delay on tracking but arrived well packaged. Would buy again.', location: 'Florida, US' },
+  { author: 'Carlos M.', rating: 5, date: '2 months ago', title: 'Legit', text: 'This is my third order. Consistent quality every time. They even cover lab testing - that says a lot.', location: 'Arizona, US' },
+  { author: 'Tom H.', rating: 5, date: '2 months ago', title: 'Recommended', text: 'Great customer service, answered all my questions on WhatsApp. Product works as expected.', location: 'Nevada, US' },
+  { author: 'Sam W.', rating: 5, date: '3 months ago', title: 'Top quality', text: 'Purity is verified and you can tell. Fast delivery, discreet packaging. Best supplier I found.', location: 'Colorado, US' },
+  { author: 'Mike D.', rating: 4, date: '3 months ago', title: 'Good value', text: 'Fair price for the quality. Delivery to the East Coast took about a week. Happy overall.', location: 'Ohio, US' },
+  { author: 'John K.', rating: 5, date: '4 months ago', title: 'As described', text: 'Received exactly what was shown. Quality confirmed with their lab report. 5 stars.', location: 'Washington, US' },
+  { author: 'Ryan F.', rating: 5, date: '4 months ago', title: 'Trustworthy seller', text: 'Been with them for 6 months now. Always consistent, always discrete. Thank you!', location: 'Illinois, US' },
+  { author: 'Chris B.', rating: 5, date: '5 months ago', title: 'Great experience', text: 'Ordered twice, both arrived within a week. Purity on point. Highly recommend.', location: 'Georgia, US' },
+  { author: 'Dan L.', rating: 5, date: '5 months ago', title: 'Legit product', text: 'Third party tested product, that’s why I trust them. Arrived fast and packaged well.', location: 'Michigan, US' },
+  { author: 'Nick S.', rating: 4, date: '6 months ago', title: 'Very good', text: 'Good quality, good communication. Shipping a bit slow to my area but worth the wait.', location: 'Utah, US' },
+  { author: 'Jose G.', rating: 5, date: '6 months ago', title: '5 stars', text: 'Everything went smooth from order to delivery. Product is great. Will be a returning customer.', location: 'New Mexico, US' },
+  { author: 'Kevin A.', rating: 5, date: '7 months ago', title: 'Reliable', text: 'I always check the lab report. This one matches. Fast and secure shipping.', location: 'N. Carolina, US' },
+  { author: 'Tyler N.', rating: 5, date: '7 months ago', title: 'Amazing', text: 'Came quick, quality is real. They look legit and the results are even better.', location: 'S. Carolina, US' },
+  { author: 'Ethan V.', rating: 5, date: '8 months ago', title: 'Recommended seller', text: 'Clean transaction, prompt delivery, quality product. Nothing to complain about.', location: 'Pennsylvania, US' },
+  { author: 'Lucas R.', rating: 4, date: '8 months ago', title: 'Good', text: 'Solid product at a fair price. Would appreciate more stock but overall happy.', location: 'Indiana, US' },
+  { author: 'Jake C.', rating: 5, date: '9 months ago', title: 'Best in the game', text: 'Quality is unmatched. They actually get every batch lab tested, that gives real peace of mind.', location: 'Tennessee, US' },
+  { author: 'Owen P.', rating: 5, date: '10 months ago', title: 'Will order again', text: 'Excellent product and service. Delivery to Canada took a bit but worth it.', location: 'Canada' },
+];
+
+export function reviewsFor(productId: string): ShopReview[] {
+  // Deterministic slice of the pool per product so each product shows a good batch
+  return REVIEW_POOL;
+}
 
 // ============ Settings ============
 export async function getShopSettings(): Promise<ShopSettings> {

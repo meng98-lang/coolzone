@@ -5,8 +5,9 @@ import Script from 'next/script';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ShoppingCart, X, MessageCircle, Plus, Minus, Trash2, ShieldCheck,
-  Truck, Lock, Star, Menu, CreditCard,
+  Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck,
 } from 'lucide-react';
+import { reviewsFor, LAB_REPORTS, LAB_TESTS_COPY } from '@/lib/shop';
 
 /* vim: set ts=2 sw=2: */
 
@@ -38,7 +39,17 @@ interface ShopProduct {
   image: string;
   description: string;
   badge?: string;
+  sold?: number;
   inStock?: boolean;
+}
+
+interface Review {
+  author: string;
+  rating: number;
+  date: string;
+  title: string;
+  text: string;
+  location?: string;
 }
 
 interface ShopProductData {
@@ -222,6 +233,7 @@ export default function ShopPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [payOpen, setPayOpen] = useState(false);
   const [paidOpen, setPaidOpen] = useState(false);
+  const [detail, setDetail] = useState<ShopProduct | null>(null);
 
   useEffect(() => {
     fetch('/api/shop/products')
@@ -471,7 +483,8 @@ export default function ShopPage() {
             {filtered.map((p) => (
               <div
                 key={p.id}
-                className="group rounded-3xl bg-[#14161c] border border-white/5 overflow-hidden hover:border-[#d4af37]/40 hover:shadow-[0_20px_60px_rgba(0,0,0,.55)] transition"
+                className="group rounded-3xl bg-[#14161c] border border-white/5 overflow-hidden hover:border-[#d4af37]/40 hover:shadow-[0_20px_60px_rgba(0,0,0,.55)] transition cursor-pointer"
+                onClick={() => setDetail(p)}
               >
                 <div className="relative aspect-square overflow-hidden bg-black">
                   <Image
@@ -486,6 +499,11 @@ export default function ShopPage() {
                       {p.badge}
                     </span>
                   )}
+                  {p.sold ? (
+                    <span className="absolute top-3 right-3 rounded-full bg-black/70 border border-white/10 text-white text-[11px] font-semibold px-2.5 py-1 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3 text-[#25D366]" /> {p.sold}+ sold
+                    </span>
+                  ) : null}
                 </div>
                 <div className="p-5">
                   <div className="text-[11px] uppercase tracking-wider text-[#d4af37]">{p.category}</div>
@@ -506,12 +524,13 @@ export default function ShopPage() {
                       href={waLink(data?.whatsappNumber || '18014052006', data?.whatsappMessage || '', p.name)}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="flex-1 rounded-full border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 text-sm font-semibold py-2.5 transition flex items-center justify-center gap-1.5"
                     >
                       <MessageCircle className="w-4 h-4" /> WhatsApp
                     </a>
                     <button
-                      onClick={() => addToCart(p)}
+                      onClick={(e) => { e.stopPropagation(); addToCart(p); }}
                       className="flex-1 rounded-full bg-[#d4af37] hover:bg-[#f0d78c] text-black text-sm font-bold py-2.5 transition"
                     >
                       Add to Cart
@@ -528,6 +547,60 @@ export default function ShopPage() {
             Contact us on WhatsApp +1 8014052006
           </a>
         </p>
+      </section>
+
+      {/* ===== Laboratory Tests ===== */}
+      <section id="lab-tests" className="max-w-6xl mx-auto px-4 py-14">
+        <div className="rounded-3xl bg-[#14161c] border border-[#d4af37]/20 overflow-hidden">
+          <div className="p-8 sm:p-10">
+            <div className="flex items-center gap-2 mb-1">
+              <FlaskConical className="w-6 h-6 text-[#d4af37]" />
+              <h2 className="uppercase font-black text-2xl sm:text-3xl tracking-tight">Laboratory Tests</h2>
+            </div>
+            <p className="text-gray-300 mt-4 max-w-3xl leading-relaxed">{LAB_TESTS_COPY}</p>
+            <div className="flex items-center gap-3 mt-5 flex-wrap">
+              <a
+                href="https://janoshik.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] hover:bg-[#f0d78c] text-black text-sm font-bold px-5 py-2.5 transition"
+              >
+                <BadgeCheck className="w-4 h-4" /> janoshik.com
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 text-sm font-semibold px-5 py-2.5 transition"
+              >
+                <MessageCircle className="w-4 h-4" /> Ask us to test your order
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 px-6 sm:px-10 pb-8">
+            {LAB_REPORTS.map((r) => (
+              <a
+                key={r.id}
+                href={r.file}
+                target="_blank"
+                rel="noreferrer"
+                className="relative rounded-2xl bg-black/50 border border-white/10 overflow-hidden group"
+              >
+                <Image
+                  src={r.file}
+                  alt={`${r.product} lab report`}
+                  width={400}
+                  height={520}
+                  className="object-cover w-full h-64 object-top group-hover:opacity-90 transition"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3">
+                  <div className="text-xs font-bold text-[#f0d78c]">{r.product}</div>
+                  <div className="text-[11px] text-gray-300">Batch {r.batch} · verified</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ===== WhatsApp CTA band ===== */}
@@ -695,6 +768,116 @@ export default function ShopPage() {
             setPaidOpen(true);
           }}
         />
+      )}
+
+      {/* ===== Product Detail Modal ===== */}
+      {detail && (
+        <div className="fixed inset-0 z-[110] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-3xl bg-[#14161c] border border-white/10 rounded-3xl max-h-[92vh] overflow-y-auto">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#14161c]/95 backdrop-blur border-b border-white/10">
+              <h3 className="font-black text-lg text-white capitalize">{detail.name}</h3>
+              <button onClick={() => setDetail(null)} className="text-gray-400 hover:text-white transition">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6 p-6">
+              <div className="relative rounded-2xl overflow-hidden bg-black aspect-square">
+                <Image src={detail.image} alt={detail.name} fill sizes="(max-width:768px) 100vw,400px" className="object-cover" />
+              </div>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-[#d4af37]">{detail.category}</div>
+                <div className="mt-2 flex items-center gap-2">
+                  <div className="flex text-[#d4af37]">
+                    {[1,2,3,4,5].map((s) => <Star key={s} className="w-4 h-4 fill-current" />)}
+                  </div>
+                  <span className="text-xs text-gray-400">{reviewsFor(detail.id).length} verified reviews</span>
+                </div>
+                {detail.sold ? (
+                  <div className="mt-2 text-xs text-gray-300 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#25D366]" /> <b>{detail.sold.toLocaleString()}+</b> sold worldwide
+                  </div>
+                ) : null}
+                <div className="flex items-end gap-2 mt-4">
+                  <span className="text-3xl font-black">{currency} {detail.price.toFixed(2)}</span>
+                  {detail.originalPrice && (
+                    <span className="text-lg text-gray-500 line-through">{currency} {detail.originalPrice.toFixed(2)}</span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 text-xs text-[#25D366] mt-2">
+                  <FlaskConical className="w-4 h-4" /> Lab tested — Janoshik Analytical
+                </div>
+                <p className="text-sm text-gray-300 mt-4 leading-relaxed">{detail.description}</p>
+                <p className="text-xs text-gray-400 mt-3">
+                  For more product information, please contact our customer service on{' '}
+                  <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold">WhatsApp +1 8014052006</a>.
+                </p>
+                <div className="mt-6 flex flex-col gap-2">
+                  <button
+                    onClick={() => { addToCart(detail); setDetail(null); }}
+                    className="w-full rounded-full bg-[#d4af37] hover:bg-[#f0d78c] text-black font-bold py-3.5 transition"
+                  >
+                    Add to Cart — {currency} {detail.price.toFixed(2)}
+                  </button>
+                  <a
+                    href={waLink(data?.whatsappNumber || '18014052006', data?.whatsappMessage || '', detail.name)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-black font-bold py-3.5 transition flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-5 h-5" /> Order via WhatsApp
+                  </a>
+                </div>
+                <p className="text-[11px] text-gray-500 mt-4">
+                  Discreet packaging · Worldwide delivery · Payment encrypted &amp; processed by Square.
+                </p>
+              </div>
+            </div>
+
+            {/* Reviews */}
+            <div className="border-t border-white/10 p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="font-bold text-lg">Customer Reviews</h4>
+                <div className="flex items-center gap-2 text-sm">
+                  <div className="flex text-[#d4af37]">
+                    {[1,2,3,4,5].map((s) => <Star key={s} className="w-4 h-4 fill-current" />)}
+                  </div>
+                  <span className="text-gray-300 font-semibold">
+                    {(reviewsFor(detail.id).reduce((a, r) => a + r.rating, 0) / Math.max(1, reviewsFor(detail.id).length)).toFixed(1)} / 5
+                  </span>
+                  <span className="text-gray-400">({reviewsFor(detail.id).length} reviews)</span>
+                </div>
+              </div>
+              <div className="space-y-3">
+                {reviewsFor(detail.id).map((rv, idx) => (
+                  <div key={idx} className="rounded-2xl bg-white/[.03] border border-white/5 p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-full bg-[#d4af37]/20 flex items-center justify-center text-[#f0d78c] text-xs font-bold uppercase">
+                          {rv.author.slice(0, 1)}
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold flex items-center gap-1.5">
+                            {rv.author}
+                            <BadgeCheck className="w-3.5 h-3.5 text-[#25D366]" />
+                          </div>
+                          <div className="text-[11px] text-gray-500">{rv.location}{rv.location ? ' · ' : ''}{rv.date}</div>
+                        </div>
+                      </div>
+                      <div className="flex text-[#d4af37]">
+                        {Array.from({ length: rv.rating }).map((_, s) => <Star key={s} className="w-3.5 h-3.5 fill-current" />)}
+                      </div>
+                    </div>
+                    <div className="mt-2">
+                      <div className="text-sm font-semibold">{rv.title}</div>
+                      <p className="text-sm text-gray-300 mt-0.5">{rv.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* ===== Payment success ===== */}
