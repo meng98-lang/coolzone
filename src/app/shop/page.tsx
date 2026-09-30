@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ShoppingCart, X, MessageCircle, Plus, Minus, Trash2, ShieldCheck,
-  Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck,
+  Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck, ZoomIn,
 } from 'lucide-react';
 import { reviewsFor, LAB_TESTS_COPY } from '@/lib/shop';
 
@@ -560,7 +560,45 @@ export default function ShopPage() {
               <h2 className="uppercase font-black text-2xl sm:text-3xl tracking-tight">Laboratory Tests</h2>
             </div>
             <p className="text-gray-300 mt-4 max-w-3xl leading-relaxed">{LAB_TESTS_COPY}</p>
-            <div className="flex items-center gap-3 mt-5 flex-wrap">
+            {/* Lab report thumbnails sub-section */}
+            <div className="mt-8">
+              <h3 className="text-xs uppercase tracking-[0.2em] text-[#d4af37]/80 font-bold mb-4">
+                Recent Independent Lab Reports
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  { img: '/shop/report-97102.png', title: 'Oxymetholone (Anadrol)', id: '97102' },
+                  { img: '/shop/report-97103.png', title: 'Testosterone Enanthate', id: '97103' },
+                  { img: '/shop/report-97105.png', title: 'Trenbolone Acetate', id: '97105' },
+                ].map((rep) => (
+                  <a
+                    key={rep.id}
+                    href={rep.img}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group rounded-2xl overflow-hidden border border-[#d4af37]/20 bg-black/40 hover:border-[#d4af37]/60 transition"
+                  >
+                    <div className="relative aspect-[3/4] bg-black">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={rep.img}
+                        alt={`Janoshik lab report ${rep.id}`}
+                        loading="lazy"
+                        className="w-full h-full object-contain mix-blend-lighten group-hover:scale-[1.03] transition-transform"
+                      />
+                      <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 border border-[#d4af37]/30 text-[#d4af37] text-[10px] font-bold px-2 py-0.5">
+                        <FlaskConical className="w-3 h-3" /> #{rep.id}
+                      </span>
+                    </div>
+                    <div className="px-3 py-2.5 flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-gray-200">{rep.title}</span>
+                      <ZoomIn className="w-4 h-4 text-[#d4af37] shrink-0" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center gap-3 mt-6 flex-wrap">
               <a
                 href="https://janoshik.com/"
                 target="_blank"
