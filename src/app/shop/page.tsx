@@ -7,7 +7,7 @@ import {
   ShoppingCart, X, MessageCircle, Plus, Minus, Trash2, ShieldCheck,
   Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck,
 } from 'lucide-react';
-import { reviewsFor, LAB_REPORTS, LAB_TESTS_COPY } from '@/lib/shop';
+import { reviewsFor, LAB_TESTS_COPY } from '@/lib/shop';
 
 /* vim: set ts=2 sw=2: */
 
@@ -41,6 +41,7 @@ interface ShopProduct {
   badge?: string;
   sold?: number;
   inStock?: boolean;
+  labReports?: string[];
 }
 
 interface Review {
@@ -577,30 +578,7 @@ export default function ShopPage() {
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 px-6 sm:px-10 pb-8">
-            {LAB_REPORTS.map((r) => (
-              <a
-                key={r.id}
-                href={r.file}
-                target="_blank"
-                rel="noreferrer"
-                className="relative rounded-2xl bg-black/50 border border-white/10 overflow-hidden group"
-              >
-                <Image
-                  src={r.file}
-                  alt={`${r.product} lab report`}
-                  width={400}
-                  height={520}
-                  className="object-cover w-full h-64 object-top group-hover:opacity-90 transition"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3">
-                  <div className="text-xs font-bold text-[#f0d78c]">{r.product}</div>
-                  <div className="text-[11px] text-gray-300">Batch {r.batch} · verified</div>
-                </div>
-              </a>
-            ))}
           </div>
-        </div>
       </section>
 
       {/* ===== WhatsApp CTA band ===== */}
@@ -808,6 +786,36 @@ export default function ShopPage() {
                   <FlaskConical className="w-4 h-4" /> Lab tested — Janoshik Analytical
                 </div>
                 <p className="text-sm text-gray-300 mt-4 leading-relaxed">{detail.description}</p>
+                {detail.labReports?.length ? (
+                  <div className="rounded-2xl bg-white/[.03] border border-[#d4af37]/30 p-4 mt-4">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#f0d78c] uppercase tracking-wider mb-3">
+                      <FlaskConical className="w-4 h-4" /> Laboratory Test Report
+                    </div>
+                    <div className="flex gap-3 flex-wrap">
+                      {detail.labReports.map((rp) => (
+                        <a
+                          key={rp}
+                          href={rp}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="relative block w-28 rounded-xl overflow-hidden border border-white/10 group"
+                          title="Open lab report (Janoshik Analytical)"
+                        >
+                          <Image
+                            src={rp}
+                            alt="Lab test report"
+                            width={224}
+                            height={300}
+                            className="object-cover object-top w-full h-40 group-hover:opacity-80 transition"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-1.5 text-[10px] font-bold text-[#f0d78c]">
+                            View report ↗
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
                 <p className="text-xs text-gray-400 mt-3">
                   For more product information, please contact our customer service on{' '}
                   <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold">WhatsApp +1 8014052006</a>.

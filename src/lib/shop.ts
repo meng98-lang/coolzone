@@ -38,6 +38,8 @@ export interface ShopProduct {
   badge?: string;
   sold?: number;
   inStock?: boolean;
+  /** 该产品的 Janoshik 检测报告图（可选） */
+  labReports?: string[];
 }
 
 export interface ShopReview {
@@ -122,6 +124,7 @@ export const DEFAULT_PRODUCTS: ShopProduct[] = [
     badge: 'Best Seller',
     sold: 3250,
     inStock: true,
+    labReports: ['/shop/report-97103.png'],
   },
   {
     id: 'test-c-250',
@@ -145,6 +148,7 @@ export const DEFAULT_PRODUCTS: ShopProduct[] = [
     badge: 'Lab Tested',
     sold: 640,
     inStock: true,
+    labReports: ['/shop/report-97102.png'],
   },
   {
     id: 'dbol-20',
