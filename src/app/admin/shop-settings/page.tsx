@@ -117,11 +117,11 @@ export default function ShopSettingsPage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Application ID</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Web Payments Application ID</label>
             <input
               value={settings.squareApplicationId}
               onChange={(e) => set('squareApplicationId', e.target.value)}
-              placeholder="sandbox-... / sq0idp-..."
+              placeholder="sandbox-sq0idp-... / sq0idp-..."
               className={inputCls}
             />
           </div>
@@ -176,15 +176,26 @@ export default function ShopSettingsPage() {
           </div>
         </div>
         <p className="text-xs text-gray-500 leading-relaxed">
-          Where to get these keys: Square Developer Dashboard → your app.
-          Application ID 与 Access Token 在 <code>Credentials</code> 页，Location ID 在 <code>Locations</code> API
-          或线上后台 <code>Settings → Account &amp; Settings</code>。Webhook Signature Key 在
-          <code> Developer Dashboard → Webhooks → Subscriptions</code>（需先订阅
-          <code> payment.updated</code> 事件，地址
+          How to get these keys: Square Developer Dashboard (developer.squareup.com) → your app.
+          <br />
+          ① <b>Web Payments Application ID</b> 与 <b>Access Token</b>：<code>Credentials</code> 页顶部。两个都是点
+          「<b>Copy</b>」复制，不是手动抄。沙盒的 Web Payments Application ID 以
+          <code>sandbox-sq0idp…</code> 开头（注意是 <code>sq0idp</code>，不是 <code>sq0idb</code>）。
+          <br />
+          ② <b>Location ID</b>：<code>Locations</code> API 输出里的 <code>locations[].id</code>（沙盒一般是
+          <code>LJYKH0648QYNM</code> 之类）；也可在线上后台 <code>Settings → Account &amp; Settings</code> 找到。
+          <br />
+          ③ <b>Webhook Signature Key</b>：<code>Developer Dashboard → Webhooks → Subscriptions</code>，先订阅
+          <code>payment.updated</code> 事件（URL 填
           <code className="bg-gray-100 px-1.5 py-0.5 rounded text-blue-600">
             {typeof window !== 'undefined' ? window.location.origin : ''}/api/shop/webhook
           </code>
-          ），用于自动把订单标记为已付款。
+          ），保存后签名密钥会出现在 Subscription 配置下方，用于自动把订单标记为已付款。
+          <br />
+          ⚠️ 常见错误「Web Payments SDK was initialized with an application ID … currently using production」＝
+          Application ID 用错（填成了 <code>sq0idb</code> 的 OAuth ID 或直接抄了 Access Token）。请在沙盒 App 的
+          <code>Credentials</code> 页复制以 <code>sandbox-sq0idp-</code> 开头的 Web Payments Application ID；后台
+          Environment 选择 <b>Sandbox</b>，两者需一致。
         </p>
       </div>
 
