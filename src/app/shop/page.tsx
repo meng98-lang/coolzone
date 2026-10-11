@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ShoppingCart, X, MessageCircle, Plus, Minus, Trash2, ShieldCheck,
-  Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck, ZoomIn, FileCheck2,
+  Truck, Lock, Star, Menu, CreditCard, CheckCircle2, FlaskConical, BadgeCheck, FileCheck2, QrCode, Copy,
 } from 'lucide-react';
 import { reviewsFor, LAB_TESTS_COPY } from '@/lib/shop';
 
@@ -593,18 +593,17 @@ export default function ShopPage() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {[
-            { img: '/shop/report-97102.png', title: 'Oxymetholone (Anadrol)', id: '97102' },
-            { img: '/shop/report-97103.png', title: 'Testosterone Enanthate', id: '97103' },
-            { img: '/shop/report-97105.png', title: 'Trenbolone Acetate', id: '97105' },
-          ].map((rep) => (
-            <a
+            { img: '/shop/report-97102.png', qr: '/shop/qr-97102.png', title: 'Oxymetholone (Anadrol)', id: '97102' },
+            { img: '/shop/report-97103.png', qr: '/shop/qr-97103.png', title: 'Testosterone Enanthate', id: '97103' },
+            { img: '/shop/report-97105.png', qr: '/shop/qr-97105.png', title: 'Trenbolone Acetate', id: '97105' },
+          ].map((rep) => {
+            const reportUrl = `https://nexuspharma.online${rep.img}`;
+            return (
+            <div
               key={rep.id}
-              href={rep.img}
-              target="_blank"
-              rel="noreferrer"
               className="group rounded-2xl overflow-hidden border border-[#d4af37]/20 bg-[#14161c] hover:border-[#d4af37]/60 transition"
             >
-              <div className="relative aspect-[3/4] bg-black">
+              <a href={rep.img} target="_blank" rel="noreferrer" className="block relative aspect-[3/4] bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={rep.img}
@@ -615,13 +614,30 @@ export default function ShopPage() {
                 <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-black/70 border border-[#d4af37]/30 text-[#d4af37] text-[10px] font-bold px-2 py-0.5">
                   <FlaskConical className="w-3 h-3" /> #{rep.id}
                 </span>
+              </a>
+              <div className="px-4 py-3">
+                <span className="block text-sm font-semibold text-gray-200 mb-3">{rep.title}</span>
+                <div className="flex items-center gap-3 rounded-xl bg-white p-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={rep.qr} alt={`QR code for report ${rep.id}`} loading="lazy" className="w-20 h-20 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold text-black flex items-center gap-1">
+                      <QrCode className="w-3 h-3" /> Scan to open
+                    </p>
+                    <p className="text-[10px] text-gray-600 leading-snug mt-1 break-all">扫码直接打开检测报告原图</p>
+                    <button
+                      type="button"
+                      onClick={() => { navigator.clipboard?.writeText(reportUrl); }}
+                      className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold text-[#8a6d1f] hover:text-[#5c4813]"
+                    >
+                      <Copy className="w-3 h-3" /> Copy link
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="px-4 py-3 flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-gray-200">{rep.title}</span>
-                <ZoomIn className="w-4 h-4 text-[#d4af37] shrink-0" />
-              </div>
-            </a>
-          ))}
+            </div>
+            );
+          })}
         </div>
       </section>
 
