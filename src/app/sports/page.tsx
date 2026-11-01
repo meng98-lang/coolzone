@@ -23,7 +23,7 @@ import {
  * TikTok Pixel ID is configurable below. Replace with your own ID.
  */
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
-const WHATSAPP_NUMBER = '18014052006'; // +1 801 405 2006
+const WHATSAPP_NUMBER = '85252477971'; // +852 5247 7971
 const WA_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   'Hi, I\'m interested in your products. Could you send me the price list?'
 )}`;
@@ -333,7 +333,7 @@ export default function SportsLanding() {
                 professional before purchasing or using any product. We do not provide medical advice.
               </p>
               <div className="flex items-center gap-2 text-xs text-white/50">
-                <Check className="h-4 w-4 text-[#4be388]" /> Contact via WhatsApp +1 801 405 2006
+                <Check className="h-4 w-4 text-[#4be388]" /> Contact via WhatsApp +852 5247 7971
               </div>
             </div>
           </div>
