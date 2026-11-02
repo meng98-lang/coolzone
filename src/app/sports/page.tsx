@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   MessageCircle,
   Dumbbell,
@@ -108,6 +108,8 @@ export default function SportsLanding() {
   const [active, setActive] = useState('');
   const [numbers, setNumbers] = useState<WhatsAppNumber[]>(DEFAULT_NUMBERS);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const indexRef = useRef(0);
+  const numbersRef = useRef<WhatsAppNumber[]>(DEFAULT_NUMBERS);
 
   // 获取 WhatsApp 号码列表
   useEffect(() => {
@@ -118,6 +120,7 @@ export default function SportsLanding() {
           const data = await res.json();
           if (data.numbers && data.numbers.length > 0) {
             setNumbers(data.numbers);
+            numbersRef.current = data.numbers;
           }
         }
       } catch {
@@ -127,16 +130,25 @@ export default function SportsLanding() {
     fetchNumbers();
   }, []);
 
-  // 记录点击统计
-  const recordClick = async (numberId: number, phone: string, location: string) => {
-    try {
-      await fetch('/api/whatsapp/click', {
+  // 同步 currentIndex 到 ref
+  useEffect(() => {
+    indexRef.current = currentIndex;
+  }, [currentIndex]);
+
+  // 记录点击统计（使用 sendBeacon 确保请求完成）
+  const recordClick = (numberId: number, phone: string, location: string) => {
+    const payload = JSON.stringify({ numberId, phone, location });
+    // 优先使用 sendBeacon（页面跳转时也能发送）
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('/api/whatsapp/click', new Blob([payload], { type: 'application/json' }));
+    } else {
+      // 降级到 fetch + keepalive
+      fetch('/api/whatsapp/click', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ numberId, phone, location }),
-      });
-    } catch {
-      // 静默失败
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
     }
   };
 
@@ -151,13 +163,17 @@ export default function SportsLanding() {
 
   // 处理 WhatsApp 点击（轮播到下一个号码）
   const handleWhatsAppClick = (location: string) => {
-    const num = numbers[currentIndex];
+    const idx = indexRef.current;
+    const nums = numbersRef.current;
+    const num = nums[idx];
     if (num) {
       recordClick(num.id, num.phone, location);
     }
     trackWhatsAppClick(location);
     // 轮播到下一个号码
-    setCurrentIndex((prev) => (prev + 1) % numbers.length);
+    const nextIdx = (idx + 1) % nums.length;
+    indexRef.current = nextIdx;
+    setCurrentIndex(nextIdx);
   };
 
   useEffect(() => {
