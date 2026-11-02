@@ -23,10 +23,13 @@ import {
  * TikTok Pixel ID is configurable below. Replace with your own ID.
  */
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
-const WHATSAPP_NUMBER = '85252477971'; // +852 5247 7971
-const WA_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hi, I\'m interested in your products. Could you send me the price list?'
-)}`;
+
+interface WhatsAppNumber {
+  id: number;
+  phone: string;
+  display: string;
+  sort_order: number;
+}
 
 const NAV_ITEMS = ['Products', 'Why Us', 'Shipping'];
 const TRUST_BADGES = [
@@ -93,8 +96,69 @@ function trackWhatsAppClick(location: string) {
   track('WhatsAppClick', p);
 }
 
+// 默认号码（API 失败时的兜底）
+const DEFAULT_NUMBERS: WhatsAppNumber[] = [
+  { id: 1, phone: '13142298696', display: '+86 131 4229 8696', sort_order: 1 },
+  { id: 2, phone: '16052159727', display: '+1 605 215 9727', sort_order: 2 },
+  { id: 3, phone: '19413847783', display: '+1 941 384 7783', sort_order: 3 },
+  { id: 4, phone: '12392815901', display: '+1 239 281 5901', sort_order: 4 },
+];
+
 export default function SportsLanding() {
   const [active, setActive] = useState('');
+  const [numbers, setNumbers] = useState<WhatsAppNumber[]>(DEFAULT_NUMBERS);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // 获取 WhatsApp 号码列表
+  useEffect(() => {
+    async function fetchNumbers() {
+      try {
+        const res = await fetch('/api/whatsapp/numbers');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.numbers && data.numbers.length > 0) {
+            setNumbers(data.numbers);
+          }
+        }
+      } catch {
+        // 使用默认号码
+      }
+    }
+    fetchNumbers();
+  }, []);
+
+  // 记录点击统计
+  const recordClick = async (numberId: number, phone: string, location: string) => {
+    try {
+      await fetch('/api/whatsapp/click', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ numberId, phone, location }),
+      });
+    } catch {
+      // 静默失败
+    }
+  };
+
+  // 获取当前号码的 WhatsApp 链接
+  const getWaLink = () => {
+    const num = numbers[currentIndex];
+    const phone = num?.phone || DEFAULT_NUMBERS[0].phone;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(
+      "Hi, I'm interested in your products. Could you send me the price list?"
+    )}`;
+  };
+
+  // 处理 WhatsApp 点击（轮播到下一个号码）
+  const handleWhatsAppClick = (location: string) => {
+    const num = numbers[currentIndex];
+    if (num) {
+      recordClick(num.id, num.phone, location);
+    }
+    trackWhatsAppClick(location);
+    // 轮播到下一个号码
+    setCurrentIndex((prev) => (prev + 1) % numbers.length);
+  };
 
   useEffect(() => {
     const handler = () => {
@@ -112,7 +176,7 @@ export default function SportsLanding() {
       <Script id="ttq" strategy="afterInteractive">
         {`
           !function (w, d, t) {
-            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
             ttq.load('${TIKTOK_PIXEL_ID}');
             ttq.page();
           }(window, document, 'ttq');
@@ -145,10 +209,10 @@ export default function SportsLanding() {
               ))}
             </nav>
             <a
-              href={WA_LINK}
+              href={getWaLink()}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick('header_cta')}
+              onClick={() => handleWhatsAppClick('header_cta')}
               className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-black transition hover:bg-[#1ebe5d]"
             >
               <MessageCircle className="h-4 w-4" />
@@ -176,10 +240,10 @@ export default function SportsLanding() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
-                  href={WA_LINK}
+                  href={getWaLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('hero_cta')}
+                  onClick={() => handleWhatsAppClick('hero_cta')}
                   className="wa-cta"
                 >
                   <MessageCircle className="h-5 w-5" />
@@ -249,10 +313,10 @@ export default function SportsLanding() {
                   <h3 className="mt-1 font-black uppercase leading-tight">{p.name}</h3>
                   <p className="mt-1 text-sm text-white/55">{p.tag}</p>
                   <a
-                    href={WA_LINK}
+                    href={getWaLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick('product_' + p.id)}
+                    onClick={() => handleWhatsAppClick('product_' + p.id)}
                     className="mt-4 flex items-center justify-center gap-2 rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-4 py-2.5 text-sm font-bold text-[#4be388] transition hover:bg-[#25D366] hover:text-black"
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -304,10 +368,10 @@ export default function SportsLanding() {
             </p>
             <div className="mt-8 flex justify-center">
               <a
-                href={WA_LINK}
+                href={getWaLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => { track('ClickButton', { content_name: 'final_cta' }); track('Lead', { content_name: 'final_cta' }); }}
+                onClick={() => handleWhatsAppClick('final_cta')}
                 className="wa-cta pulse"
               >
                 <MessageCircle className="h-5 w-5" />
@@ -333,7 +397,7 @@ export default function SportsLanding() {
                 professional before purchasing or using any product. We do not provide medical advice.
               </p>
               <div className="flex items-center gap-2 text-xs text-white/50">
-                <Check className="h-4 w-4 text-[#4be388]" /> Contact via WhatsApp +852 5247 7971
+                <Check className="h-4 w-4 text-[#4be388]" /> Contact via WhatsApp
               </div>
             </div>
           </div>
@@ -341,10 +405,10 @@ export default function SportsLanding() {
 
         {/* Floating WhatsApp */}
         <a
-          href={WA_LINK}
+          href={getWaLink()}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackWhatsAppClick('floating')}
+          onClick={() => handleWhatsAppClick('floating')}
           className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-black shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition hover:scale-105 hover:bg-[#1ebe5d]"
           aria-label="Chat on WhatsApp"
         >

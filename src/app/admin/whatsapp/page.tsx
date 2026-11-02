@@ -1,0 +1,404 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Plus, Trash2, Save, X, MessageCircle, BarChart3, Phone, Eye, EyeOff } from 'lucide-react';
+
+interface WhatsAppNumber {
+  id: number;
+  phone: string;
+  display: string;
+  enabled: boolean;
+  sort_order: number;
+  created_at: string;
+}
+
+interface NumberStats {
+  id: number;
+  phone: string;
+  display: string;
+  totalClicks: number;
+  todayClicks: number;
+}
+
+export default function WhatsAppAdminPage() {
+  const [password, setPassword] = useState('');
+  const [isAuth, setIsAuth] = useState(false);
+  const [numbers, setNumbers] = useState<WhatsAppNumber[]>([]);
+  const [stats, setStats] = useState<NumberStats[]>([]);
+  const [totalClicks, setTotalClicks] = useState(0);
+  const [todayTotal, setTodayTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  // 新增号码表单
+  const [newPhone, setNewPhone] = useState('');
+  const [newDisplay, setNewDisplay] = useState('');
+  const [adding, setAdding] = useState(false);
+
+  // 编辑状态
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editPhone, setEditPhone] = useState('');
+  const [editDisplay, setEditDisplay] = useState('');
+
+  const fetchData = async (pwd: string) => {
+    try {
+      const [numbersRes, statsRes] = await Promise.all([
+        fetch('/api/whatsapp/admin/numbers', {
+          headers: { 'x-admin-password': pwd },
+        }),
+        fetch('/api/whatsapp/admin/stats', {
+          headers: { 'x-admin-password': pwd },
+        }),
+      ]);
+
+      if (!numbersRes.ok) throw new Error('Failed to fetch numbers');
+      if (!statsRes.ok) throw new Error('Failed to fetch stats');
+
+      const numbersData = await numbersRes.json();
+      const statsData = await statsRes.json();
+
+      setNumbers(numbersData.numbers || []);
+      setStats(statsData.stats || []);
+      setTotalClicks(statsData.totalClicks || 0);
+      setTodayTotal(statsData.todayTotal || 0);
+      setIsAuth(true);
+      setError('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load data');
+      setIsAuth(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    fetchData(password);
+  };
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newPhone || !newDisplay) {
+      setError('请填写号码和显示文本');
+      return;
+    }
+
+    setAdding(true);
+    setError('');
+    try {
+      const res = await fetch('/api/whatsapp/admin/numbers', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': password,
+        },
+        body: JSON.stringify({
+          phone: newPhone,
+          display: newDisplay,
+          sortOrder: numbers.length + 1,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Failed to add');
+      }
+
+      setSuccess('号码添加成功');
+      setNewPhone('');
+      setNewDisplay('');
+      fetchData(password);
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to add');
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const handleUpdate = async (id: number) => {
+    try {
+      const res = await fetch(`/api/whatsapp/admin/numbers/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': password,
+        },
+        body: JSON.stringify({
+          phone: editPhone,
+          display: editDisplay,
+        }),
+      });
+
+      if (!res.ok) throw new Error('Failed to update');
+
+      setSuccess('更新成功');
+      setEditingId(null);
+      fetchData(password);
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to update');
+    }
+  };
+
+  const handleToggle = async (id: number, enabled: boolean) => {
+    try {
+      const res = await fetch(`/api/whatsapp/admin/numbers/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': password,
+        },
+        body: JSON.stringify({ enabled: !enabled }),
+      });
+
+      if (!res.ok) throw new Error('Failed to toggle');
+
+      fetchData(password);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to toggle');
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('确定要删除这个号码吗？')) return;
+
+    try {
+      const res = await fetch(`/api/whatsapp/admin/numbers/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-password': password },
+      });
+
+      if (!res.ok) throw new Error('Failed to delete');
+
+      setSuccess('删除成功');
+      fetchData(password);
+      setTimeout(() => setSuccess(''), 3000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to delete');
+    }
+  };
+
+  const getStatsForNumber = (id: number) => {
+    return stats.find((s) => s.id === id);
+  };
+
+  if (!isAuth) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+          <div className="flex items-center gap-3 mb-6">
+            <MessageCircle className="w-8 h-8 text-green-600" />
+            <h1 className="text-2xl font-bold text-gray-900">WhatsApp 管理</h1>
+          </div>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                管理员密码
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="输入密码"
+              />
+            </div>
+            {error && (
+              <div className="p-3 bg-red-50 text-red-600 rounded-lg text-sm">
+                {error}
+              </div>
+            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:opacity-50"
+            >
+              {loading ? '登录中...' : '登录'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <MessageCircle className="w-8 h-8 text-green-600" />
+          <h1 className="text-2xl font-bold text-gray-900">WhatsApp 号码管理</h1>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-lg">
+            <BarChart3 className="w-5 h-5 text-blue-600" />
+            <span className="text-sm text-blue-600">
+              今日点击: <strong>{todayTotal}</strong> | 总计: <strong>{totalClicks}</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {error && (
+        <div className="p-4 bg-red-50 text-red-600 rounded-xl flex items-center gap-2">
+          <X className="w-5 h-5" />
+          {error}
+        </div>
+      )}
+
+      {success && (
+        <div className="p-4 bg-green-50 text-green-600 rounded-xl flex items-center gap-2">
+          <Save className="w-5 h-5" />
+          {success}
+        </div>
+      )}
+
+      {/* 添加新号码 */}
+      <div className="bg-white rounded-2xl shadow p-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <Plus className="w-5 h-5" />
+          添加新号码
+        </h2>
+        <form onSubmit={handleAdd} className="flex gap-4 flex-wrap">
+          <input
+            type="text"
+            value={newPhone}
+            onChange={(e) => setNewPhone(e.target.value)}
+            placeholder="号码（如：13142298696）"
+            className="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+          />
+          <input
+            type="text"
+            value={newDisplay}
+            onChange={(e) => setNewDisplay(e.target.value)}
+            placeholder="显示文本（如：+86 131 4229 8696）"
+            className="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+          />
+          <button
+            type="submit"
+            disabled={adding}
+            className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:opacity-50"
+          >
+            {adding ? '添加中...' : '添加'}
+          </button>
+        </form>
+      </div>
+
+      {/* 号码列表 */}
+      <div className="bg-white rounded-2xl shadow overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <h2 className="text-lg font-bold text-gray-900">号码列表</h2>
+          <p className="text-sm text-gray-500 mt-1">
+            前台将按顺序轮播显示启用的号码
+          </p>
+        </div>
+        <div className="divide-y divide-gray-200">
+          {numbers.map((num) => {
+            const numStats = getStatsForNumber(num.id);
+            return (
+              <div
+                key={num.id}
+                className={`px-6 py-4 flex items-center gap-4 ${!num.enabled ? 'bg-gray-50 opacity-60' : ''}`}
+              >
+                <div className="flex-1">
+                  {editingId === num.id ? (
+                    <div className="flex gap-2 flex-wrap">
+                      <input
+                        type="text"
+                        value={editPhone}
+                        onChange={(e) => setEditPhone(e.target.value)}
+                        className="px-3 py-1 border border-gray-300 rounded text-sm"
+                      />
+                      <input
+                        type="text"
+                        value={editDisplay}
+                        onChange={(e) => setEditDisplay(e.target.value)}
+                        className="px-3 py-1 border border-gray-300 rounded text-sm"
+                      />
+                      <button
+                        onClick={() => handleUpdate(num.id)}
+                        className="px-3 py-1 bg-green-600 text-white rounded text-sm"
+                      >
+                        保存
+                      </button>
+                      <button
+                        onClick={() => setEditingId(null)}
+                        className="px-3 py-1 bg-gray-300 text-gray-700 rounded text-sm"
+                      >
+                        取消
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-3">
+                      <Phone className="w-5 h-5 text-gray-400" />
+                      <div>
+                        <p className="font-medium text-gray-900">{num.display}</p>
+                        <p className="text-sm text-gray-500">{num.phone}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {numStats && (
+                    <div className="text-sm text-gray-500">
+                      点击: {numStats.totalClicks} (今日 {numStats.todayClicks})
+                    </div>
+                  )}
+
+                  <button
+                    onClick={() => handleToggle(num.id, num.enabled)}
+                    className={`p-2 rounded-lg ${num.enabled ? 'text-green-600 bg-green-50' : 'text-gray-400 bg-gray-100'}`}
+                    title={num.enabled ? '禁用' : '启用'}
+                  >
+                    {num.enabled ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
+                  </button>
+
+                  {editingId !== num.id && (
+                    <>
+                      <button
+                        onClick={() => {
+                          setEditingId(num.id);
+                          setEditPhone(num.phone);
+                          setEditDisplay(num.display);
+                        }}
+                        className="p-2 text-blue-600 bg-blue-50 rounded-lg"
+                      >
+                        编辑
+                      </button>
+                      <button
+                        onClick={() => handleDelete(num.id)}
+                        className="p-2 text-red-600 bg-red-50 rounded-lg"
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+
+          {numbers.length === 0 && (
+            <div className="px-6 py-12 text-center text-gray-500">
+              暂无号码，请添加
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 使用说明 */}
+      <div className="bg-blue-50 rounded-2xl p-6">
+        <h3 className="font-bold text-blue-900 mb-2">使用说明</h3>
+        <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
+          <li>前台页面会自动轮播显示所有启用的号码</li>
+          <li>每次点击 WhatsApp 按钮都会记录统计</li>
+          <li>点击「眼睛」图标可临时禁用/启用某个号码</li>
+          <li>删除号码会同时删除该号码的点击统计</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
