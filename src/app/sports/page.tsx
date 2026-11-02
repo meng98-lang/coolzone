@@ -19,8 +19,6 @@ import {
  * Sports / Performance Products — English landing page.
  * Primary conversion: Click-to-WhatsApp (quote request).
  * TikTok Pixel: page() on load + WhatsAppClick / Lead events on CTA.
- *
- * TikTok Pixel ID is configurable below. Replace with your own ID.
  */
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
 
@@ -85,11 +83,6 @@ function track(event: string, params?: Record<string, unknown>) {
   }
 }
 
-/**
- * WhatsApp click: always fire the STANDARD event 'ClickButton' so it can be
- * selected as an optimization target (even with zero prior events), plus the
- * custom 'WhatsAppClick' for finer segmentation once it accumulates data.
- */
 function trackWhatsAppClick(location: string) {
   const p = { content_name: location };
   track('ClickButton', p);
@@ -107,7 +100,10 @@ const DEFAULT_NUMBERS: WhatsAppNumber[] = [
 export default function SportsLanding() {
   const [active, setActive] = useState('');
   const [numbers, setNumbers] = useState<WhatsAppNumber[]>(DEFAULT_NUMBERS);
-  const [currentNumber, setCurrentNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
+  // 用 ref 存储当前号码，确保点击事件总是获取最新值
+  const currentNumberRef = useRef<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
+  // 用 state 触发重新渲染（显示当前号码）
+  const [displayNumber, setDisplayNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
 
   // 获取 WhatsApp 号码列表
   useEffect(() => {
@@ -119,8 +115,10 @@ export default function SportsLanding() {
           if (data.numbers && data.numbers.length > 0) {
             setNumbers(data.numbers);
             // 如果当前号码不在新列表中，重置为第一个
-            if (!data.numbers.find((n: WhatsAppNumber) => n.id === currentNumber.id)) {
-              setCurrentNumber(data.numbers[0]);
+            const exists = data.numbers.find((n: WhatsAppNumber) => n.id === currentNumberRef.current.id);
+            if (!exists) {
+              currentNumberRef.current = data.numbers[0];
+              setDisplayNumber(data.numbers[0]);
             }
           }
         }
@@ -131,7 +129,7 @@ export default function SportsLanding() {
     fetchNumbers();
   }, []);
 
-  // 记录点击统计（使用 sendBeacon 确保请求完成）
+  // 记录点击统计
   const recordClick = (numberId: number, phone: string, location: string) => {
     const payload = JSON.stringify({ numberId, phone, location });
     if (navigator.sendBeacon) {
@@ -146,23 +144,27 @@ export default function SportsLanding() {
     }
   };
 
-  // 获取当前号码的 WhatsApp 链接
-  const getWaLink = () => {
-    return `https://wa.me/${currentNumber.phone}?text=${encodeURIComponent(
+  // 处理 WhatsApp 点击：先记录当前号码，再打开链接，最后切换到下一个
+  const handleWhatsAppClick = (location: string) => {
+    const current = currentNumberRef.current;
+    const phone = current.phone;
+    const link = `https://wa.me/${phone}?text=${encodeURIComponent(
       "Hi, I'm interested in your products. Could you send me the price list?"
     )}`;
-  };
 
-  // 处理 WhatsApp 点击（轮播到下一个号码）
-  const handleWhatsAppClick = (location: string) => {
-    // 记录当前显示的号码
-    recordClick(currentNumber.id, currentNumber.phone, location);
+    // 1. 记录点击（使用当前号码）
+    recordClick(current.id, phone, location);
     trackWhatsAppClick(location);
-    
-    // 轮播到下一个号码
-    const currentIdx = numbers.findIndex((n) => n.id === currentNumber.id);
+
+    // 2. 打开 WhatsApp 链接
+    window.open(link, '_blank', 'noopener,noreferrer');
+
+    // 3. 轮播到下一个号码
+    const currentIdx = numbers.findIndex((n) => n.id === current.id);
     const nextIdx = (currentIdx + 1) % numbers.length;
-    setCurrentNumber(numbers[nextIdx]);
+    const nextNumber = numbers[nextIdx];
+    currentNumberRef.current = nextNumber;
+    setDisplayNumber(nextNumber);
   };
 
   useEffect(() => {
@@ -181,7 +183,7 @@ export default function SportsLanding() {
       <Script id="ttq" strategy="afterInteractive">
         {`
           !function (w, d, t) {
-            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
             ttq.load('${TIKTOK_PIXEL_ID}');
             ttq.page();
           }(window, document, 'ttq');
@@ -213,16 +215,13 @@ export default function SportsLanding() {
                 </a>
               ))}
             </nav>
-            <a
-              href={getWaLink()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
               onClick={() => handleWhatsAppClick('header_cta')}
               className="flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-black transition hover:bg-[#1ebe5d]"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
-            </a>
+            </button>
           </div>
         </header>
 
@@ -244,16 +243,13 @@ export default function SportsLanding() {
                 in and our team will send you the full quote list on WhatsApp.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href={getWaLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
                   onClick={() => handleWhatsAppClick('hero_cta')}
                   className="wa-cta"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Chat with us on WhatsApp
-                </a>
+                </button>
                 <a
                   href="#products"
                   className="flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 font-semibold text-white/80 transition hover:border-white/50 hover:text-white"
@@ -317,16 +313,13 @@ export default function SportsLanding() {
                   <p className="text-xs uppercase tracking-widest text-[#e8cd6a]">{p.cat}</p>
                   <h3 className="mt-1 font-black uppercase leading-tight">{p.name}</h3>
                   <p className="mt-1 text-sm text-white/55">{p.tag}</p>
-                  <a
-                    href={getWaLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
                     onClick={() => handleWhatsAppClick('product_' + p.id)}
                     className="mt-4 flex items-center justify-center gap-2 rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-4 py-2.5 text-sm font-bold text-[#4be388] transition hover:bg-[#25D366] hover:text-black"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Ask Price
-                  </a>
+                  </button>
                 </div>
               </div>
             ))}
@@ -372,16 +365,13 @@ export default function SportsLanding() {
               Tap below and tell our team which products you are interested in. We will send the full quote on WhatsApp.
             </p>
             <div className="mt-8 flex justify-center">
-              <a
-                href={getWaLink()}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
                 onClick={() => handleWhatsAppClick('final_cta')}
                 className="wa-cta pulse"
               >
                 <MessageCircle className="h-5 w-5" />
                 Get the Price List
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -409,10 +399,7 @@ export default function SportsLanding() {
         </footer>
 
         {/* Floating WhatsApp */}
-        <a
-          href={getWaLink()}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
           onClick={() => handleWhatsAppClick('floating')}
           className="fixed bottom-6 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-black shadow-[0_10px_30px_rgba(37,211,102,0.4)] transition hover:scale-105 hover:bg-[#1ebe5d]"
           aria-label="Chat on WhatsApp"
@@ -422,7 +409,7 @@ export default function SportsLanding() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-300 opacity-75" />
             <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-green-400" />
           </span>
-        </a>
+        </button>
       </div>
 
       <style jsx global>{`
@@ -443,6 +430,8 @@ export default function SportsLanding() {
           color: #000;
           box-shadow: 0 12px 30px rgba(37, 211, 102, 0.35);
           transition: all 0.2s ease;
+          border: none;
+          cursor: pointer;
         }
         .wa-cta:hover {
           background: #1ebe5d;
