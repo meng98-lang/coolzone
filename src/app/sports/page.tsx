@@ -99,34 +99,27 @@ const DEFAULT_NUMBERS: WhatsAppNumber[] = [
 
 export default function SportsLanding() {
   const [active, setActive] = useState('');
-  const [numbers, setNumbers] = useState<WhatsAppNumber[]>(DEFAULT_NUMBERS);
-  // 用 ref 存储当前号码，确保点击事件总是获取最新值
-  const currentNumberRef = useRef<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
-  // 用 state 触发重新渲染（显示当前号码）
-  const [displayNumber, setDisplayNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
+  // 当前分配给本次访问的号码（页面加载时由服务端轮播分配，所有按钮统一使用）
+  const [assignedNumber, setAssignedNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
+  const assignedRef = useRef<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
 
-  // 获取 WhatsApp 号码列表
+  // 页面加载时：从服务端获取轮播分配的号码（每次访问递增）
   useEffect(() => {
-    async function fetchNumbers() {
+    async function fetchAssigned() {
       try {
-        const res = await fetch('/api/whatsapp/numbers');
+        const res = await fetch('/api/whatsapp/rotate');
         if (res.ok) {
           const data = await res.json();
-          if (data.numbers && data.numbers.length > 0) {
-            setNumbers(data.numbers);
-            // 如果当前号码不在新列表中，重置为第一个
-            const exists = data.numbers.find((n: WhatsAppNumber) => n.id === currentNumberRef.current.id);
-            if (!exists) {
-              currentNumberRef.current = data.numbers[0];
-              setDisplayNumber(data.numbers[0]);
-            }
+          if (data.number) {
+            assignedRef.current = data.number;
+            setAssignedNumber(data.number);
           }
         }
       } catch {
         // 使用默认号码
       }
     }
-    fetchNumbers();
+    fetchAssigned();
   }, []);
 
   // 记录点击统计
@@ -144,27 +137,16 @@ export default function SportsLanding() {
     }
   };
 
-  // 处理 WhatsApp 点击：先记录当前号码，再打开链接，最后切换到下一个
+  // 处理 WhatsApp 点击：记录本次分配号码的统计，打开该号码的链接
   const handleWhatsAppClick = (location: string) => {
-    const current = currentNumberRef.current;
-    const phone = current.phone;
-    const link = `https://wa.me/${phone}?text=${encodeURIComponent(
+    const current = assignedRef.current;
+    const link = `https://wa.me/${current.phone}?text=${encodeURIComponent(
       "Hi, I'm interested in your products. Could you send me the price list?"
     )}`;
 
-    // 1. 记录点击（使用当前号码）
-    recordClick(current.id, phone, location);
+    recordClick(current.id, current.phone, location);
     trackWhatsAppClick(location);
-
-    // 2. 打开 WhatsApp 链接
     window.open(link, '_blank', 'noopener,noreferrer');
-
-    // 3. 轮播到下一个号码
-    const currentIdx = numbers.findIndex((n) => n.id === current.id);
-    const nextIdx = (currentIdx + 1) % numbers.length;
-    const nextNumber = numbers[nextIdx];
-    currentNumberRef.current = nextNumber;
-    setDisplayNumber(nextNumber);
   };
 
   useEffect(() => {
