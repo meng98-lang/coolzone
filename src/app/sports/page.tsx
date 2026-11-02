@@ -98,7 +98,7 @@ function trackWhatsAppClick(location: string) {
 
 // 默认号码（API 失败时的兜底）
 const DEFAULT_NUMBERS: WhatsAppNumber[] = [
-  { id: 1, phone: '13142298696', display: '+86 131 4229 8696', sort_order: 1 },
+  { id: 1, phone: '13142298696', display: '+1 314 229 8696', sort_order: 1 },
   { id: 2, phone: '16052159727', display: '+1 605 215 9727', sort_order: 2 },
   { id: 3, phone: '19413847783', display: '+1 941 384 7783', sort_order: 3 },
   { id: 4, phone: '12392815901', display: '+1 239 281 5901', sort_order: 4 },
@@ -107,9 +107,7 @@ const DEFAULT_NUMBERS: WhatsAppNumber[] = [
 export default function SportsLanding() {
   const [active, setActive] = useState('');
   const [numbers, setNumbers] = useState<WhatsAppNumber[]>(DEFAULT_NUMBERS);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const indexRef = useRef(0);
-  const numbersRef = useRef<WhatsAppNumber[]>(DEFAULT_NUMBERS);
+  const [currentNumber, setCurrentNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
 
   // 获取 WhatsApp 号码列表
   useEffect(() => {
@@ -120,7 +118,10 @@ export default function SportsLanding() {
           const data = await res.json();
           if (data.numbers && data.numbers.length > 0) {
             setNumbers(data.numbers);
-            numbersRef.current = data.numbers;
+            // 如果当前号码不在新列表中，重置为第一个
+            if (!data.numbers.find((n: WhatsAppNumber) => n.id === currentNumber.id)) {
+              setCurrentNumber(data.numbers[0]);
+            }
           }
         }
       } catch {
@@ -130,19 +131,12 @@ export default function SportsLanding() {
     fetchNumbers();
   }, []);
 
-  // 同步 currentIndex 到 ref
-  useEffect(() => {
-    indexRef.current = currentIndex;
-  }, [currentIndex]);
-
   // 记录点击统计（使用 sendBeacon 确保请求完成）
   const recordClick = (numberId: number, phone: string, location: string) => {
     const payload = JSON.stringify({ numberId, phone, location });
-    // 优先使用 sendBeacon（页面跳转时也能发送）
     if (navigator.sendBeacon) {
       navigator.sendBeacon('/api/whatsapp/click', new Blob([payload], { type: 'application/json' }));
     } else {
-      // 降级到 fetch + keepalive
       fetch('/api/whatsapp/click', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -154,26 +148,21 @@ export default function SportsLanding() {
 
   // 获取当前号码的 WhatsApp 链接
   const getWaLink = () => {
-    const num = numbers[currentIndex];
-    const phone = num?.phone || DEFAULT_NUMBERS[0].phone;
-    return `https://wa.me/${phone}?text=${encodeURIComponent(
+    return `https://wa.me/${currentNumber.phone}?text=${encodeURIComponent(
       "Hi, I'm interested in your products. Could you send me the price list?"
     )}`;
   };
 
   // 处理 WhatsApp 点击（轮播到下一个号码）
   const handleWhatsAppClick = (location: string) => {
-    const idx = indexRef.current;
-    const nums = numbersRef.current;
-    const num = nums[idx];
-    if (num) {
-      recordClick(num.id, num.phone, location);
-    }
+    // 记录当前显示的号码
+    recordClick(currentNumber.id, currentNumber.phone, location);
     trackWhatsAppClick(location);
+    
     // 轮播到下一个号码
-    const nextIdx = (idx + 1) % nums.length;
-    indexRef.current = nextIdx;
-    setCurrentIndex(nextIdx);
+    const currentIdx = numbers.findIndex((n) => n.id === currentNumber.id);
+    const nextIdx = (currentIdx + 1) % numbers.length;
+    setCurrentNumber(numbers[nextIdx]);
   };
 
   useEffect(() => {
