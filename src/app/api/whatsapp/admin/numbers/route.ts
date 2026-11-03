@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/whatsapp/admin/numbers - 添加新号码
+// POST /api/whatsapp/admin/numbers - 添加新号码（无数量限制）
 export async function POST(request: NextRequest) {
   if (!verifyPassword(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -45,16 +45,17 @@ export async function POST(request: NextRequest) {
 
     if (!phone || !display) {
       return NextResponse.json(
-        { error: 'Missing phone or display' },
+        { error: '请填写号码和显示文本' },
         { status: 400 }
       );
     }
 
+    const cleanPhone = phone.replace(/\D/g, '');
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('whatsapp_numbers')
       .insert({
-        phone: phone.replace(/\D/g, ''),
+        phone: cleanPhone,
         display,
         sort_order: sortOrder || 99,
         enabled: true,
@@ -62,14 +63,21 @@ export async function POST(request: NextRequest) {
       .select()
       .single();
 
-    if (error) throw error;
+    if (error) {
+      // 唯一约束冲突：号码已存在
+      if (error.code === '23505' || error.message.includes('duplicate') || error.message.includes('unique')) {
+        return NextResponse.json(
+          { error: `号码 ${cleanPhone} 已存在，不能重复添加` },
+          { status: 409 }
+        );
+      }
+      throw error;
+    }
 
     return NextResponse.json({ success: true, number: data });
   } catch (err) {
     console.error('Failed to add number:', err);
-    return NextResponse.json(
-      { error: 'Failed to add number' },
-      { status: 500 }
-    );
+    const msg = err instanceof Error ? err.message : '添加失败';
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
