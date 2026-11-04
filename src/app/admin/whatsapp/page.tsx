@@ -20,6 +20,12 @@ interface NumberStats {
   todayClicks: number;
 }
 
+interface HostStats {
+  host: string;
+  totalClicks: number;
+  todayClicks: number;
+}
+
 export default function WhatsAppAdminPage() {
   const [password, setPassword] = useState('');
   const [isAuth, setIsAuth] = useState(false);
@@ -27,6 +33,7 @@ export default function WhatsAppAdminPage() {
   const [stats, setStats] = useState<NumberStats[]>([]);
   const [totalClicks, setTotalClicks] = useState(0);
   const [todayTotal, setTodayTotal] = useState(0);
+  const [byHost, setByHost] = useState<HostStats[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -62,6 +69,7 @@ export default function WhatsAppAdminPage() {
       setStats(statsData.stats || []);
       setTotalClicks(statsData.totalClicks || 0);
       setTodayTotal(statsData.todayTotal || 0);
+      setByHost(statsData.byHost || []);
       setIsAuth(true);
       setError('');
     } catch (err) {
@@ -254,6 +262,31 @@ export default function WhatsAppAdminPage() {
           {success}
         </div>
       )}
+
+      {/* 按域名分组的客服客资统计 */}
+      <div className="bg-white rounded-2xl shadow p-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-1 flex items-center gap-2">
+          <BarChart3 className="w-5 h-5" />
+          各客服/广告组客资（按域名统计）
+        </h2>
+        <p className="text-xs text-gray-400 mb-4">
+          每个客服用独立域名投放：主站 jiangtang.store、kf1~kf4.jiangtang.store。此处统计各域名的 WhatsApp 点击客资数。
+        </p>
+        {byHost.length === 0 ? (
+          <p className="text-sm text-gray-400">暂无域名统计数据</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {byHost.map((h) => (
+              <div key={h.host} className="rounded-xl border border-gray-200 p-4">
+                <p className="text-sm font-semibold text-gray-900 truncate">{h.host}</p>
+                <p className="mt-1 text-xs text-gray-500">
+                  今日 <strong className="text-green-600">{h.todayClicks}</strong> · 总计 <strong className="text-blue-600">{h.totalClicks}</strong>
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* 添加新号码 */}
       <div className="bg-white rounded-2xl shadow p-6">

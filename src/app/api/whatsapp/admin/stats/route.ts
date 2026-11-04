@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     // 获取每个号码的点击次数
     const { data: clicks, error: clicksError } = await supabase
       .from('whatsapp_clicks')
-      .select('number_id, phone, location, created_at');
+      .select('number_id, phone, location, host, created_at');
 
     if (clicksError) throw clicksError;
 
@@ -56,8 +56,20 @@ export async function GET(request: NextRequest) {
       c.created_at.startsWith(today)
     ).length;
 
+    // 按域名分组统计（每个客服/广告组对应一个域名）
+    const byHostMap = new Map<string, { host: string; totalClicks: number; todayClicks: number }>();
+    for (const c of clicks || []) {
+      const h = c.host || 'jiangtang.store（老数据/未知）';
+      const entry = byHostMap.get(h) || { host: h, totalClicks: 0, todayClicks: 0 };
+      entry.totalClicks++;
+      if (c.created_at.startsWith(today)) entry.todayClicks++;
+      byHostMap.set(h, entry);
+    }
+    const byHost = Array.from(byHostMap.values()).sort((a, b) => b.totalClicks - a.totalClicks);
+
     return NextResponse.json({
       stats,
+      byHost,
       totalClicks,
       todayTotal,
     });

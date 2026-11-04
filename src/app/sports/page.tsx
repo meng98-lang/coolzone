@@ -126,7 +126,7 @@ export default function SportsLanding() {
 
   // 记录点击统计
   const recordClick = (numberId: number, phone: string, location: string) => {
-    const payload = JSON.stringify({ numberId, phone, location });
+    const payload = JSON.stringify({ numberId, phone, location, host: window.location.hostname });
     if (navigator.sendBeacon) {
       navigator.sendBeacon('/api/whatsapp/click', new Blob([payload], { type: 'application/json' }));
     } else {

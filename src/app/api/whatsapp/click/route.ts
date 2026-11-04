@@ -5,7 +5,7 @@ import { getSupabaseClient } from '@/storage/database/supabase-client';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { numberId, phone, location } = body;
+    const { numberId, phone, location, host } = body;
 
     if (!phone || !location) {
       return NextResponse.json(
@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
       number_id: numberId || null,
       phone,
       location,
+      host: typeof host === 'string' ? host.slice(0, 100) : null,
       user_agent: userAgent,
       referrer,
     });
