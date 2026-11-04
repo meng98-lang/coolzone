@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { phone, display, sortOrder } = body;
+    const { phone, display, sortOrder, host } = body;
 
     if (!phone || !display) {
       return NextResponse.json(
@@ -51,6 +51,9 @@ export async function POST(request: NextRequest) {
     }
 
     const cleanPhone = phone.replace(/\D/g, '');
+    const cleanHost = typeof host === 'string' && host.trim()
+      ? host.trim().replace(/^www\./, '').toLowerCase()
+      : null;
     const supabase = getSupabaseClient();
     const { data, error } = await supabase
       .from('whatsapp_numbers')
@@ -59,6 +62,7 @@ export async function POST(request: NextRequest) {
         display,
         sort_order: sortOrder || 99,
         enabled: true,
+        host: cleanHost,
       })
       .select()
       .single();

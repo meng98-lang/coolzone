@@ -20,7 +20,7 @@ export async function PUT(
   try {
     const { id } = await params;
     const body = await request.json();
-    const { phone, display, enabled, sortOrder } = body;
+    const { phone, display, enabled, sortOrder, host } = body;
 
     const supabase = getSupabaseClient();
     const updateData: Record<string, unknown> = {
@@ -31,6 +31,12 @@ export async function PUT(
     if (display !== undefined) updateData.display = display;
     if (enabled !== undefined) updateData.enabled = enabled;
     if (sortOrder !== undefined) updateData.sort_order = sortOrder;
+    // host 可显式传 null/空串解除绑定（转为全局号码）
+    if (host !== undefined) {
+      updateData.host = typeof host === 'string' && host.trim()
+        ? host.trim().replace(/^www\./, '').toLowerCase()
+        : null;
+    }
 
     const { data, error } = await supabase
       .from('whatsapp_numbers')

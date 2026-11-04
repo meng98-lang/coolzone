@@ -9,6 +9,7 @@ interface WhatsAppNumber {
   display: string;
   enabled: boolean;
   sort_order: number;
+  host: string | null;
   created_at: string;
 }
 
@@ -26,6 +27,16 @@ interface HostStats {
   todayClicks: number;
 }
 
+// 可绑定的客服域名（空 = 全局通用，所有域名都参与轮播）
+const HOST_OPTIONS = [
+  { value: '', label: '全局通用（所有域名轮播）' },
+  { value: 'jiangtang.store', label: 'jiangtang.store（主域名/客服1）' },
+  { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服2）' },
+  { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服3）' },
+  { value: 'kf3.jiangtang.store', label: 'kf3.jiangtang.store（客服4）' },
+  { value: 'kf4.jiangtang.store', label: 'kf4.jiangtang.store（客服5）' },
+];
+
 export default function WhatsAppAdminPage() {
   const [password, setPassword] = useState('');
   const [isAuth, setIsAuth] = useState(false);
@@ -41,12 +52,14 @@ export default function WhatsAppAdminPage() {
   // 新增号码表单
   const [newPhone, setNewPhone] = useState('');
   const [newDisplay, setNewDisplay] = useState('');
+  const [newHost, setNewHost] = useState('');
   const [adding, setAdding] = useState(false);
 
   // 编辑状态
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editPhone, setEditPhone] = useState('');
   const [editDisplay, setEditDisplay] = useState('');
+  const [editHost, setEditHost] = useState('');
 
   const fetchData = async (pwd: string) => {
     try {
@@ -106,6 +119,7 @@ export default function WhatsAppAdminPage() {
           phone: newPhone,
           display: newDisplay,
           sortOrder: numbers.length + 1,
+          host: newHost || null,
         }),
       });
 
@@ -117,6 +131,7 @@ export default function WhatsAppAdminPage() {
       setSuccess('号码添加成功');
       setNewPhone('');
       setNewDisplay('');
+      setNewHost('');
       fetchData(password);
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
@@ -137,6 +152,7 @@ export default function WhatsAppAdminPage() {
         body: JSON.stringify({
           phone: editPhone,
           display: editDisplay,
+          host: editHost || null,
         }),
       });
 
@@ -300,15 +316,24 @@ export default function WhatsAppAdminPage() {
             value={newPhone}
             onChange={(e) => setNewPhone(e.target.value)}
             placeholder="号码（如：13142298696）"
-            className="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+            className="flex-1 min-w-[180px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
           />
           <input
             type="text"
             value={newDisplay}
             onChange={(e) => setNewDisplay(e.target.value)}
-            placeholder="显示文本（如：+86 131 4229 8696）"
-            className="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+            placeholder="显示文本（如：+1 314 229 8696）"
+            className="flex-1 min-w-[180px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
           />
+          <select
+            value={newHost}
+            onChange={(e) => setNewHost(e.target.value)}
+            className="min-w-[220px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 bg-white"
+          >
+            {HOST_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
           <button
             type="submit"
             disabled={adding}
@@ -324,7 +349,7 @@ export default function WhatsAppAdminPage() {
         <div className="px-6 py-4 border-b border-gray-200">
           <h2 className="text-lg font-bold text-gray-900">号码列表</h2>
           <p className="text-sm text-gray-500 mt-1">
-            前台将按顺序轮播显示启用的号码
+            绑定专属域名的号码只在该域名轮播；「全局轮播」号码在没有绑定号码的域名下使用
           </p>
         </div>
         <div className="divide-y divide-gray-200">
@@ -350,6 +375,15 @@ export default function WhatsAppAdminPage() {
                         onChange={(e) => setEditDisplay(e.target.value)}
                         className="px-3 py-1 border border-gray-300 rounded text-sm"
                       />
+                      <select
+                        value={editHost}
+                        onChange={(e) => setEditHost(e.target.value)}
+                        className="px-3 py-1 border border-gray-300 rounded text-sm bg-white"
+                      >
+                        {HOST_OPTIONS.map((o) => (
+                          <option key={o.value} value={o.value}>{o.label}</option>
+                        ))}
+                      </select>
                       <button
                         onClick={() => handleUpdate(num.id)}
                         className="px-3 py-1 bg-green-600 text-white rounded text-sm"
@@ -369,6 +403,13 @@ export default function WhatsAppAdminPage() {
                       <div>
                         <p className="font-medium text-gray-900">{num.display}</p>
                         <p className="text-sm text-gray-500">{num.phone}</p>
+                        <p className="text-xs mt-0.5">
+                          {num.host ? (
+                            <span className="inline-block px-2 py-0.5 bg-purple-50 text-purple-600 rounded">专属：{num.host}</span>
+                          ) : (
+                            <span className="inline-block px-2 py-0.5 bg-gray-100 text-gray-500 rounded">全局轮播</span>
+                          )}
+                        </p>
                       </div>
                     </div>
                   )}
@@ -396,6 +437,7 @@ export default function WhatsAppAdminPage() {
                           setEditingId(num.id);
                           setEditPhone(num.phone);
                           setEditDisplay(num.display);
+                          setEditHost(num.host || '');
                         }}
                         className="p-2 text-blue-600 bg-blue-50 rounded-lg"
                       >
