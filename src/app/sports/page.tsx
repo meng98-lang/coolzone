@@ -104,6 +104,8 @@ export default function SportsLanding() {
   // 当前分配给本次访问的号码（页面加载时由服务端轮播分配，所有按钮统一使用）
   const [assignedNumber, setAssignedNumber] = useState<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
   const assignedRef = useRef<WhatsAppNumber>(DEFAULT_NUMBERS[0]);
+  // 服务端号码是否加载成功（未成功前的兜底号码不参与点击统计，避免统计到未配置的号码）
+  const loadedRef = useRef(false);
 
   // 页面加载时：从服务端获取轮播分配的号码（每次访问递增）
   useEffect(() => {
@@ -115,6 +117,7 @@ export default function SportsLanding() {
           if (data.number) {
             assignedRef.current = data.number;
             setAssignedNumber(data.number);
+            loadedRef.current = true;
           }
         }
       } catch {
@@ -146,7 +149,10 @@ export default function SportsLanding() {
       "Hi, I'm interested in your products. Could you send me the price list?"
     )}`;
 
-    recordClick(current.id, current.phone, location);
+    // 仅统计服务端分配的真实号码；兜底号码（API 未加载成功）不上报，保证统计准确
+    if (loadedRef.current) {
+      recordClick(current.id, current.phone, location);
+    }
     trackWhatsAppClick(location);
     window.open(link, '_blank', 'noopener,noreferrer');
   };
