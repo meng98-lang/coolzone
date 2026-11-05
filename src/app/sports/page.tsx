@@ -25,11 +25,12 @@ const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
 const TIKTOK_PIXEL_ID_2 = 'DBLC7BRC77UFMFQA82O0';
 
 // Google Ads 转化跟踪（gg01 域名投放用）：
-// 填入转化 ID（形如 AW-123456789）和转化标签后自动加载 gtag.js，
-// 点击任意 WhatsApp 按钮即上报一次 conversion。留空则不加载任何谷歌脚本。
-const GOOGLE_ADS_ID = ''; // 例如 'AW-1234567890'
-const GOOGLE_ADS_CONVERSION_LABEL = ''; // 例如 'AbCdEfGhIjKlMnO'
-const GOOGLE_ADS_ENABLED = Boolean(GOOGLE_ADS_ID && GOOGLE_ADS_CONVERSION_LABEL);
+// GOOGLE_ADS_ID 已配置：全站加载 gtag.js（谷歌后台可检测到代码）。
+// GOOGLE_ADS_CONVERSION_LABEL 配置后，点击任意 WhatsApp 按钮即上报一次 conversion。
+const GOOGLE_ADS_ID = 'AW-18555164796';
+const GOOGLE_ADS_CONVERSION_LABEL = ''; // 例如 'AbCdEfGhIjKlMnO'，填入后开始上报转化
+const GOOGLE_ADS_ENABLED = Boolean(GOOGLE_ADS_ID);
+const GOOGLE_ADS_CONVERSION_ENABLED = Boolean(GOOGLE_ADS_ID && GOOGLE_ADS_CONVERSION_LABEL);
 
 interface WhatsAppNumber {
   id: number;
@@ -92,9 +93,9 @@ function track(event: string, params?: Record<string, unknown>) {
   }
 }
 
-// 谷歌广告转化上报：点击 WhatsApp 按钮 = 一次转化
+// 谷歌广告转化上报：点击 WhatsApp 按钮 = 一次转化（需已配置转化标签）
 function trackGoogleConversion() {
-  if (!GOOGLE_ADS_ENABLED) return;
+  if (!GOOGLE_ADS_CONVERSION_ENABLED) return;
   try {
     const w = window as unknown as { gtag?: (...args: unknown[]) => void };
     if (typeof w.gtag === 'function') {
