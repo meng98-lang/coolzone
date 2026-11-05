@@ -30,11 +30,12 @@ interface HostStats {
 // 可绑定的客服域名（空 = 全局通用，所有域名都参与轮播）
 const HOST_OPTIONS = [
   { value: '', label: '全局通用（所有域名轮播）' },
-  { value: 'jiangtang.store', label: 'jiangtang.store（主域名/客服1）' },
-  { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服2）' },
-  { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服3）' },
-  { value: 'kf3.jiangtang.store', label: 'kf3.jiangtang.store（客服4）' },
-  { value: 'kf4.jiangtang.store', label: 'kf4.jiangtang.store（客服5）' },
+  { value: 'jiangtang.store', label: 'jiangtang.store（主域名）' },
+  { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服）' },
+  { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服）' },
+  { value: 'kf3.jiangtang.store', label: 'kf3.jiangtang.store（客服）' },
+  { value: 'kf4.jiangtang.store', label: 'kf4.jiangtang.store（客服）' },
+  { value: 'gg01.jiangtang.store', label: 'gg01.jiangtang.store（谷歌投放）' },
 ];
 
 export default function WhatsAppAdminPage() {
