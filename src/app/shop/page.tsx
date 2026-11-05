@@ -432,7 +432,7 @@ export default function ShopPage() {
           <p className="mt-6 text-sm text-gray-400">
             For more product info &amp; availability, contact our team on{' '}
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold hover:underline">
-              WhatsApp +1 8014052006
+              WhatsApp +852 60514855
             </a>
           </p>
         </div>
@@ -523,7 +523,7 @@ export default function ShopPage() {
                   </div>
                   <div className="mt-4 flex gap-2">
                     <a
-                      href={waLink(data?.whatsappNumber || '18014052006', data?.whatsappMessage || '', p.name)}
+                      href={waLink(data?.whatsappNumber || '85260514855', data?.whatsappMessage || '', p.name)}
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
@@ -546,7 +546,7 @@ export default function ShopPage() {
         <p className="text-center text-sm text-gray-400 mt-8">
           Want the full catalog with all dosages &amp; pricing?{' '}
           <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold hover:underline">
-            Contact us on WhatsApp +1 8014052006
+            Contact us on WhatsApp +852 60514855
           </a>
         </p>
       </section>
@@ -680,12 +680,12 @@ export default function ShopPage() {
             <p className="text-sm text-gray-400">
               For more product information, please contact our customer service:{' '}
               <a
-                href={`https://wa.me/${(data?.whatsappNumber || '18014052006').replace(/\D/g, '')}`}
+                href={`https://wa.me/${(data?.whatsappNumber || '85260514855').replace(/\D/g, '')}`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-[#25D366] font-semibold"
               >
-                WhatsApp +1 8014052006
+                WhatsApp +852 60514855
               </a>
             </p>
           </div>
@@ -878,7 +878,7 @@ export default function ShopPage() {
                 ) : null}
                 <p className="text-xs text-gray-400 mt-3">
                   For more product information, please contact our customer service on{' '}
-                  <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold">WhatsApp +1 8014052006</a>.
+                  <a href={whatsappHref} target="_blank" rel="noreferrer" className="text-[#25D366] font-semibold">WhatsApp +852 60514855</a>.
                 </p>
                 <div className="mt-6 flex flex-col gap-2">
                   <button
@@ -888,7 +888,7 @@ export default function ShopPage() {
                     Add to Cart — {currency} {detail.price.toFixed(2)}
                   </button>
                   <a
-                    href={waLink(data?.whatsappNumber || '18014052006', data?.whatsappMessage || '', detail.name)}
+                    href={waLink(data?.whatsappNumber || '85260514855', data?.whatsappMessage || '', detail.name)}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-black font-bold py-3.5 transition flex items-center justify-center gap-2"

@@ -334,7 +334,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
   const { data } = await getClient().from('shop_settings').select('*').eq('id', 1).maybeSingle();
   return {
     siteName: data?.site_name || 'GSJ',
-    whatsappNumber: data?.whatsapp_number || '18014052006',
+    whatsappNumber: data?.whatsapp_number || '85260514855',
     whatsappMessage: data?.whatsapp_message || 'Hi, I would like more product information.',
     adminPassword: data?.admin_password || 'gsj2024',
     currency: data?.currency || 'usd',
@@ -345,7 +345,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
     squareEnvironment: data?.square_environment || 'production',
     companyName: data?.company_name || 'GSJ Outdoor Tech LLC',
     companyAddress: data?.company_address || '1500 N Grant St Ste R, Denver, CO 80203, US',
-    companyPhone: data?.company_phone || '+1 8014052006',
+    companyPhone: data?.company_phone || '+852 60514855',
   };
 }
 
