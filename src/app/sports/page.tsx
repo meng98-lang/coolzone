@@ -24,6 +24,13 @@ import {
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
 const TIKTOK_PIXEL_ID_2 = 'DBLC7BRC77UFMFQA82O0';
 
+// Google Ads 转化跟踪（gg01 域名投放用）：
+// 填入转化 ID（形如 AW-123456789）和转化标签后自动加载 gtag.js，
+// 点击任意 WhatsApp 按钮即上报一次 conversion。留空则不加载任何谷歌脚本。
+const GOOGLE_ADS_ID = ''; // 例如 'AW-1234567890'
+const GOOGLE_ADS_CONVERSION_LABEL = ''; // 例如 'AbCdEfGhIjKlMnO'
+const GOOGLE_ADS_ENABLED = Boolean(GOOGLE_ADS_ID && GOOGLE_ADS_CONVERSION_LABEL);
+
 interface WhatsAppNumber {
   id: number;
   phone: string;
@@ -85,10 +92,26 @@ function track(event: string, params?: Record<string, unknown>) {
   }
 }
 
+// 谷歌广告转化上报：点击 WhatsApp 按钮 = 一次转化
+function trackGoogleConversion() {
+  if (!GOOGLE_ADS_ENABLED) return;
+  try {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'conversion', {
+        send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
+      });
+    }
+  } catch {
+    /* gtag not ready — ignore */
+  }
+}
+
 function trackWhatsAppClick(location: string) {
   const p = { content_name: location };
   track('ClickButton', p);
   track('WhatsAppClick', p);
+  trackGoogleConversion();
 }
 
 // 默认号码（API 失败时的兜底）
@@ -180,6 +203,24 @@ export default function SportsLanding() {
           }(window, document, 'ttq');
         `}
       </Script>
+
+      {/* Google Ads gtag.js（仅当配置了转化 ID 与标签时加载） */}
+      {GOOGLE_ADS_ENABLED && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GOOGLE_ADS_ID}');
+            `}
+          </Script>
+        </>
+      )}
 
       {/* <body id="bg"> (visual layer) */}
       <div className="pointer-events-none fixed inset-0 z-0">

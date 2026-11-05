@@ -45,9 +45,9 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get('host') || '';
 
   // jiangtang.store 独立站：根路径直接展示 /sports 落地页（地址栏保持域名，不跳转）。
-  // 含主域名 + kf1~kf4 共 5 个客服二级域名，内容与主域名一致，统计按域名区分。
+  // 含主域名 + kf1~kf4 客服域名 + gg01 谷歌投放域名，内容与主域名一致，统计按域名区分。
   // 其余明确路径（/sports、静态资源、_next）正常放行，避免该域名落到多语言首页。
-  if (/^(www\.|kf[1-4]\.)?jiangtang\.store$/i.test(host)) {
+  if (/^(www\.|kf[1-4]\.|gg01\.)?jiangtang\.store$/i.test(host)) {
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
       u.pathname = '/sports';
