@@ -316,14 +316,14 @@ export default function WhatsAppAdminPage() {
             type="text"
             value={newPhone}
             onChange={(e) => setNewPhone(e.target.value)}
-            placeholder="号码（如：13142298696）"
+            placeholder="号码（如：85260514855）"
             className="flex-1 min-w-[180px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
           />
           <input
             type="text"
             value={newDisplay}
             onChange={(e) => setNewDisplay(e.target.value)}
-            placeholder="显示文本（如：+1 314 229 8696）"
+            placeholder="显示文本（如：+852 6051 4855）"
             className="flex-1 min-w-[180px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
           />
           <select

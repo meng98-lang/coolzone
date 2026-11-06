@@ -115,21 +115,12 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-// 默认号码（API 失败时的兜底）
-const DEFAULT_NUMBERS: WhatsAppNumber[] = [
-  { id: 1, phone: '13142298696', display: '+1 314 229 8696', sort_order: 1 },
-  { id: 2, phone: '16052159727', display: '+1 605 215 9727', sort_order: 2 },
-  { id: 3, phone: '19413847783', display: '+1 941 384 7783', sort_order: 3 },
-  { id: 4, phone: '12392815901', display: '+1 239 281 5901', sort_order: 4 },
-];
-
 export default function SportsLanding({ initialNumber }: { initialNumber: WhatsAppNumber | null }) {
   const [active, setActive] = useState('');
-  // 本次访问分配的号码：由服务端渲染时直接下发（HTML 直出，无加载空窗）。
-  // 仅当服务端实在无号可用时才退回 DEFAULT_NUMBERS 兜底展示。
-  const [assignedNumber] = useState<WhatsAppNumber>(initialNumber ?? DEFAULT_NUMBERS[0]);
-  const assignedRef = useRef<WhatsAppNumber>(initialNumber ?? DEFAULT_NUMBERS[0]);
-  // 号码是否来自服务端真实配置（兜底号码不参与点击统计，避免统计到未配置的号码）
+  // 本次访问分配的号码：服务端渲染时按域名绑定下发（HTML 直出，无加载空窗）。
+  // 无硬编码兜底号码——所有跳转号码必须来自后台真实配置。
+  const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
+  // 号码是否来自服务端真实配置（仅真实号码参与点击统计）
   const loadedRef = useRef(Boolean(initialNumber));
 
   // 记录点击统计
@@ -150,11 +141,16 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
   // 处理 WhatsApp 点击：记录本次分配号码的统计，打开该号码的链接
   const handleWhatsAppClick = (location: string) => {
     const current = assignedRef.current;
+    if (!current) {
+      // 后台未配置任何启用号码（极端情况）：不跳转到任何硬编码号码
+      alert('Please try again later.');
+      return;
+    }
     const link = `https://wa.me/${current.phone}?text=${encodeURIComponent(
       "Hi, I'm interested in your products. Could you send me the price list?"
     )}`;
 
-    // 仅统计服务端分配的真实号码；兜底号码（API 未加载成功）不上报，保证统计准确
+    // 仅统计服务端分配的真实号码
     if (loadedRef.current) {
       recordClick(current.id, current.phone, location);
     }
