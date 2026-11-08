@@ -20,9 +20,10 @@ import {
  * Primary conversion: Click-to-WhatsApp (quote request).
  * TikTok Pixel: page() on load + WhatsAppClick / Lead events on CTA.
  */
-// 老户 + 新户双像素，事件同时上报到两个 TikTok 广告账户
+// 三个 TikTok 广告户像素，事件同时上报到三个账户（老户 + 新户 + 第三户）
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
 const TIKTOK_PIXEL_ID_2 = 'DBLC7BRC77UFMFQA82O0';
+const TIKTOK_PIXEL_ID_3 = 'DAMDF8RC77U1BM0BTGL0';
 
 // Google Ads 转化跟踪（gg01 域名投放用）：
 // GOOGLE_ADS_ID 已配置：全站加载 gtag.js（谷歌后台可检测到代码）。
@@ -177,6 +178,7 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
             w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
             ttq.load('${TIKTOK_PIXEL_ID}');
             ttq.load('${TIKTOK_PIXEL_ID_2}');
+            ttq.load('${TIKTOK_PIXEL_ID_3}');
             ttq.page();
           }(window, document, 'ttq');
         `}
