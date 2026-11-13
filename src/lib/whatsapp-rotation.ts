@@ -15,8 +15,23 @@ export interface AssignedNumber {
  *   3. 所有启用号码（兜底共享，防止配置空窗期无号可用）
  *
  * 同时被 /api/whatsapp/rotate（API）与 /sports 页面（服务端直出）调用。
+ * 跨境网络偶发超时，内置重试（最多 3 次）。
  */
 export async function assignWhatsAppNumber(host: string): Promise<AssignedNumber | null> {
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const result = await assignOnce(host);
+    if (result) return result;
+    if (attempt < maxAttempts) {
+      console.warn(`assignWhatsAppNumber attempt ${attempt} failed, retrying...`);
+      await new Promise((r) => setTimeout(r, 400 * attempt));
+    }
+  }
+  console.error('assignWhatsAppNumber: all attempts failed for host', host);
+  return null;
+}
+
+async function assignOnce(host: string): Promise<AssignedNumber | null> {
   try {
     const supabase = getSupabaseClient();
     const normalizedHost = (host || '').replace(/^www\./, '').toLowerCase();
@@ -83,7 +98,7 @@ export async function assignWhatsAppNumber(host: string): Promise<AssignedNumber
       sort_order: currentNumber.sort_order,
     };
   } catch (err) {
-    console.error('Failed to assign WhatsApp number:', err);
+    console.error('Failed to assign WhatsApp number (attempt):', err);
     return null;
   }
 }

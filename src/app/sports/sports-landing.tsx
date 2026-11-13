@@ -124,6 +124,33 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
   // 号码是否来自服务端真实配置（仅真实号码参与点击统计）
   const loadedRef = useRef(Boolean(initialNumber));
 
+  // SSR 兜底：服务端偶发网络超时未取到号码时，客户端补拉一次（API 与页面运行在不同时刻/实例，可互补）
+  useEffect(() => {
+    if (assignedRef.current) return;
+    let cancelled = false;
+    (async () => {
+      for (let i = 0; i < 3 && !cancelled; i++) {
+        try {
+          const res = await fetch('/api/whatsapp/rotate', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.number && !cancelled) {
+              assignedRef.current = data.number;
+              loadedRef.current = true;
+              return;
+            }
+          }
+        } catch {
+          /* 网络抖动，重试 */
+        }
+        await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // 记录点击统计
   const recordClick = (numberId: number, phone: string, location: string) => {
     const payload = JSON.stringify({ numberId, phone, location, host: window.location.hostname });
