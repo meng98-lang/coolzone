@@ -176,7 +176,7 @@ const PT: Translations = {
   footerContact: 'Contato via WhatsApp',
   waMessage: 'Olá, tenho interesse nos seus produtos. Pode me enviar a lista de preços?',
   noNumberAlert: 'Por favor, tente novamente mais tarde.',
-  brBanner: 'Estoque local em São Paulo · Entrega em 4–7 dias para todo o Brasil',
+  brBanner: 'Linha completa de Peptídeos · Estoque local em São Paulo · Entrega em 4–7 dias para todo o Brasil',
 };
 
 const TRANSLATIONS: Record<Locale, Translations> = { en: EN, pt: PT };
