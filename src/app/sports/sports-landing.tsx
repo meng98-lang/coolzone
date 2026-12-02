@@ -13,25 +13,21 @@ import {
   Target,
   Zap,
   Check,
+  MapPin,
 } from 'lucide-react';
 
-/**
- * Sports / Performance Products — English landing page.
- * Primary conversion: Click-to-WhatsApp (quote request).
- * TikTok Pixel: page() on load + WhatsAppClick / Lead events on CTA.
- */
 // 三个 TikTok 广告户像素，事件同时上报到三个账户（老户 + 新户 + 第三户）
 const TIKTOK_PIXEL_ID = 'DAQ0T3RC77U17TEHS070';
 const TIKTOK_PIXEL_ID_2 = 'DBLC7BRC77UFMFQA82O0';
 const TIKTOK_PIXEL_ID_3 = 'DAMDF8RC77U1BM0BTGL0';
 
-// Google Ads 转化跟踪（gg01 域名投放用）：
-// GOOGLE_ADS_ID 已配置：全站加载 gtag.js（谷歌后台可检测到代码）。
-// GOOGLE_ADS_CONVERSION_LABEL 配置后，点击任意 WhatsApp 按钮即上报一次 conversion。
+// Google Ads 转化跟踪（gg01 域名投放用）
 const GOOGLE_ADS_ID = 'AW-18555164796';
 const GOOGLE_ADS_CONVERSION_LABEL = 'w-D7CM3xsrIdEPyw5Y9F';
 const GOOGLE_ADS_ENABLED = Boolean(GOOGLE_ADS_ID);
 const GOOGLE_ADS_CONVERSION_ENABLED = Boolean(GOOGLE_ADS_ID && GOOGLE_ADS_CONVERSION_LABEL);
+
+type Locale = 'en' | 'pt';
 
 interface WhatsAppNumber {
   id: number;
@@ -40,48 +36,150 @@ interface WhatsAppNumber {
   sort_order: number;
 }
 
-const NAV_ITEMS = ['Products', 'Why Us', 'Shipping'];
-const TRUST_BADGES = [
-  { icon: ShieldCheck, title: 'Discreet Packaging', desc: 'Plain, secure delivery worldwide' },
-  { icon: Truck, title: 'Worldwide Shipping', desc: 'Reliable global fulfillment' },
-  { icon: Timer, title: 'Consistent Supply', desc: 'Stable stock, dependable service' },
-  { icon: Target, title: 'Trusted Quality', desc: 'Lab-checked product line' },
-];
+interface ProductItem {
+  id: string;
+  name: string;
+  cat: string;
+  tag: string;
+  img: string;
+  badge: string;
+}
 
-const PRODUCTS = [
-  {
-    id: 'testosterone',
-    name: 'Testosterone range',
-    cat: 'Testosterone',
-    tag: 'Base & Enanthate blends',
-    img: '/sports/vial-1.jpeg',
-    badge: 'Core',
-  },
-  {
-    id: 'hgh',
-    name: 'HGH / Growth range',
-    cat: 'HGH',
-    tag: 'Growth hormone formulations',
-    img: '/sports/vial-2.jpeg',
-    badge: 'Growth',
-  },
-  {
-    id: 'peptides',
-    name: 'Peptide range',
-    cat: 'Peptides',
-    tag: 'Research & sports peptides',
-    img: '/sports/vial-3.jpeg',
-    badge: 'Peptides',
-  },
-  {
-    id: 'sports',
-    name: 'Other sports compounds',
-    cat: 'Sports',
-    tag: 'Additional performance compounds',
-    img: '/sports/vial-4.jpeg',
-    badge: 'Extras',
-  },
-];
+interface TrustBadge {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  desc: string;
+}
+
+interface WhyItem {
+  icon: React.ComponentType<{ className?: string }>;
+  t: string;
+  d: string;
+}
+
+interface Translations {
+  navProducts: string;
+  navWhyUs: string;
+  navShipping: string;
+  heroBadge: string;
+  heroTitle1: string;
+  heroTitle2: string;
+  heroDesc: string;
+  heroCta: string;
+  heroBrowse: string;
+  heroWaTitle: string;
+  heroWaSub: string;
+  trustBadges: TrustBadge[];
+  productsLabel: string;
+  productsTitle: string;
+  productsDesc: string;
+  productsAskPrice: string;
+  productsList: ProductItem[];
+  whyLabel: string;
+  whyTitle: string;
+  whyItems: WhyItem[];
+  ctaTitle: string;
+  ctaDesc: string;
+  ctaBtn: string;
+  footerDisclaimer: string;
+  footerContact: string;
+  waMessage: string;
+  noNumberAlert: string;
+  brBanner?: string;
+}
+
+const EN: Translations = {
+  navProducts: 'Products',
+  navWhyUs: 'Why Us',
+  navShipping: 'Shipping',
+  heroBadge: 'Sports & Performance Line',
+  heroTitle1: 'Train harder.',
+  heroTitle2: 'Get stronger.',
+  heroDesc: 'We currently carry <strong>Testosterone, HGH, Peptides</strong> and <strong>other sports compounds</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.',
+  heroCta: 'Chat with us on WhatsApp',
+  heroBrowse: 'Browse Products',
+  heroWaTitle: 'WhatsApp',
+  heroWaSub: 'Instant price list',
+  trustBadges: [
+    { icon: ShieldCheck, title: 'Discreet Packaging', desc: 'Plain, secure delivery worldwide' },
+    { icon: Truck, title: 'Worldwide Shipping', desc: 'Reliable global fulfillment' },
+    { icon: Timer, title: 'Consistent Supply', desc: 'Stable stock, dependable service' },
+    { icon: Target, title: 'Trusted Quality', desc: 'Lab-checked product line' },
+  ],
+  productsLabel: 'Our Line-Up',
+  productsTitle: 'What we carry',
+  productsDesc: 'Choose a category, tap WhatsApp and ask for the full quote list. Fast, clear answers from our team.',
+  productsAskPrice: 'Ask Price',
+  productsList: [
+    { id: 'testosterone', name: 'Testosterone range', cat: 'Testosterone', tag: 'Base & Enanthate blends', img: '/sports/vial-1.jpeg', badge: 'Core' },
+    { id: 'hgh', name: 'HGH / Growth range', cat: 'HGH', tag: 'Growth hormone formulations', img: '/sports/vial-2.jpeg', badge: 'Growth' },
+    { id: 'peptides', name: 'Peptide range', cat: 'Peptides', tag: 'Research & sports peptides', img: '/sports/vial-3.jpeg', badge: 'Peptides' },
+    { id: 'sports', name: 'Other sports compounds', cat: 'Sports', tag: 'Additional performance compounds', img: '/sports/vial-4.jpeg', badge: 'Extras' },
+  ],
+  whyLabel: 'Why Choose Us',
+  whyTitle: 'The advantage',
+  whyItems: [
+    { icon: Dumbbell, t: 'Performance Focused', d: 'A curated range built around sports and training goals.' },
+    { icon: ShieldCheck, t: 'Trusted Quality', d: 'Consistent, lab-checked products with clear lineage.' },
+    { icon: PackageCheck, t: 'Secure & Discreet', d: 'Plain packaging so your delivery stays private.' },
+    { icon: Timer, t: 'Fast Support', d: 'Get answers and quotes directly on WhatsApp, fast.' },
+  ],
+  ctaTitle: 'Ready to get the price list?',
+  ctaDesc: 'Tap below and tell our team which products you are interested in. We will send the full quote on WhatsApp.',
+  ctaBtn: 'Get the Price List',
+  footerDisclaimer: 'Disclaimer: This website provides general product category information. Products shown are for informational purposes. Please consult applicable laws in your jurisdiction and a qualified professional before purchasing or using any product. We do not provide medical advice.',
+  footerContact: 'Contact via WhatsApp',
+  waMessage: "Hi, I'm interested in your products. Could you send me the price list?",
+  noNumberAlert: 'Please try again later.',
+};
+
+const PT: Translations = {
+  navProducts: 'Produtos',
+  navWhyUs: 'Vantagens',
+  navShipping: 'Envio',
+  heroBadge: 'Linha Esportiva & Performance',
+  heroTitle1: 'Treine mais forte.',
+  heroTitle2: 'Fique mais forte.',
+  heroDesc: 'Temos <strong>Testosterona, HGH, Peptídeos</strong> e <strong>outros compostos esportivos</strong>. Diga-nos o que lhe interessa e nossa equipe enviará a lista completa de preços no WhatsApp.',
+  heroCta: 'Fale conosco no WhatsApp',
+  heroBrowse: 'Ver Produtos',
+  heroWaTitle: 'WhatsApp',
+  heroWaSub: 'Lista de preços instantânea',
+  trustBadges: [
+    { icon: ShieldCheck, title: 'Embalagem Discreta', desc: 'Entrega segura e sem identificação' },
+    { icon: Truck, title: 'Envio do Estoque Local', desc: 'São Paulo — entrega em 4–7 dias para todo o Brasil' },
+    { icon: Timer, title: 'Fornecimento Contínuo', desc: 'Estoque estável, serviço confiável' },
+    { icon: Target, title: 'Qualidade Garantida', desc: 'Produtos testados e verificados' },
+  ],
+  productsLabel: 'Nosso Catálogo',
+  productsTitle: 'O que oferecemos',
+  productsDesc: 'Escolha uma categoria, toque no WhatsApp e peça a lista completa de preços. Respostas rápidas e claras da nossa equipe.',
+  productsAskPrice: 'Pedir Preço',
+  productsList: [
+    { id: 'testosterone', name: 'Linha Testosterona', cat: 'Testosterona', tag: 'Blend base e enantato', img: '/sports/vial-1.jpeg', badge: 'Base' },
+    { id: 'hgh', name: 'Linha HGH / Crescimento', cat: 'HGH', tag: 'Formulações de hormônio do crescimento', img: '/sports/vial-2.jpeg', badge: 'HGH' },
+    { id: 'peptides', name: 'Linha Peptídeos', cat: 'Peptídeos', tag: 'Peptídeos esportivos e de pesquisa', img: '/sports/vial-3.jpeg', badge: 'Peptídeos' },
+    { id: 'sports', name: 'Outros compostos esportivos', cat: 'Esportivos', tag: 'Compostos adicionais de performance', img: '/sports/vial-4.jpeg', badge: 'Extras' },
+  ],
+  whyLabel: 'Por Que Nos Escolher',
+  whyTitle: 'A vantagem',
+  whyItems: [
+    { icon: Dumbbell, t: 'Foco em Performance', d: 'Linha selecionada para objetivos esportivos e de treino.' },
+    { icon: ShieldCheck, t: 'Qualidade Confiável', d: 'Produtos consistentes e verificados com procedência clara.' },
+    { icon: PackageCheck, t: 'Seguro & Discreto', d: 'Embalagem simples para sua entrega ser totalmente privada.' },
+    { icon: Timer, t: 'Suporte Rápido', d: 'Respostas e orçamentos direto no WhatsApp, rapidamente.' },
+  ],
+  ctaTitle: 'Pronto para receber a lista de preços?',
+  ctaDesc: 'Toque abaixo e diga à nossa equipe quais produtos lhe interessam. Enviaremos a cotação completa no WhatsApp.',
+  ctaBtn: 'Receber Lista de Preços',
+  footerDisclaimer: 'Aviso: Este site fornece informações gerais sobre categorias de produtos. Os produtos mostrados são apenas para fins informativos. Consulte as leis aplicáveis em sua jurisdição e um profissional qualificado antes de comprar ou usar qualquer produto. Não fornecemos aconselhamento médico.',
+  footerContact: 'Contato via WhatsApp',
+  waMessage: 'Olá, tenho interesse nos seus produtos. Pode me enviar a lista de preços?',
+  noNumberAlert: 'Por favor, tente novamente mais tarde.',
+  brBanner: 'Estoque local em São Paulo · Entrega em 4–7 dias para todo o Brasil',
+};
+
+const TRANSLATIONS: Record<Locale, Translations> = { en: EN, pt: PT };
 
 function track(event: string, params?: Record<string, unknown>) {
   try {
@@ -94,7 +192,6 @@ function track(event: string, params?: Record<string, unknown>) {
   }
 }
 
-// 谷歌广告转化上报：点击 WhatsApp 按钮 = 一次转化（需已配置转化标签）
 function trackGoogleConversion() {
   if (!GOOGLE_ADS_CONVERSION_ENABLED) return;
   try {
@@ -116,15 +213,12 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber }: { initialNumber: WhatsAppNumber | null }) {
+export default function SportsLanding({ initialNumber, locale = 'en' }: { initialNumber: WhatsAppNumber | null; locale?: Locale }) {
+  const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
-  // 本次访问分配的号码：服务端渲染时按域名绑定下发（HTML 直出，无加载空窗）。
-  // 无硬编码兜底号码——所有跳转号码必须来自后台真实配置。
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
-  // 号码是否来自服务端真实配置（仅真实号码参与点击统计）
   const loadedRef = useRef(Boolean(initialNumber));
 
-  // SSR 兜底：服务端偶发网络超时未取到号码时，客户端补拉一次（API 与页面运行在不同时刻/实例，可互补）
   useEffect(() => {
     if (assignedRef.current) return;
     let cancelled = false;
@@ -141,17 +235,14 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
             }
           }
         } catch {
-          /* 网络抖动，重试 */
+          /* retry */
         }
         await new Promise((r) => setTimeout(r, 600 * (i + 1)));
       }
     })();
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, []);
 
-  // 记录点击统计
   const recordClick = (numberId: number, phone: string, location: string) => {
     const payload = JSON.stringify({ numberId, phone, location, host: window.location.hostname });
     if (navigator.sendBeacon) {
@@ -166,19 +257,13 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
     }
   };
 
-  // 处理 WhatsApp 点击：记录本次分配号码的统计，打开该号码的链接
   const handleWhatsAppClick = (location: string) => {
     const current = assignedRef.current;
     if (!current) {
-      // 后台未配置任何启用号码（极端情况）：不跳转到任何硬编码号码
-      alert('Please try again later.');
+      alert(t.noNumberAlert);
       return;
     }
-    const link = `https://wa.me/${current.phone}?text=${encodeURIComponent(
-      "Hi, I'm interested in your products. Could you send me the price list?"
-    )}`;
-
-    // 仅统计服务端分配的真实号码
+    const link = `https://wa.me/${current.phone}?text=${encodeURIComponent(t.waMessage)}`;
     if (loadedRef.current) {
       recordClick(current.id, current.phone, location);
     }
@@ -196,13 +281,20 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
+  // Nav items — use locale-aware labels
+  const navItems = [
+    { key: 'products', label: t.navProducts, href: '#products' },
+    { key: 'why', label: t.navWhyUs, href: '#why' },
+    { key: 'shipping', label: t.navShipping, href: '#trust' },
+  ];
+
   return (
     <main className="min-h-screen bg-[#0a0a0c] text-white antialiased">
       {/* TikTok Pixel */}
       <Script id="ttq" strategy="afterInteractive">
         {`
           !function (w, d, t) {
-            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+            w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
             ttq.load('${TIKTOK_PIXEL_ID}');
             ttq.load('${TIKTOK_PIXEL_ID_2}');
             ttq.load('${TIKTOK_PIXEL_ID_3}');
@@ -211,7 +303,7 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
         `}
       </Script>
 
-      {/* Google Ads gtag.js（仅当配置了转化 ID 与标签时加载） */}
+      {/* Google Ads gtag.js */}
       {GOOGLE_ADS_ENABLED && (
         <>
           <Script
@@ -229,7 +321,6 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
         </>
       )}
 
-      {/* <body id="bg"> (visual layer) */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute inset-0 bg-[radial-gradient(1200px_500px_at_50%_-10%,rgba(212,175,55,0.12),transparent_60%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/60 to-transparent" />
@@ -248,9 +339,9 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
               </span>
             </div>
             <nav className="hidden items-center gap-7 text-sm text-white/70 md:flex">
-              {NAV_ITEMS.map((n) => (
-                <a key={n} href={n === 'Products' ? '#products' : n === 'Shipping' ? '#trust' : '#why'} className="transition hover:text-white">
-                  {n}
+              {navItems.map((n) => (
+                <a key={n.key} href={n.href} className="transition hover:text-white">
+                  {n.label}
                 </a>
               ))}
             </nav>
@@ -264,36 +355,45 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
           </div>
         </header>
 
+        {/* Brazil shipping banner (pt only) */}
+        {locale === 'pt' && t.brBanner && (
+          <div className="bg-gradient-to-r from-[#0d5c2e] via-[#11803f] to-[#0d5c2e] border-b border-[#f0d78c]/30">
+            <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-3 text-center">
+              <MapPin className="h-5 w-5 shrink-0 text-[#f0d78c]" />
+              <p className="text-sm font-bold uppercase tracking-wide text-white md:text-base">
+                {t.brBanner}
+              </p>
+              <MapPin className="h-5 w-5 shrink-0 text-[#f0d78c]" />
+            </div>
+          </div>
+        )}
+
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8cd6a]">
-                <Zap className="h-3.5 w-3.5" /> Sports & Performance Line
+                <Zap className="h-3.5 w-3.5" /> {t.heroBadge}
               </p>
               <h1 className="text-5xl font-black uppercase leading-[0.95] md:text-6xl">
-                Train harder.
+                {t.heroTitle1}
                 <br />
-                <span className="gold-grad">Get stronger.</span>
+                <span className="gold-grad">{t.heroTitle2}</span>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70">
-                We currently carry <strong className="text-white">Testosterone, HGH, Peptides</strong> and{' '}
-                <strong className="text-white">other sports compounds</strong>. Tell us what you are interested
-                in and our team will send you the full quote list on WhatsApp.
-              </p>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: t.heroDesc }} />
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
                   onClick={() => handleWhatsAppClick('hero_cta')}
                   className="wa-cta"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Chat with us on WhatsApp
+                  {t.heroCta}
                 </button>
                 <a
                   href="#products"
                   className="flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 font-semibold text-white/80 transition hover:border-white/50 hover:text-white"
                 >
-                  Browse Products
+                  {t.heroBrowse}
                 </a>
               </div>
             </div>
@@ -302,8 +402,8 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
                 <Image src="/sports/hero-bg.jpeg" alt="Performance products" width={1400} height={800} className="h-full w-full object-cover" priority fetchPriority="high" />
               </div>
               <div className="absolute -bottom-5 -left-5 rounded-2xl border border-[#d4af37]/40 bg-[#14161c]/95 px-5 py-3 shadow-xl backdrop-blur">
-                <p className="text-2xl font-black text-[#e8cd6a]">WhatsApp</p>
-                <p className="text-xs text-white/60">Instant price list</p>
+                <p className="text-2xl font-black text-[#e8cd6a]">{t.heroWaTitle}</p>
+                <p className="text-xs text-white/60">{t.heroWaSub}</p>
               </div>
             </div>
           </div>
@@ -312,7 +412,7 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
         {/* Trust badges */}
         <section id="trust" className="border-y border-white/10 bg-[#0e1015]">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 md:grid-cols-4">
-            {TRUST_BADGES.map((b) => (
+            {t.trustBadges.map((b) => (
               <div key={b.title} className="flex items-start gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#d4af37]/15 text-[#e8cd6a]">
                   <b.icon className="h-5 w-5" />
@@ -330,17 +430,21 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
         <section id="products" className="mx-auto max-w-6xl px-5 py-20" style={{ scrollMarginTop: 70 }}>
           <div id="midpoint" className="sr-only" />
           <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">Our Line-Up</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{t.productsLabel}</p>
             <h2 className="mt-3 text-4xl font-black uppercase md:text-5xl">
-              What <span className="gold-grad">we carry</span>
+              {t.productsTitle.split(' ').length > 2 ? (
+                <>{t.productsTitle.split(' ')[0]} <span className="gold-grad">{t.productsTitle.split(' ').slice(1).join(' ')}</span></>
+              ) : (
+                <span className="gold-grad">{t.productsTitle}</span>
+              )}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-white/60">
-              Choose a category, tap WhatsApp and ask for the full quote list. Fast, clear answers from our team.
+              {t.productsDesc}
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.map((p) => (
+            {t.productsList.map((p) => (
               <div key={p.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#14161c] transition duration-300 hover:-translate-y-1 hover:border-[#d4af37]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 <div className="relative aspect-square overflow-hidden">
                   <Image src={p.img} alt={p.name} width={900} height={900} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -357,7 +461,7 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
                     className="mt-4 flex items-center justify-center gap-2 rounded-full border border-[#25D366]/50 bg-[#25D366]/10 px-4 py-2.5 text-sm font-bold text-[#4be388] transition hover:bg-[#25D366] hover:text-black"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Ask Price
+                    {t.productsAskPrice}
                   </button>
                 </div>
               </div>
@@ -369,18 +473,13 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
         <section id="why" className="border-t border-white/10 bg-[#0e1015]">
           <div className="mx-auto max-w-6xl px-5 py-20">
             <div className="mb-12 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">Why Choose Us</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{t.whyLabel}</p>
               <h2 className="mt-3 text-4xl font-black uppercase md:text-5xl">
-                The <span className="gold-grad">advantage</span>
+                {t.whyTitle.split(' ')[0]} <span className="gold-grad">{t.whyTitle.split(' ').slice(1).join(' ')}</span>
               </h2>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {[
-                { icon: Dumbbell, t: 'Performance Focused', d: 'A curated range built around sports and training goals.' },
-                { icon: ShieldCheck, t: 'Trusted Quality', d: 'Consistent, lab-checked products with clear lineage.' },
-                { icon: PackageCheck, t: 'Secure & Discreet', d: 'Plain packaging so your delivery stays private.' },
-                { icon: Timer, t: 'Fast Support', d: 'Get answers and quotes directly on WhatsApp, fast.' },
-              ].map((f) => (
+              {t.whyItems.map((f) => (
                 <div key={f.t} className="rounded-2xl border border-white/10 bg-[#14161c] p-6">
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-[#f0d78c] to-[#b8962e] text-black">
                     <f.icon className="h-6 w-6" />
@@ -398,10 +497,10 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
           <div className="absolute inset-0 bg-[radial-gradient(800px_300px_at_50%_100%,rgba(212,175,55,0.15),transparent_60%)]" />
           <div className="relative mx-auto max-w-3xl px-5 py-20 text-center">
             <h2 className="text-4xl font-black uppercase md:text-5xl">
-              Ready to get the <span className="gold-grad">price list?</span>
+              {t.ctaTitle.split(' ').slice(0, -2).join(' ')} <span className="gold-grad">{t.ctaTitle.split(' ').slice(-2).join(' ')}</span>
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-white/60">
-              Tap below and tell our team which products you are interested in. We will send the full quote on WhatsApp.
+              {t.ctaDesc}
             </p>
             <div className="mt-8 flex justify-center">
               <button
@@ -409,7 +508,7 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
                 className="wa-cta pulse"
               >
                 <MessageCircle className="h-5 w-5" />
-                Get the Price List
+                {t.ctaBtn}
               </button>
             </div>
           </div>
@@ -426,12 +525,10 @@ export default function SportsLanding({ initialNumber }: { initialNumber: WhatsA
                 <span className="text-sm font-black uppercase"><span className="gold-grad">Prime</span> Compounds</span>
               </div>
               <p className="max-w-md text-center text-xs leading-relaxed text-white/40 md:text-left">
-                Disclaimer: This website provides general product category information. Products shown are for
-                informational purposes. Please consult applicable laws in your jurisdiction and a qualified
-                professional before purchasing or using any product. We do not provide medical advice.
+                {t.footerDisclaimer}
               </p>
               <div className="flex items-center gap-2 text-xs text-white/50">
-                <Check className="h-4 w-4 text-[#4be388]" /> Contact via WhatsApp
+                <Check className="h-4 w-4 text-[#4be388]" /> {t.footerContact}
               </div>
             </div>
           </div>

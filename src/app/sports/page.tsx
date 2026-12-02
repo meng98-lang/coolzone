@@ -11,5 +11,8 @@ export default async function SportsPage() {
   const host = h.get('host') || '';
   const initialNumber = await assignWhatsAppNumber(host);
 
-  return <SportsLanding initialNumber={initialNumber} />;
+  // kf2 域名 → 葡萄牙语（巴西市场），其他域名保持英文
+  const locale = host.startsWith('kf2.') ? 'pt' : 'en';
+
+  return <SportsLanding initialNumber={initialNumber} locale={locale} />;
 }
