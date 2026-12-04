@@ -213,7 +213,7 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en' }: { initialNumber: WhatsAppNumber | null; locale?: Locale }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
@@ -268,6 +268,15 @@ export default function SportsLanding({ initialNumber, locale = 'en' }: { initia
       recordClick(current.id, current.phone, location);
     }
     trackWhatsAppClick(location);
+    // NewsBreak 转化事件：点击 WhatsApp = click_button
+    if (newsbreak) {
+      try {
+        const w = window as unknown as { nbpix?: (...args: unknown[]) => void };
+        if (typeof w.nbpix === 'function') {
+          w.nbpix('event', 'click_button');
+        }
+      } catch { /* nbpix not ready — ignore */ }
+    }
     window.open(link, '_blank', 'noopener,noreferrer');
   };
 
@@ -319,6 +328,23 @@ export default function SportsLanding({ initialNumber, locale = 'en' }: { initia
             `}
           </Script>
         </>
+      )}
+
+      {/* NewsBreak Pixel（仅 kf1 域名加载） */}
+      {newsbreak && (
+        <Script id="nb-pixel" strategy="afterInteractive">
+          {`
+            !(function (e, n, t, i, p, a, s) {
+              e[i] || (((p = e[i] = function () { p.process ? p.process.apply(p, arguments) : p.queue.push(arguments); }).queue = []),
+              (p.t = +new Date()),
+              ((a = n.createElement(t)).async = 1),
+              (a.src = 'https://static.newsbreak.com/business/tracking/nbpixel.js?t=' + 864e5 * Math.ceil(new Date() / 864e5)),
+              (s = n.getElementsByTagName(t)[0]).parentNode.insertBefore(a, s));
+            })(window, document, 'script', 'nbpix'),
+            nbpix('init', 'ID-2128333256900255746'),
+            nbpix('event', 'pageload');
+          `}
+        </Script>
       )}
 
       <div className="pointer-events-none fixed inset-0 z-0">
