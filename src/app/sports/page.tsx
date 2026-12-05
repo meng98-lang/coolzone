@@ -52,8 +52,8 @@ export default async function SportsPage() {
 
   // kf2 域名 → 葡萄牙语（巴西市场），其他域名保持英文
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
-  // kf1 域名 → 启用 NewsBreak 像素（广告投放跟踪）
-  const newsbreak = host.startsWith('kf1.');
+  // kf1/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
+  const newsbreak = host.startsWith('kf1.') || host.startsWith('kf4.');
   // kf3 域名 → 安全模式（隐藏敏感关键词，通用产品名，无标签图片）
   const safe = host.startsWith('kf3.');
   // kf4 域名 → 健身器材模式（哑铃/单杠/壶铃/划船机，无敏感词）
