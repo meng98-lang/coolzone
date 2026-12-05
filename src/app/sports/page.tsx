@@ -11,6 +11,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();
   const host = h.get('host') || '';
   const safe = host.startsWith('kf3.');
+  const fitness = host.startsWith('kf4.');
+
+  if (fitness) {
+    return {
+      title: 'Prime Fitness | Professional Gym Equipment',
+      description: 'Premium gym equipment — dumbbells, pull-up bars, kettlebells, rowing machines. Chat with us on WhatsApp for the full price list.',
+      openGraph: {
+        title: 'Prime Fitness | Professional Gym Equipment',
+        description: 'Premium gym equipment for home and commercial gyms. Get the full price list on WhatsApp.',
+      },
+    };
+  }
 
   if (safe) {
     return {
@@ -44,6 +56,8 @@ export default async function SportsPage() {
   const newsbreak = host.startsWith('kf1.');
   // kf3 域名 → 安全模式（隐藏敏感关键词，通用产品名，无标签图片）
   const safe = host.startsWith('kf3.');
+  // kf4 域名 → 健身器材模式（哑铃/单杠/壶铃/划船机，无敏感词）
+  const fitness = host.startsWith('kf4.');
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} safe={safe} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} safe={safe} fitness={fitness} />;
 }

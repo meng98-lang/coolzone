@@ -213,7 +213,7 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, safe = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; safe?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, safe = false, fitness = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; safe?: boolean; fitness?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
@@ -227,13 +227,23 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
     { id: 'supplement-4', name: 'Sports Supplements', cat: 'Supplements', tag: 'Elite sports nutrition blend', img: '/sports/safe-4.jpeg', badge: 'Elite' },
   ];
 
-  const safeHeroDesc = 'We carry a curated range of <strong>premium sports supplements</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
+  // 健身器材模式数据：哑铃/单杠/壶铃/划船机
+  const fitnessProducts: ProductItem[] = [
+    { id: 'dumbbells', name: 'Professional Dumbbells', cat: 'Free Weights', tag: 'Heavy-duty steel, adjustable weight', img: '/sports/fitness-1.jpeg', badge: 'Weights' },
+    { id: 'pullup-bar', name: 'Wall Pull-Up Bar', cat: 'Bodyweight', tag: 'Multi-grip, commercial grade', img: '/sports/fitness-2.jpeg', badge: 'Bodyweight' },
+    { id: 'kettlebell', name: 'Cast Iron Kettlebell', cat: 'Free Weights', tag: 'Solid cast iron, all weight sizes', img: '/sports/fitness-3.jpeg', badge: 'Kettlebell' },
+    { id: 'rowing-machine', name: 'Pro Rowing Machine', cat: 'Cardio', tag: 'Smooth resistance, full body workout', img: '/sports/fitness-4.jpeg', badge: 'Cardio' },
+  ];
 
+  const safeHeroDesc = 'We carry a curated range of <strong>premium sports supplements</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
   const safeHeroBadge = 'Sports Nutrition Line';
 
-  const displayProducts = safe ? safeProducts : t.productsList;
-  const displayHeroDesc = safe ? safeHeroDesc : t.heroDesc;
-  const displayHeroBadge = safe ? safeHeroBadge : t.heroBadge;
+  const fitnessHeroDesc = 'We carry a curated range of <strong>professional gym equipment</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
+  const fitnessHeroBadge = 'Professional Gym Equipment';
+
+  const displayProducts = fitness ? fitnessProducts : safe ? safeProducts : t.productsList;
+  const displayHeroDesc = fitness ? fitnessHeroDesc : safe ? safeHeroDesc : t.heroDesc;
+  const displayHeroBadge = fitness ? fitnessHeroBadge : safe ? safeHeroBadge : t.heroBadge;
 
   useEffect(() => {
     if (assignedRef.current) return;
