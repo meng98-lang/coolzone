@@ -1,10 +1,37 @@
 import { headers } from 'next/headers';
+import type { Metadata } from 'next';
 import SportsLanding from './sports-landing';
 import { assignWhatsAppNumber } from '@/lib/whatsapp-rotation';
 
 // 每次请求都在服务端执行号码分配（域名绑定 + 轮播递增），HTML 直出正确号码，
 // 避免客户端加载空窗期点到兜底号码。
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const h = await headers();
+  const host = h.get('host') || '';
+  const safe = host.startsWith('kf3.');
+
+  if (safe) {
+    return {
+      title: 'Prime Compounds | Sports Supplements',
+      description: 'Premium sports nutrition supplements. Chat with us on WhatsApp for the full price list.',
+      openGraph: {
+        title: 'Prime Compounds | Sports Supplements',
+        description: 'Premium sports nutrition supplements. Get the full price list on WhatsApp.',
+      },
+    };
+  }
+
+  return {
+    title: 'Prime Compounds | Testosterone, HGH & Peptides',
+    description: 'Sports and performance line — Testosterone, HGH, Peptides and other compounds. Chat with us on WhatsApp for the full price list.',
+    openGraph: {
+      title: 'Prime Compounds | Testosterone, HGH & Peptides',
+      description: 'Sports and performance compounds. Get the full price list on WhatsApp.',
+    },
+  };
+}
 
 export default async function SportsPage() {
   const h = await headers();
