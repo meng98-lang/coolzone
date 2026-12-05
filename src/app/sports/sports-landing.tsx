@@ -213,11 +213,27 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, safe = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; safe?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
   const loadedRef = useRef(Boolean(initialNumber));
+
+  // 安全模式数据：隐藏敏感关键词，统一产品名，使用无标签图片
+  const safeProducts: ProductItem[] = [
+    { id: 'supplement-1', name: 'Sports Supplements', cat: 'Supplements', tag: 'Premium sports nutrition formula', img: '/sports/safe-1.jpeg', badge: 'Premium' },
+    { id: 'supplement-2', name: 'Sports Supplements', cat: 'Supplements', tag: 'Advanced performance nutrition', img: '/sports/safe-2.jpeg', badge: 'Advanced' },
+    { id: 'supplement-3', name: 'Sports Supplements', cat: 'Supplements', tag: 'Professional grade formula', img: '/sports/safe-3.jpeg', badge: 'Pro Grade' },
+    { id: 'supplement-4', name: 'Sports Supplements', cat: 'Supplements', tag: 'Elite sports nutrition blend', img: '/sports/safe-4.jpeg', badge: 'Elite' },
+  ];
+
+  const safeHeroDesc = 'We carry a curated range of <strong>premium sports supplements</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
+
+  const safeHeroBadge = 'Sports Nutrition Line';
+
+  const displayProducts = safe ? safeProducts : t.productsList;
+  const displayHeroDesc = safe ? safeHeroDesc : t.heroDesc;
+  const displayHeroBadge = safe ? safeHeroBadge : t.heroBadge;
 
   useEffect(() => {
     if (assignedRef.current) return;
@@ -399,14 +415,14 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8cd6a]">
-                <Zap className="h-3.5 w-3.5" /> {t.heroBadge}
+                <Zap className="h-3.5 w-3.5" /> {displayHeroBadge}
               </p>
               <h1 className="text-5xl font-black uppercase leading-[0.95] md:text-6xl">
                 {t.heroTitle1}
                 <br />
                 <span className="gold-grad">{t.heroTitle2}</span>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: t.heroDesc }} />
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: displayHeroDesc }} />
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
                   onClick={() => handleWhatsAppClick('hero_cta')}
@@ -470,7 +486,7 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.productsList.map((p) => (
+            {displayProducts.map((p) => (
               <div key={p.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#14161c] transition duration-300 hover:-translate-y-1 hover:border-[#d4af37]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 <div className="relative aspect-square overflow-hidden">
                   <Image src={p.img} alt={p.name} width={900} height={900} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

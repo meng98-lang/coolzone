@@ -15,6 +15,8 @@ export default async function SportsPage() {
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
   // kf1 域名 → 启用 NewsBreak 像素（广告投放跟踪）
   const newsbreak = host.startsWith('kf1.');
+  // kf3 域名 → 安全模式（隐藏敏感关键词，通用产品名，无标签图片）
+  const safe = host.startsWith('kf3.');
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} safe={safe} />;
 }
