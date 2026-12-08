@@ -67,11 +67,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // snowicemachine.shop 德语落地页：根路径展示 /de-landing 页面
+  // snowicemachine.shop 德语落地页：根路径展示 /sports 页面（德语版本）
   if (/^(www\.)?snowicemachine\.shop$/i.test(host)) {
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
-      u.pathname = '/de-landing';
+      u.pathname = '/sports';
       return NextResponse.rewrite(u);
     }
     return NextResponse.next();
