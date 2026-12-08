@@ -1,20 +1,254 @@
-import fs from 'fs';
-import path from 'path';
-
 export default function DeLandingPage() {
-  // 使用 __dirname 或 process.cwd() 获取项目根目录
-  const basePath = process.cwd();
-  const htmlPath = path.join(basePath, 'public', 'de-landing.html');
-  
-  let html = '<h1>Loading...</h1>';
-  try {
-    html = fs.readFileSync(htmlPath, 'utf-8');
-  } catch (e) {
-    console.error('Failed to read de-landing.html:', e);
-  }
-  
   return (
-    <div dangerouslySetInnerHTML={{ __html: html }} />
+    <div dangerouslySetInnerHTML={{ __html: `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echte Girls, Echte Interaktion</title>
+  <meta name="description" content="Über 10.000 Mädchen online und warten auf deinen Anruf. Jetzt App herunterladen." />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '29714884361529103');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=29714884361529103&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #f06292 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(255,182,193,0.4) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(255,105,180,0.3) 0%, transparent 50%);
+      animation: bgPulse 8s ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes bgPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      max-width: 480px;
+      width: 100%;
+    }
+    .photo-carousel {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(233,30,99,0.3), 0 0 80px rgba(255,105,180,0.2);
+      border: 4px solid rgba(255,255,255,0.6);
+    }
+    .photo-carousel img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out, transform 6s ease-in-out;
+      transform: scale(1);
+    }
+    .photo-carousel img.active {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    .title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(233,30,99,0.5);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+    .title span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-top: 6px;
+      letter-spacing: 2px;
+    }
+    .online-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 10px 24px;
+      margin-bottom: 30px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      background: #4caf50;
+      border-radius: 50%;
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #e91e63, #c2185b);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 18px 48px;
+      border-radius: 60px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 40px rgba(233,30,99,0.4);
+      transition: all 0.3s ease;
+      animation: btnGlow 2s ease-in-out infinite;
+      letter-spacing: 1px;
+    }
+    .download-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 50px rgba(233,30,99,0.6);
+    }
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: 0 10px 40px rgba(233,30,99,0.4); }
+      50% { box-shadow: 0 10px 50px rgba(233,30,99,0.7), 0 0 30px rgba(255,105,180,0.3); }
+    }
+    .download-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+    .footer-text {
+      margin-top: 24px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+    }
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: floatHeart 6s ease-in-out infinite;
+    }
+    @keyframes floatHeart {
+      0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="container">
+    <div class="photo-carousel">
+      <img src="/girl-1.jpeg" alt="Girl 1" class="active" />
+      <img src="/girl-2.jpeg" alt="Girl 2" />
+      <img src="/girl-3.jpeg" alt="Girl 3" />
+      <img src="/girl-4.jpeg" alt="Girl 4" />
+    </div>
+    <h1 class="title">
+      Echte Girls, Echte Interaktion
+      <span>Über 10.000 Mädchen online und warten auf deinen Anruf</span>
+    </h1>
+    <div class="online-count">
+      <span class="online-dot"></span>
+      <span id="onlineNum">10.247</span> Mädchen jetzt online
+    </div>
+    <a href="https://e33quyytxgroup.lat/FlickTV.apk" class="download-btn" id="downloadBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      App herunterladen
+    </a>
+    <p class="footer-text">Kostenloser Download · Nur für 18+</p>
+  </div>
+  <script>
+    const photos = document.querySelectorAll('.photo-carousel img');
+    let current = 0;
+    setInterval(() => {
+      photos[current].classList.remove('active');
+      current = (current + 1) % photos.length;
+      photos[current].classList.add('active');
+    }, 3000);
+    const onlineEl = document.getElementById('onlineNum');
+    let base = 10247;
+    setInterval(() => {
+      base += Math.floor(Math.random() * 20) - 8;
+      if (base < 9800) base = 9800;
+      if (base > 11000) base = 11000;
+      onlineEl.textContent = base.toLocaleString();
+    }, 2000);
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💕', '💖', '💗', '💓', '💘', '♥️'];
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 800);
+    document.getElementById('downloadBtn').addEventListener('click', function(e) {
+      fbq('track', 'Lead');
+    });
+  </script>
+</body>
+</html>` }} />
   );
 }
-
