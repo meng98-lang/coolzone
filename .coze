@@ -1,16 +1,39 @@
 [project]
-requires = [ "nodejs-24" ]
-template = "nextjs"
-version = "0.0.28"
-appliedPatches = [ "nextjs/replace-npx-with-pnpm@0.0.13" ]
+entrypoint = "index.html"
+requires = [ "python-3.12" ]
+project_type = "web"
+template = "native-static"
+version = "0.1.9"
+appliedPatches = [ ]
 
 [dev]
-build = [ "bash", "./scripts/prepare.sh" ]
-run = [ "bash", "./scripts/dev.sh" ]
-validate = [ "bash", "./scripts/validate.sh" ]
-deps = [ "git" ]
+build = [ ]
+run = [
+  "sh",
+  "-c",
+  "exec python3 -m http.server ${DEPLOY_RUN_PORT} --bind 0.0.0.0"
+]
+run_win = [
+  "powershell.exe",
+  "-NoProfile",
+  "-ExecutionPolicy",
+  "Bypass",
+  "-File",
+  "./scripts/serve.ps1"
+]
 
 [deploy]
-build = [ "bash", "./scripts/build.sh" ]
-run = [ "bash", "./scripts/start.sh" ]
-deps = [ "git" ]
+build = [ ]
+run = [
+  "sh",
+  "-c",
+  "exec python3 -m http.server ${DEPLOY_RUN_PORT} --bind 0.0.0.0"
+]
+run_win = [
+  "powershell.exe",
+  "-NoProfile",
+  "-ExecutionPolicy",
+  "Bypass",
+  "-File",
+  "./scripts/serve.ps1"
+]
