@@ -67,14 +67,16 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // snowicemachine.shop 德语落地页：根路径展示 /de-landing 页面
+  // snowicemachine.shop 德语落地页：所有路径都展示 /de-landing 页面
   if (/^(www\.)?snowicemachine\.shop$/i.test(host)) {
-    if (pathname === '/' || pathname === '') {
-      const u = request.nextUrl.clone();
-      u.pathname = '/de-landing';
-      return NextResponse.rewrite(u);
+    // 如果已经在 /de-landing 路径，直接放行
+    if (pathname === '/de-landing') {
+      return NextResponse.next();
     }
-    return NextResponse.next();
+    // 其他路径都重写至 /de-landing
+    const u = request.nextUrl.clone();
+    u.pathname = '/de-landing';
+    return NextResponse.rewrite(u);
   }
 
   // Skip API routes, admin, static files, and special paths
