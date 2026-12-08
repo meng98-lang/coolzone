@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Echte Girls, Echte Interaktion</title>
   <meta name="description" content="Über 10.000 Mädchen online und warten auf deinen Anruf. Jetzt App herunterladen." />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '29714884361529103');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=29714884361529103&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -270,9 +287,9 @@
     }
     setInterval(createHeart, 800);
 
-    // 下载按钮点击 - 直接跳转
+    // 下载按钮点击 - 直接跳转 + FB 转化上报
     document.getElementById('downloadBtn').addEventListener('click', function(e) {
-      // 允许默认行为（跳转下载链接）
+      fbq('track', 'Lead');
     });
   </script>
 </body>
