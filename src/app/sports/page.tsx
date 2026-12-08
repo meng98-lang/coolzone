@@ -10,15 +10,15 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const h = await headers();
   const host = h.get('host') || '';
-  const safe = host.startsWith('kf3.');
+  const fitness = host.startsWith('kf3.');
 
-  if (safe) {
+  if (fitness) {
     return {
-      title: 'Prime Compounds | Sports Supplements',
-      description: 'Premium sports nutrition supplements. Chat with us on WhatsApp for the full price list.',
+      title: 'Prime Fitness | Professional Gym Equipment',
+      description: 'Premium gym equipment — dumbbells, kettlebells, jump ropes and more. Chat with us on WhatsApp for the full price list.',
       openGraph: {
-        title: 'Prime Compounds | Sports Supplements',
-        description: 'Premium sports nutrition supplements. Get the full price list on WhatsApp.',
+        title: 'Prime Fitness | Professional Gym Equipment',
+        description: 'Premium gym equipment for home and commercial gyms. Get the full price list on WhatsApp.',
       },
     };
   }
@@ -42,8 +42,8 @@ export default async function SportsPage() {
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
   // kf1/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
   const newsbreak = host.startsWith('kf1.') || host.startsWith('kf4.');
-  // kf3 域名 → 安全模式（隐藏敏感关键词，通用产品名，无标签图片）
-  const safe = host.startsWith('kf3.');
+  // kf3 域名 → 健身器材模式（哑铃/壶铃/跳绳等，无敏感词）
+  const fitness = host.startsWith('kf3.');
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} safe={safe} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} fitness={fitness} />;
 }

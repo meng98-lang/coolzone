@@ -213,26 +213,26 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, safe = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; safe?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, fitness = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; fitness?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
   const loadedRef = useRef(Boolean(initialNumber));
 
-  // 安全模式数据：隐藏敏感关键词，统一产品名，使用无标签图片
-  const safeProducts: ProductItem[] = [
-    { id: 'supplement-1', name: 'Sports Supplements', cat: 'Supplements', tag: 'Premium sports nutrition formula', img: '/sports/safe-1.jpeg', badge: 'Premium' },
-    { id: 'supplement-2', name: 'Sports Supplements', cat: 'Supplements', tag: 'Advanced performance nutrition', img: '/sports/safe-2.jpeg', badge: 'Advanced' },
-    { id: 'supplement-3', name: 'Sports Supplements', cat: 'Supplements', tag: 'Professional grade formula', img: '/sports/safe-3.jpeg', badge: 'Pro Grade' },
-    { id: 'supplement-4', name: 'Sports Supplements', cat: 'Supplements', tag: 'Elite sports nutrition blend', img: '/sports/safe-4.jpeg', badge: 'Elite' },
+  // 健身器材模式数据：哑铃/壶铃/跳绳/阻力带
+  const fitnessProducts: ProductItem[] = [
+    { id: 'dumbbells', name: 'Professional Dumbbells', cat: 'Free Weights', tag: 'Heavy-duty steel, adjustable weight', img: '/sports/fitness-1.jpeg', badge: 'Weights' },
+    { id: 'kettlebell', name: 'Cast Iron Kettlebell', cat: 'Free Weights', tag: 'Solid cast iron, all weight sizes', img: '/sports/fitness-2.jpeg', badge: 'Kettlebell' },
+    { id: 'jump-rope', name: 'Speed Jump Rope', cat: 'Cardio', tag: 'Adjustable length, ball bearing handles', img: '/sports/fitness-3.jpeg', badge: 'Cardio' },
+    { id: 'resistance-bands', name: 'Resistance Bands Set', cat: 'Accessories', tag: 'Multiple resistance levels, portable', img: '/sports/fitness-4.jpeg', badge: 'Accessories' },
   ];
 
-  const safeHeroDesc = 'We carry a curated range of <strong>premium sports supplements</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
-  const safeHeroBadge = 'Sports Nutrition Line';
+  const fitnessHeroDesc = 'We carry a curated range of <strong>professional gym equipment</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
+  const fitnessHeroBadge = 'Professional Gym Equipment';
 
-  const displayProducts = safe ? safeProducts : t.productsList;
-  const displayHeroDesc = safe ? safeHeroDesc : t.heroDesc;
-  const displayHeroBadge = safe ? safeHeroBadge : t.heroBadge;
+  const displayProducts = fitness ? fitnessProducts : t.productsList;
+  const displayHeroDesc = fitness ? fitnessHeroDesc : t.heroDesc;
+  const displayHeroBadge = fitness ? fitnessHeroBadge : t.heroBadge;
 
   useEffect(() => {
     if (assignedRef.current) return;
