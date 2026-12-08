@@ -1,0 +1,11 @@
+import fs from 'fs';
+import path from 'path';
+
+export default function DeLandingPage() {
+  const htmlPath = path.join(process.cwd(), 'public', 'de-landing.html');
+  const html = fs.readFileSync(htmlPath, 'utf-8');
+  
+  return (
+    <div dangerouslySetInnerHTML={{ __html: html }} />
+  );
+}
