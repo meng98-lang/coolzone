@@ -213,26 +213,11 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, fitness = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; fitness?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
   const loadedRef = useRef(Boolean(initialNumber));
-
-  // 健身器材模式数据：哑铃/壶铃/跳绳/阻力带
-  const fitnessProducts: ProductItem[] = [
-    { id: 'dumbbells', name: 'Professional Dumbbells', cat: 'Free Weights', tag: 'Heavy-duty steel, adjustable weight', img: '/sports/fitness-1.jpeg', badge: 'Weights' },
-    { id: 'kettlebell', name: 'Cast Iron Kettlebell', cat: 'Free Weights', tag: 'Solid cast iron, all weight sizes', img: '/sports/fitness-2.jpeg', badge: 'Kettlebell' },
-    { id: 'jump-rope', name: 'Speed Jump Rope', cat: 'Cardio', tag: 'Adjustable length, ball bearing handles', img: '/sports/fitness-3.jpeg', badge: 'Cardio' },
-    { id: 'resistance-bands', name: 'Resistance Bands Set', cat: 'Accessories', tag: 'Multiple resistance levels, portable', img: '/sports/fitness-4.jpeg', badge: 'Accessories' },
-  ];
-
-  const fitnessHeroDesc = 'We carry a curated range of <strong>professional gym equipment</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
-  const fitnessHeroBadge = 'Professional Gym Equipment';
-
-  const displayProducts = fitness ? fitnessProducts : t.productsList;
-  const displayHeroDesc = fitness ? fitnessHeroDesc : t.heroDesc;
-  const displayHeroBadge = fitness ? fitnessHeroBadge : t.heroBadge;
 
   useEffect(() => {
     if (assignedRef.current) return;
@@ -414,14 +399,14 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8cd6a]">
-                <Zap className="h-3.5 w-3.5" /> {displayHeroBadge}
+                <Zap className="h-3.5 w-3.5" /> {t.heroBadge}
               </p>
               <h1 className="text-5xl font-black uppercase leading-[0.95] md:text-6xl">
                 {t.heroTitle1}
                 <br />
                 <span className="gold-grad">{t.heroTitle2}</span>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: displayHeroDesc }} />
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: t.heroDesc }} />
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
                   onClick={() => handleWhatsAppClick('hero_cta')}
@@ -485,7 +470,7 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {displayProducts.map((p) => (
+            {t.productsList.map((p) => (
               <div key={p.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#14161c] transition duration-300 hover:-translate-y-1 hover:border-[#d4af37]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 <div className="relative aspect-square overflow-hidden">
                   <Image src={p.img} alt={p.name} width={900} height={900} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

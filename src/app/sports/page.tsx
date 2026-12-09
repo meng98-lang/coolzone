@@ -8,21 +8,6 @@ import { assignWhatsAppNumber } from '@/lib/whatsapp-rotation';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const h = await headers();
-  const host = h.get('host') || '';
-  const fitness = host.startsWith('kf3.');
-
-  if (fitness) {
-    return {
-      title: 'Prime Fitness | Professional Gym Equipment',
-      description: 'Premium gym equipment — dumbbells, kettlebells, jump ropes and more. Chat with us on WhatsApp for the full price list.',
-      openGraph: {
-        title: 'Prime Fitness | Professional Gym Equipment',
-        description: 'Premium gym equipment for home and commercial gyms. Get the full price list on WhatsApp.',
-      },
-    };
-  }
-
   return {
     title: 'Prime Compounds | Testosterone, HGH & Peptides',
     description: 'Sports and performance line — Testosterone, HGH, Peptides and other compounds. Chat with us on WhatsApp for the full price list.',
@@ -42,8 +27,6 @@ export default async function SportsPage() {
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
   // kf1/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
   const newsbreak = host.startsWith('kf1.') || host.startsWith('kf4.');
-  // kf3 域名 → 健身器材模式（哑铃/壶铃/跳绳等，无敏感词）
-  const fitness = host.startsWith('kf3.');
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} fitness={fitness} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} />;
 }
