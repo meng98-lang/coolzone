@@ -25,8 +25,8 @@ export default async function SportsPage() {
 
   // kf2 域名 → 葡萄牙语（巴西市场），其他域名保持英文
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
-  // kf1/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
-  const newsbreak = host.startsWith('kf1.') || host.startsWith('kf4.');
+  // kf1/kf3/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
+  const newsbreak = host.startsWith('kf1.') || host.startsWith('kf3.') || host.startsWith('kf4.');
 
   return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} />;
 }
