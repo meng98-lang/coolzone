@@ -1,5 +1,6 @@
 'use client';
 
+// v2.1 - cache bust 2026-01-29
 import Script from 'next/script';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
