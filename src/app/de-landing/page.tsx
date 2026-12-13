@@ -24,6 +24,13 @@ export default function DeLandingPage() {
   src="https://www.facebook.com/tr?id=2558171621357320&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
+  <!-- TikTok Pixel Code -->
+  <script>
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(t,e){var i="https://analytics.tiktok.com/i18n/pixel/events.js",o=e&&e.partner;ttq._i=ttq._i||{},ttq._i[e]=ttq._i[e]||[],ttq._i[e].push({ttq:t,partner:o});var n=document.createElement("script");n.async=!0,n.src=i;var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(n,s)}(t,e)};ttq.load('DBLC7BRC77UFMFQA82O0');ttq.page();
+  }(window, document, 'ttq');
+  </script>
+  <!-- End TikTok Pixel Code -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -246,6 +253,7 @@ export default function DeLandingPage() {
     setInterval(createHeart, 800);
     document.getElementById('downloadBtn').addEventListener('click', function(e) {
       fbq('track', 'Lead');
+      if (typeof ttq !== 'undefined') ttq.track('Lead');
     });
   </script>
 </body>
