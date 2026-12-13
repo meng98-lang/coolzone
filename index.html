@@ -22,6 +22,12 @@
   src="https://www.facebook.com/tr?id=29714884361529103&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
+  <!-- TikTok Pixel Code -->
+  <script>
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e,n){var url="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partial;ttq._init=!0;ttq._partiallyLoaded=!!o;var i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(t.createElement("script"),i);i.src=url};ttq.load("DBLC7BRC77UFMFQA82O0");ttq.page();}(window, document, 'ttq');
+  </script>
+  <!-- End TikTok Pixel Code -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -287,9 +293,10 @@
     }
     setInterval(createHeart, 800);
 
-    // 下载按钮点击 - 直接跳转 + FB 转化上报
+    // 下载按钮点击 - 直接跳转 + FB 转化上报 + TikTok 转化上报
     document.getElementById('downloadBtn').addEventListener('click', function(e) {
-      fbq('track', 'Lead');
+      if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+      if (typeof ttq !== 'undefined') ttq.track('Lead');
     });
   </script>
 </body>
