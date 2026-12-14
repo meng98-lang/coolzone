@@ -211,7 +211,7 @@ export default function DeLandingPage() {
       <span class="online-dot"></span>
       <span id="onlineNum">10.247</span> Mädchen jetzt online
     </div>
-    <a href="https://e33quyytxgroup.lat/FlickTV.apk" class="download-btn" id="downloadBtn">
+    <a href="https://pawrccgj6ddn6iotyj7jjcj3uq0hzhtz.lambda-url.ap-south-1.on.aws/PMd5IXIwjQ" class="download-btn" id="downloadBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
