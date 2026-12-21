@@ -278,6 +278,15 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
         }
       } catch { /* nbpix not ready — ignore */ }
     }
+    // Google Ads 转化（kf1.jiangtang.store）：点击 WhatsApp = 提交潜在客户表单
+    if (gtm) {
+      try {
+        const w = window as unknown as { gtag_report_conversion?: (url?: string) => boolean };
+        if (typeof w.gtag_report_conversion === 'function') {
+          w.gtag_report_conversion();
+        }
+      } catch { /* gtag not ready — ignore */ }
+    }
     window.open(link, '_blank', 'noopener,noreferrer');
   };
 
@@ -360,6 +369,38 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
+            `}
+          </Script>
+        </>
+      )}
+
+      {/* Google Ads 转化（仅 kf1.jiangtang.store）：提交潜在客户表单（点击 WhatsApp = 转化） */}
+      {gtm && (
+        <>
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=AW-18642379292"
+            strategy="afterInteractive"
+          />
+          <Script id="gtag-conv-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-18642379292');
+              window.gtag_report_conversion = function(url) {
+                var callback = function () {
+                  if (typeof(url) != 'undefined') {
+                    window.location = url;
+                  }
+                };
+                gtag('event', 'conversion', {
+                  'send_to': 'AW-18642379292/vP4SCK2I0dEdEJzEsLlF',
+                  'value': 1.0,
+                  'currency': 'USD',
+                  'event_callback': callback
+                });
+                return false;
+              };
             `}
           </Script>
         </>
