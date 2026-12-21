@@ -27,6 +27,8 @@ export default async function SportsPage() {
   const locale = host.startsWith('kf2.') ? 'pt' : 'en';
   // kf1/kf3/kf4 域名 → 启用 NewsBreak 像素（广告投放跟踪）
   const newsbreak = host.startsWith('kf1.') || host.startsWith('kf3.') || host.startsWith('kf4.');
+  // kf1.jiangtang.store 客服站 → 启用 GTM 容器（GTM-PPX4HBCR）
+  const gtm = host === 'kf1.jiangtang.store' || host === 'www.kf1.jiangtang.store';
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} gtm={gtm} />;
 }

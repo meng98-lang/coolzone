@@ -214,7 +214,7 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, gtm = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; gtm?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
@@ -346,6 +346,23 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
             nbpix('event', 'pageload');
           `}
         </Script>
+      )}
+
+      {/* GTM（仅 kf1.jiangtang.store 加载） */}
+      {gtm && (
+        <>
+          <Script
+            src="https://www.googletagmanager.com/gtm.js?id=GTM-PPX4HBCR"
+            strategy="afterInteractive"
+          />
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `}
+          </Script>
+        </>
       )}
 
       <div className="pointer-events-none fixed inset-0 z-0">
