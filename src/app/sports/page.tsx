@@ -8,6 +8,21 @@ import { assignWhatsAppNumber } from '@/lib/whatsapp-rotation';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
+  const h = await headers();
+  const host = h.get('host') || '';
+  const fitness = host.startsWith('kf3.');
+
+  if (fitness) {
+    return {
+      title: 'Prime Fitness | Professional Gym Equipment',
+      description: 'Premium gym equipment — dumbbells, kettlebells, jump ropes and more. Chat with us on WhatsApp for the full price list.',
+      openGraph: {
+        title: 'Prime Fitness | Professional Gym Equipment',
+        description: 'Premium gym equipment for home and commercial gyms. Get the full price list on WhatsApp.',
+      },
+    };
+  }
+
   return {
     title: 'Prime Compounds | Testosterone, HGH & Peptides',
     description: 'Sports and performance line — Testosterone, HGH, Peptides and other compounds. Chat with us on WhatsApp for the full price list.',
@@ -29,6 +44,8 @@ export default async function SportsPage() {
   const newsbreak = host.startsWith('kf1.') || host.startsWith('kf3.') || host.startsWith('kf4.');
   // kf1.jiangtang.store 客服站 → 启用 GTM 容器（GTM-PPX4HBCR）
   const gtm = host === 'kf1.jiangtang.store' || host === 'www.kf1.jiangtang.store';
+  // kf3.jiangtang.store → 健身器材模式（哑铃/壶铃/跳绳/阻力带，去掉 Testosterone/HGH/Peptides）
+  const fitness = host.startsWith('kf3.');
 
-  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} gtm={gtm} />;
+  return <SportsLanding initialNumber={initialNumber} locale={locale} newsbreak={newsbreak} gtm={gtm} fitness={fitness} />;
 }

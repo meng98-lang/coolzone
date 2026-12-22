@@ -214,11 +214,46 @@ function trackWhatsAppClick(location: string) {
   trackGoogleConversion();
 }
 
-export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, gtm = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; gtm?: boolean }) {
+export default function SportsLanding({ initialNumber, locale = 'en', newsbreak = false, gtm = false, fitness = false }: { initialNumber: WhatsAppNumber | null; locale?: Locale; newsbreak?: boolean; gtm?: boolean; fitness?: boolean }) {
   const t = TRANSLATIONS[locale];
   const [active, setActive] = useState('');
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber);
   const loadedRef = useRef(Boolean(initialNumber));
+
+  // 健身器材模式数据（kf3 域名）：哑铃/壶铃/跳绳/阻力带，无敏感词
+  const fitnessProducts: ProductItem[] = [
+    { id: 'dumbbells', name: 'Professional Dumbbells', cat: 'Free Weights', tag: 'Heavy-duty steel, adjustable weight', img: '/sports/fitness-1.jpeg', badge: 'Weights' },
+    { id: 'kettlebell', name: 'Cast Iron Kettlebell', cat: 'Free Weights', tag: 'Solid cast iron, all weight sizes', img: '/sports/fitness-2.jpeg', badge: 'Kettlebell' },
+    { id: 'jump-rope', name: 'Speed Jump Rope', cat: 'Cardio', tag: 'Adjustable length, ball bearing handles', img: '/sports/fitness-3.jpeg', badge: 'Cardio' },
+    { id: 'resistance-bands', name: 'Resistance Bands Set', cat: 'Accessories', tag: 'Multiple resistance levels, portable', img: '/sports/fitness-4.jpeg', badge: 'Accessories' },
+  ];
+
+  const fitnessHeroDesc = 'We carry a curated range of <strong>professional gym equipment</strong>. Tell us what you are interested in and our team will send you the full quote list on WhatsApp.';
+  const fitnessHeroBadge = 'Professional Gym Equipment';
+  const fitnessHeroTitle1 = 'Train harder.';
+  const fitnessHeroTitle2 = 'Get stronger.';
+  const fitnessProductsLabel = 'Our Gear';
+  const fitnessProductsTitle = 'Professional equipment';
+  const fitnessProductsDesc = 'Choose a category, tap WhatsApp and ask for the full quote list. Fast, clear answers from our team.';
+  const fitnessWhyLabel = 'Why Choose Us';
+  const fitnessWhyTitle = 'Gym-grade quality';
+  const fitnessCtaTitle = 'Ready to get the price list?';
+  const fitnessCtaDesc = 'Tap below and tell our team which equipment you are interested in. We will send the full quote on WhatsApp.';
+  const fitnessDisclaimer = 'Disclaimer: This website provides general product category information. Products shown are for informational purposes. Please consult applicable laws in your jurisdiction and a qualified professional before purchasing or using any product.';
+
+  const displayProducts = fitness ? fitnessProducts : t.productsList;
+  const displayHeroDesc = fitness ? fitnessHeroDesc : t.heroDesc;
+  const displayHeroBadge = fitness ? fitnessHeroBadge : t.heroBadge;
+  const displayHeroTitle1 = fitness ? fitnessHeroTitle1 : t.heroTitle1;
+  const displayHeroTitle2 = fitness ? fitnessHeroTitle2 : t.heroTitle2;
+  const displayProductsLabel = fitness ? fitnessProductsLabel : t.productsLabel;
+  const displayProductsTitle = fitness ? fitnessProductsTitle : t.productsTitle;
+  const displayProductsDesc = fitness ? fitnessProductsDesc : t.productsDesc;
+  const displayWhyLabel = fitness ? fitnessWhyLabel : t.whyLabel;
+  const displayWhyTitle = fitness ? fitnessWhyTitle : t.whyTitle;
+  const displayCtaTitle = fitness ? fitnessCtaTitle : t.ctaTitle;
+  const displayCtaDesc = fitness ? fitnessCtaDesc : t.ctaDesc;
+  const displayDisclaimer = fitness ? fitnessDisclaimer : t.footerDisclaimer;
 
   useEffect(() => {
     if (assignedRef.current) return;
@@ -420,7 +455,7 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
                 <Dumbbell className="h-5 w-5" />
               </span>
               <span className="text-lg font-black uppercase tracking-wide">
-                <span className="gold-grad">Prime</span> Compounds
+                <span className="gold-grad">Prime</span> {fitness ? 'Fitness' : 'Compounds'}
               </span>
             </div>
             <nav className="hidden items-center gap-7 text-sm text-white/70 md:flex">
@@ -458,14 +493,14 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div>
               <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e8cd6a]">
-                <Zap className="h-3.5 w-3.5" /> {t.heroBadge}
+                <Zap className="h-3.5 w-3.5" /> {displayHeroBadge}
               </p>
               <h1 className="text-5xl font-black uppercase leading-[0.95] md:text-6xl">
-                {t.heroTitle1}
+                {displayHeroTitle1}
                 <br />
-                <span className="gold-grad">{t.heroTitle2}</span>
+                <span className="gold-grad">{displayHeroTitle2}</span>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: t.heroDesc }} />
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: displayHeroDesc }} />
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
                   onClick={() => handleWhatsAppClick('hero_cta')}
@@ -484,7 +519,7 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
             </div>
             <div className="relative">
               <div className="overflow-hidden rounded-3xl border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
-                <Image src="/sports/hero-bg.jpeg" alt="Performance products" width={1400} height={800} className="h-full w-full object-cover" priority fetchPriority="high" />
+                <Image src="/sports/hero-bg.jpeg" alt={fitness ? 'Professional gym equipment' : 'Performance products'} width={1400} height={800} className="h-full w-full object-cover" priority fetchPriority="high" />
               </div>
               <div className="absolute -bottom-5 -left-5 rounded-2xl border border-[#d4af37]/40 bg-[#14161c]/95 px-5 py-3 shadow-xl backdrop-blur">
                 <p className="text-2xl font-black text-[#e8cd6a]">{t.heroWaTitle}</p>
@@ -515,21 +550,21 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
         <section id="products" className="mx-auto max-w-6xl px-5 py-20" style={{ scrollMarginTop: 70 }}>
           <div id="midpoint" className="sr-only" />
           <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{t.productsLabel}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{displayProductsLabel}</p>
             <h2 className="mt-3 text-4xl font-black uppercase md:text-5xl">
-              {t.productsTitle.split(' ').length > 2 ? (
-                <>{t.productsTitle.split(' ')[0]} <span className="gold-grad">{t.productsTitle.split(' ').slice(1).join(' ')}</span></>
+              {displayProductsTitle.split(' ').length > 2 ? (
+                <>{displayProductsTitle.split(' ')[0]} <span className="gold-grad">{displayProductsTitle.split(' ').slice(1).join(' ')}</span></>
               ) : (
-                <span className="gold-grad">{t.productsTitle}</span>
+                <span className="gold-grad">{displayProductsTitle}</span>
               )}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-white/60">
-              {t.productsDesc}
+              {displayProductsDesc}
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.productsList.map((p) => (
+            {displayProducts.map((p) => (
               <div key={p.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#14161c] transition duration-300 hover:-translate-y-1 hover:border-[#d4af37]/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                 <div className="relative aspect-square overflow-hidden">
                   <Image src={p.img} alt={p.name} width={900} height={900} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -558,9 +593,9 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
         <section id="why" className="border-t border-white/10 bg-[#0e1015]">
           <div className="mx-auto max-w-6xl px-5 py-20">
             <div className="mb-12 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{t.whyLabel}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8cd6a]">{displayWhyLabel}</p>
               <h2 className="mt-3 text-4xl font-black uppercase md:text-5xl">
-                {t.whyTitle.split(' ')[0]} <span className="gold-grad">{t.whyTitle.split(' ').slice(1).join(' ')}</span>
+                {displayWhyTitle.split(' ')[0]} <span className="gold-grad">{displayWhyTitle.split(' ').slice(1).join(' ')}</span>
               </h2>
             </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -582,10 +617,10 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
           <div className="absolute inset-0 bg-[radial-gradient(800px_300px_at_50%_100%,rgba(212,175,55,0.15),transparent_60%)]" />
           <div className="relative mx-auto max-w-3xl px-5 py-20 text-center">
             <h2 className="text-4xl font-black uppercase md:text-5xl">
-              {t.ctaTitle.split(' ').slice(0, -2).join(' ')} <span className="gold-grad">{t.ctaTitle.split(' ').slice(-2).join(' ')}</span>
+              {displayCtaTitle.split(' ').slice(0, -2).join(' ')} <span className="gold-grad">{displayCtaTitle.split(' ').slice(-2).join(' ')}</span>
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-white/60">
-              {t.ctaDesc}
+              {displayCtaDesc}
             </p>
             <div className="mt-8 flex justify-center">
               <button
@@ -607,10 +642,10 @@ export default function SportsLanding({ initialNumber, locale = 'en', newsbreak 
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[#f0d78c] to-[#b8962e] text-black">
                   <Dumbbell className="h-4 w-4" />
                 </span>
-                <span className="text-sm font-black uppercase"><span className="gold-grad">Prime</span> Compounds</span>
+                <span className="text-sm font-black uppercase"><span className="gold-grad">Prime</span> {fitness ? 'Fitness' : 'Compounds'}</span>
               </div>
               <p className="max-w-md text-center text-xs leading-relaxed text-white/40 md:text-left">
-                {t.footerDisclaimer}
+                {displayDisclaimer}
               </p>
               <div className="flex items-center gap-2 text-xs text-white/50">
                 <Check className="h-4 w-4 text-[#4be388]" /> {t.footerContact}
