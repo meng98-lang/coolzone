@@ -47,3 +47,4 @@ coverage/
 .codegraph
 .env*
 .codegraph/
+tsconfig.tsbuildinfo
