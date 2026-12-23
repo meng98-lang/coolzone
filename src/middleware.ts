@@ -46,12 +46,16 @@ export function middleware(request: NextRequest) {
 
   // jiangtang.store 独立站：根路径直接展示 /sports 落地页（地址栏保持域名，不跳转）。
   // 含主域名 + kf1~kf4 客服域名 + gg01 谷歌投放域名，内容与主域名一致，统计按域名区分。
-  // 其余明确路径（/sports、静态资源、_next）正常放行，避免该域名落到多语言首页。
+  // 商城（/shop 与 /api/shop/*）仅属于 nexuspharma.online 独立站，在此域名系下屏蔽（404），
+  // 避免搜索/广告爬虫从 jiangtang.store 抓取到商城敏感品类内容。
   if (/^(www\.|kf[1-4]\.|gg01\.)?jiangtang\.store$/i.test(host)) {
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
       u.pathname = '/sports';
       return NextResponse.rewrite(u);
+    }
+    if (pathname === '/shop' || pathname.startsWith('/shop/') || pathname.startsWith('/api/shop')) {
+      return new NextResponse(null, { status: 404 });
     }
     return NextResponse.next();
   }
@@ -376,10 +380,13 @@ export const config = {
     /*
      * Match all paths except:
      * - _next (Next.js internals)
-     * - api (API routes)
      * - admin (admin panel)
      * - Static files with extensions
+     * 注意：普通 /api 路由不进 middleware（避免性能开销），但 /api/shop/* 需要在此拦截
+     * （jiangtang.store 域名系下屏蔽商城），因此单独列入 matcher。
      */
-    '/((?!_next|api|admin|.*\\..*$).*)',
+    '/((?!_next|admin|.*\\..*$).*)',
+    '/api/shop/:path*',
+    '/api/shop',
   ],
 };
