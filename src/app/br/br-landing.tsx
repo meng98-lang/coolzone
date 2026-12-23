@@ -45,11 +45,10 @@ interface BrLandingProps {
 }
 
 const PRODUCTS: ProductItem[] = [
-  { id: 'bpc157', name: 'BPC-157', cat: 'Pesquisa', tag: 'Body Protection Complex', img: '/br-landing/products/bpc157-1.jpg', badge: 'Destaque' },
-  { id: 'tb500', name: 'TB-500', cat: 'Pesquisa', tag: 'Thymosin Beta-4', img: '/br-landing/products/tb500.jpg', badge: 'Frio' },
-  { id: 'cjc1295', name: 'CJC-1295', cat: 'GH', tag: 'Com DAC · Secretagogo', img: '/br-landing/products/cjc1295.jpg', badge: 'Popular' },
-  { id: 'ipamorelin', name: 'Ipamorelin', cat: 'GH', tag: 'Secretagogo de GH', img: '/br-landing/products/ipamorelin.jpg', badge: 'Novo' },
-  { id: 'mk677', name: 'MK-677', cat: 'GH', tag: 'Ibutamoren Mesilato', img: '/br-landing/products/mk677.jpg', badge: 'Popular' },
+  { id: 'pep-premium', name: 'Peptídeo Premium', cat: 'Linha Premium', tag: 'Alta pureza liofilizada', img: '/br-landing/products/peptide-1.jpg', badge: 'Premium' },
+  { id: 'pep-pesquisa', name: 'Peptídeo de Pesquisa', cat: 'Laboratório', tag: 'Grau de pesquisa, frasco único', img: '/br-landing/products/peptide-2.jpg', badge: 'Qualidade' },
+  { id: 'pep-concentrado', name: 'Peptídeo Concentrado', cat: 'Concentrado', tag: 'Formulação concentrada em frasco', img: '/br-landing/products/peptide-3.jpg', badge: 'Cold Chain' },
+  { id: 'pep-puro', name: 'Peptídeo Puro', cat: 'Linha Pura', tag: 'Amostra de 1 unidade para teste', img: '/br-landing/products/peptide-4.jpg', badge: 'Teste' },
 ];
 
 const WA_TEXT = 'Olá! Tenho interesse nos peptídeos. Pode me enviar a tabela de preços?';
@@ -255,10 +254,10 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-white/60 shadow-[0_30px_80px_rgba(20,33,61,0.25)]">
               <Image
-                src="/br-landing/products/lineup.jpg"
+                src="/br-landing/products/peptide-lineup.jpg"
                 alt="Linha de peptídeos da fábrica em São Paulo"
-                width={800}
-                height={533}
+                width={1080}
+                height={720}
                 className="h-full w-full object-cover"
                 priority
                 fetchPriority="high"
@@ -314,9 +313,9 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
               <div className="relative aspect-[3/2] overflow-hidden bg-[#eef1f7]">
                 <Image
                   src={p.img}
-                  alt={`${p.name} — peptídeo de pesquisa`}
-                  width={800}
-                  height={533}
+                  alt={`${p.name} — peptídeo em frasco`}
+                  width={1080}
+                  height={720}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -375,10 +374,10 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
           <div className="grid gap-4">
             <div className="overflow-hidden rounded-2xl border border-white/10">
               <Image
-                src="/br-landing/products/bpc157-2.jpg"
+                src="/br-landing/products/peptide-4.jpg"
                 alt="Amostra de peptídeo — 1 frasco para teste"
-                width={800}
-                height={533}
+                width={1080}
+                height={720}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
