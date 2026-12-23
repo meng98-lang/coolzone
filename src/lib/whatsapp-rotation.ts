@@ -9,18 +9,22 @@ export interface AssignedNumber {
 
 /**
  * 服务端 WhatsApp 号码分配（域名绑定 + 轮播递增）。
- * 号码池三级回退（保证有号可用）：
- *   1. 绑定到当前域名的号码（该域名专属轮播）
- *   2. 全局号码（host IS NULL，未绑定任何域名）
- *   3. 所有启用号码（兜底共享，防止配置空窗期无号可用）
+ * 号码池多级回退（保证有号可用）：
+ *   1. scope 专属池（如 /br 巴西落地页 host='br' 的号码）
+ *   2. 绑定到当前域名的号码（该域名专属轮播）
+ *   3. 全局号码（host IS NULL，未绑定任何域名）
+ *   4. 所有启用号码（兜底共享，防止配置空窗期无号可用）
  *
- * 同时被 /api/whatsapp/rotate（API）与 /sports 页面（服务端直出）调用。
+ * 同时被 /api/whatsapp/rotate（API）与 /sports、/br 页面（服务端直出）调用。
  * 跨境网络偶发超时，内置重试（最多 3 次）。
  */
-export async function assignWhatsAppNumber(host: string): Promise<AssignedNumber | null> {
+export async function assignWhatsAppNumber(
+  host: string,
+  scope?: string | null
+): Promise<AssignedNumber | null> {
   const maxAttempts = 3;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const result = await assignOnce(host);
+    const result = await assignOnce(host, scope);
     if (result) return result;
     if (attempt < maxAttempts) {
       console.warn(`assignWhatsAppNumber attempt ${attempt} failed, retrying...`);
@@ -31,10 +35,11 @@ export async function assignWhatsAppNumber(host: string): Promise<AssignedNumber
   return null;
 }
 
-async function assignOnce(host: string): Promise<AssignedNumber | null> {
+async function assignOnce(host: string, scope?: string | null): Promise<AssignedNumber | null> {
   try {
     const supabase = getSupabaseClient();
     const normalizedHost = (host || '').replace(/^www\./, '').toLowerCase();
+    const normalizedScope = scope ? scope.replace(/^www\./, '').toLowerCase() : null;
 
     const { data: allNumbers, error: numbersError } = await supabase
       .from('whatsapp_numbers')
@@ -45,12 +50,18 @@ async function assignOnce(host: string): Promise<AssignedNumber | null> {
     if (numbersError) throw numbersError;
     if (!allNumbers || allNumbers.length === 0) return null;
 
-    // 三级回退选择号码池
+    // 多级回退选择号码池：scope 专属 → 域名专属 → 全局 → 全量兜底
+    const scopeNumbers = normalizedScope
+      ? allNumbers.filter((n) => n.host && n.host.toLowerCase() === normalizedScope)
+      : [];
     const boundNumbers = allNumbers.filter((n) => n.host && n.host.toLowerCase() === normalizedHost);
     const globalNumbers = allNumbers.filter((n) => !n.host);
     let numbers: typeof allNumbers;
     let rotationKey: string;
-    if (boundNumbers.length > 0) {
+    if (scopeNumbers.length > 0) {
+      numbers = scopeNumbers;      // scope 专属池（如 /br）：按 scope 独立轮播
+      rotationKey = normalizedScope || '';
+    } else if (boundNumbers.length > 0) {
       numbers = boundNumbers;      // 域名专属池：按域名独立轮播
       rotationKey = normalizedHost;
     } else if (globalNumbers.length > 0) {

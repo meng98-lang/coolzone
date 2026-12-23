@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function BrPage() {
   const h = await headers();
   const host = h.get('host') || '';
-  const initialNumber = await assignWhatsAppNumber(host);
+  // scope='br'：优先使用后台绑定的巴西落地页专属号码池（host='br'），无则回退到域名/全局/全量池
+  const initialNumber = await assignWhatsAppNumber(host, 'br');
   return <BrLanding initialNumber={initialNumber} />;
 }

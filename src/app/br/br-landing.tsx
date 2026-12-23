@@ -65,14 +65,14 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber || null);
   const loadedRef = useRef<boolean>(Boolean(initialNumber));
 
-  // WhatsApp 号码轮换（服务端分配的优先，客户端兜底再取一次）
+  // WhatsApp 号码轮换（服务端分配的优先，客户端兜底再取一次；scope=br 命中巴西专属池）
   useEffect(() => {
     if (loadedRef.current) return;
     let cancelled = false;
     (async () => {
       for (let i = 0; i < 3 && !cancelled; i++) {
         try {
-          const res = await fetch('/api/whatsapp/rotate', { cache: 'no-store' });
+          const res = await fetch('/api/whatsapp/rotate?scope=br', { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             if (data.number && !cancelled) {
@@ -90,8 +90,8 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
     return () => { cancelled = true; };
   }, []);
 
-  const recordClick = (phone: string, location: string) => {
-    const payload = JSON.stringify({ phone, location, host: window.location.hostname });
+  const recordClick = (numberId: number, phone: string, location: string) => {
+    const payload = JSON.stringify({ numberId, phone, location, host: window.location.hostname });
     if (navigator.sendBeacon) {
       navigator.sendBeacon('/api/whatsapp/click', new Blob([payload], { type: 'application/json' }));
     } else {
@@ -114,7 +114,7 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
     const link = `https://wa.me/${current.phone}?text=${encodeURIComponent(msg)}`;
     window.open(link, '_blank');
 
-    if (loadedRef.current) recordClick(current.phone, location);
+    if (loadedRef.current) recordClick(current.id, current.phone, location);
     trackClick(product);
   };
 
