@@ -68,14 +68,14 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
   const assignedRef = useRef<WhatsAppNumber | null>(initialNumber || null);
   const loadedRef = useRef<boolean>(Boolean(initialNumber));
 
-  // WhatsApp 号码轮换（服务端分配的优先，客户端兜底再取一次；scope=br 命中巴西专属池）
+  // WhatsApp 号码轮换（服务端分配的优先，客户端兜底再取一次；scope=brk 命中 Kwai 投放链专属池，与谷歌链 scope=br 独立）
   useEffect(() => {
     if (loadedRef.current) return;
     let cancelled = false;
     (async () => {
       for (let i = 0; i < 3 && !cancelled; i++) {
         try {
-          const res = await fetch('/api/whatsapp/rotate?scope=br', { cache: 'no-store' });
+          const res = await fetch('/api/whatsapp/rotate?scope=brk', { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             if (data.number && !cancelled) {
