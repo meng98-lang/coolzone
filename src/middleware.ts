@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { locales, defaultLocale, type Locale } from '@/i18n/config';
 
 // Paths that should NOT be localized
-const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/br'];
+const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/brplus'];
 
 function getLocaleFromPath(pathname: string): Locale | null {
   const segments = pathname.split('/');
@@ -55,6 +55,10 @@ export function middleware(request: NextRequest) {
       return NextResponse.rewrite(u);
     }
     if (pathname === '/shop' || pathname.startsWith('/shop/') || pathname.startsWith('/api/shop')) {
+      return new NextResponse(null, { status: 404 });
+    }
+    // 旧巴西落地页路径 /br 已弃用（曾被搜索引擎标记），新路径为 /brplus；旧 /br 直接 404
+    if (pathname === '/br' || pathname === '/brx' || pathname.startsWith('/br/')) {
       return new NextResponse(null, { status: 404 });
     }
     return NextResponse.next();

@@ -30,7 +30,7 @@ interface HostStats {
 // 可绑定的客服域名（空 = 全局通用，所有域名都参与轮播）
 const HOST_OPTIONS = [
   { value: '', label: '全局通用（所有域名轮播）' },
-  { value: 'br', label: '巴西落地页 /br（巴西专属）' },
+  { value: 'br', label: '巴西落地页 /brplus（巴西专属）' },
   { value: 'jiangtang.store', label: 'jiangtang.store（主域名）' },
   { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服）' },
   { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服）' },
@@ -310,16 +310,16 @@ export default function WhatsAppAdminPage() {
       <div className="bg-[#14213d] rounded-2xl shadow p-6 text-white">
         <div className="flex items-center gap-2 mb-2">
           <MessageCircle className="w-5 h-5 text-[#fca311]" />
-          <h2 className="text-lg font-bold">巴西落地页 /br · 更换 WhatsApp</h2>
+          <h2 className="text-lg font-bold">巴西落地页 /brplus · 更换 WhatsApp</h2>
         </div>
         <p className="text-sm text-white/70 leading-relaxed">
-          巴西页 <strong className="text-[#fca311]">jiangtang.store/br</strong> 的按钮号码按以下顺序取号：
-          ① 下方列表中选择绑定「巴西落地页 /br」的号码（可多个，自动轮播）→ ② 绑定主域名的号码 →
+          巴西页 <strong className="text-[#fca311]">jiangtang.store/brplus</strong> 的按钮号码按以下顺序取号：
+          ① 下方列表中选择绑定「巴西落地页 /brplus」的号码（可多个，自动轮播）→ ② 绑定主域名的号码 →
           ③ 全局通用号码 → ④ 全部启用号码兜底。
         </p>
         <p className="mt-3 text-sm text-white/70 leading-relaxed">
           <strong className="text-white">换号方法：</strong>在下方「添加新号码」填入新客服号码，归属选
-          <span className="mx-1 px-2 py-0.5 rounded bg-[#fca311]/20 text-[#fca311] font-semibold">巴西落地页 /br（巴西专属）</span>
+          <span className="mx-1 px-2 py-0.5 rounded bg-[#fca311]/20 text-[#fca311] font-semibold">巴西落地页 /brplus（巴西专属）</span>
           ，保存后立即生效；旧号码可点「眼睛」禁用或删除。
         </p>
       </div>
@@ -426,7 +426,7 @@ export default function WhatsAppAdminPage() {
                         <p className="text-xs mt-0.5">
                           {num.host ? (
                             num.host === 'br' ? (
-                              <span className="inline-block px-2 py-0.5 bg-orange-50 text-orange-600 rounded">巴西落地页 /br 专属</span>
+                              <span className="inline-block px-2 py-0.5 bg-orange-50 text-orange-600 rounded">巴西落地页 /brplus 专属</span>
                             ) : (
                               <span className="inline-block px-2 py-0.5 bg-purple-50 text-purple-600 rounded">专属：{num.host}</span>
                             )

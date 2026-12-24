@@ -1,6 +1,6 @@
 'use client';
 
-// v1.0 - 巴西（葡萄牙语）肽类工厂落地页
+// v2.0 - 巴西（葡萄牙语）肽类工厂落地页（路径 /brplus；深墨绿+香槟金实验室质感配色）
 import Script from 'next/script';
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
@@ -140,7 +140,7 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f6f9] text-[#14213d] antialiased">
+    <main className="min-h-screen bg-[#0b0f0a] text-[#f0ead8] antialiased">
       {/* TikTok Pixel */}
       <Script id="ttq" strategy="afterInteractive">
         {`
@@ -190,10 +190,10 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       </Script>
 
       {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#14213d]/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0e1712]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#fca311] text-[#14213d]">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#d4af37] text-[#0b0f0a]">
               <FlaskConical className="h-5 w-5" />
             </span>
             <div className="leading-tight">
@@ -212,25 +212,25 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       </header>
 
       {/* 顶部通栏：核心口号 */}
-      <div className="bg-[#14213d] py-2.5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#fca311]">
+      <div className="bg-[#0e1712] py-2.5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
         Qualidade Premium · Preço de Fábrica · Parceria de Longo Prazo
       </div>
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(900px_400px_at_80%_-20%,rgba(252,163,17,0.10),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(900px_400px_at_80%_-20%,rgba(212,175,55,0.12),transparent_60%)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#e5e9f2] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#14213d]">
-              <MapPin className="h-3.5 w-3.5 text-[#fca311]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#d4af37]/12 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-[#d4af37]">
+              <MapPin className="h-3.5 w-3.5 text-[#d4af37]" />
               Fábrica em São Paulo · BR
             </span>
             <h1 className="mt-5 text-4xl font-black uppercase leading-[1.05] tracking-tight md:text-6xl">
               Peptídeos de{' '}
-              <span className="bg-gradient-to-r from-[#fca311] to-[#e07b00] bg-clip-text text-transparent">Qualidade</span>{' '}
+              <span className="bg-gradient-to-r from-[#f0d78c] to-[#b8962e] bg-clip-text text-transparent">Qualidade</span>{' '}
               Premium, direto da fábrica
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-white/65">
               Somos uma <strong>fábrica de peptídeos</strong> com armazém próprio em São Paulo. Alta qualidade, preço de
               fábrica, <strong>amostra de 1 unidade</strong> para teste e <strong>retirada local em SP</strong>.
             </p>
@@ -239,11 +239,11 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
                 <MessageCircle className="h-5 w-5" />
                 Pedir Tabela de Preços
               </button>
-              <a href="#produtos" className="text-sm font-bold text-[#14213d] underline-offset-4 hover:underline">
+              <a href="#produtos" className="text-sm font-bold text-[#d4af37] underline-offset-4 hover:underline">
                 Ver produtos ↓
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-white/50">
               {['Cold Chain Delivery', 'Pedido de Teste', 'Retirada em SP'].map((s) => (
                 <span key={s} className="flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-[#25D366]" /> {s}
@@ -252,7 +252,7 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
             </div>
           </div>
           <div className="relative">
-            <div className="overflow-hidden rounded-2xl border border-white/60 shadow-[0_30px_80px_rgba(20,33,61,0.25)]">
+            <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
               <Image
                 src="/br-landing/products/peptide-lineup.jpg"
                 alt="Linha de peptídeos da fábrica em São Paulo"
@@ -263,8 +263,8 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
                 fetchPriority="high"
               />
             </div>
-            <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-[#14213d] px-4 py-3 text-white shadow-xl">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#fca311] text-[#14213d]">
+            <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-[#0e1712] px-4 py-3 text-white shadow-xl">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#d4af37] text-[#0b0f0a]">
                 <Snowflake className="h-5 w-5" />
               </span>
               <div className="leading-tight">
@@ -277,16 +277,16 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       </section>
 
       {/* 信任条 */}
-      <section className="border-y border-slate-200 bg-white">
+      <section className="border-y border-white/10 bg-[#0e1712]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-8 md:grid-cols-4">
           {FEATURES.map((f) => (
             <div key={f.t} className="flex items-start gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e5e9f2] text-[#14213d]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#d4af37]/15 text-[#d4af37]">
                 <f.icon className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-extrabold text-[#14213d]">{f.t}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{f.d}</p>
+                <p className="text-sm font-extrabold text-white">{f.t}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-white/55">{f.d}</p>
               </div>
             </div>
           ))}
@@ -296,9 +296,9 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       {/* 产品区 */}
       <section id="produtos" className="mx-auto max-w-6xl px-5 py-16">
         <div className="text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#fca311]">Nosso Catálogo</span>
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d4af37]">Nosso Catálogo</span>
           <h2 className="mt-3 text-3xl font-black uppercase tracking-tight md:text-4xl">Peptídeos em destaque</h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-600">
+          <p className="mx-auto mt-3 max-w-xl text-white/60">
             Frasco de teste (1 unidade) disponível. Toque no produto e peça o preço no WhatsApp — resposta rápida da nossa
             equipe.
           </p>
@@ -308,9 +308,9 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
           {PRODUCTS.map((p) => (
             <div
               key={p.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(20,33,61,0.15)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121a12] shadow-sm transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
             >
-              <div className="relative aspect-[3/2] overflow-hidden bg-[#eef1f7]">
+              <div className="relative aspect-[3/2] overflow-hidden bg-[#0d140d]">
                 <Image
                   src={p.img}
                   alt={`${p.name} — peptídeo em frasco`}
@@ -319,14 +319,14 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-[#fca311] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#14213d]">
+                <span className="absolute left-3 top-3 rounded-full bg-[#d4af37] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#0b0f0a]">
                   {p.badge}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{p.cat}</span>
-                <h3 className="mt-1 text-xl font-black text-[#14213d]">{p.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{p.tag}</p>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-white/40">{p.cat}</span>
+                <h3 className="mt-1 text-xl font-black text-white">{p.name}</h3>
+                <p className="mt-1 text-sm text-white/55">{p.tag}</p>
                 <button
                   onClick={() => handleWhatsAppClick('product_cta', p.name)}
                   className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-2.5 text-sm font-extrabold text-black transition hover:bg-[#1ebe5d]"
@@ -341,10 +341,10 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       </section>
 
       {/* 为什么选我们 + 冷链 */}
-      <section className="bg-[#14213d] py-16 text-white">
+      <section className="bg-[#0e1712] py-16 text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#fca311]">Por Que Nós</span>
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d4af37]">Por Que Nós</span>
             <h2 className="mt-3 text-3xl font-black uppercase tracking-tight md:text-4xl">
               Fábrica direta, qualidade que você pode verificar
             </h2>
@@ -360,7 +360,7 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
                 { icon: Truck, t: 'Fornecimento Confiável', d: 'Parceria de longo prazo com estoque estável.' },
               ].map((it) => (
                 <li key={it.t} className="flex items-start gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-[#fca311]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-[#d4af37]">
                     <it.icon className="h-5 w-5" />
                   </span>
                   <div>
@@ -382,14 +382,14 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
                 loading="lazy"
               />
             </div>
-            <div className="flex items-center justify-between rounded-2xl bg-[#fca311] px-5 py-4 text-[#14213d]">
+            <div className="flex items-center justify-between rounded-2xl bg-[#d4af37] px-5 py-4 text-[#0b0f0a]">
               <div>
                 <p className="text-sm font-black uppercase">Amostra de 1 unidade</p>
                 <p className="text-xs font-semibold">Teste antes de pedir em quantidade</p>
               </div>
               <button
                 onClick={() => handleWhatsAppClick('sampler_cta')}
-                className="flex items-center gap-2 rounded-full bg-[#14213d] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-black"
+                className="flex items-center gap-2 rounded-full bg-[#0e1712] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-black"
               >
                 <Send className="h-4 w-4" /> Pedir Amostra
               </button>
@@ -401,7 +401,7 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       {/* CTA 区 */}
       <section className="mx-auto max-w-6xl px-5 py-16 text-center">
         <h2 className="text-3xl font-black uppercase tracking-tight md:text-4xl">Pronto para receber a tabela de preços?</h2>
-        <p className="mx-auto mt-3 max-w-lg text-slate-600">
+        <p className="mx-auto mt-3 max-w-lg text-white/60">
           Toque abaixo e fale com nosso time no WhatsApp. Enviamos o catálogo completo com preços de fábrica em minutos.
         </p>
         <button onClick={() => handleWhatsAppClick('bottom_cta')} className="wa-cta mx-auto mt-8 pulse">
@@ -411,15 +411,15 @@ export default function BrLanding({ initialNumber }: BrLandingProps) {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white">
+      <footer className="border-t border-white/10 bg-[#0e1712]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-6 md:flex-row">
           <div className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#14213d] text-[#fca311]">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#d4af37] text-[#0b0f0a]">
               <FlaskConical className="h-4 w-4" />
             </span>
             <span className="text-sm font-black uppercase">Peptídica Brasil</span>
           </div>
-          <p className="max-w-md text-center text-xs leading-relaxed text-slate-400 md:text-left">
+          <p className="max-w-md text-center text-xs leading-relaxed text-white/40 md:text-left">
             Aviso: este site apresenta informações gerais sobre categorias de produtos. Os produtos mostrados são apenas
             para fins informativos. Consulte as leis aplicáveis no seu país e um profissional qualificado antes de comprar ou
             usar qualquer produto.
