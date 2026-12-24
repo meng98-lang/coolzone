@@ -123,10 +123,14 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
 
   const trackClick = (product?: string) => {
     if (tracker === 'kwai') {
-      // Kwai 转化：点击 WhatsApp = Lead
+      // Kwai 转化：点击 WhatsApp = Lead（官方格式 kwaiq.instance(id).track(event)）
       try {
-        const w = window as unknown as { kwaiq?: { track: (...args: unknown[]) => void } };
-        w.kwaiq?.track('Lead', { content_name: product || 'WhatsApp Click', value: 1, currency: 'USD' });
+        const w = window as unknown as {
+          kwaiq?: { instance: (id: string) => { track: (...args: unknown[]) => void } };
+        };
+        w.kwaiq
+          ?.instance(KWAI_SDK_ID)
+          .track('Lead', { content_name: product || 'WhatsApp Click', value: 1, currency: 'USD' });
       } catch { /* ignore */ }
       return;
     }
@@ -154,17 +158,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
 
   return (
     <main className="min-h-screen bg-[#0b0f0a] text-[#f0ead8] antialiased">
-      {/* Kwai 像素（仅 /brk 投放链）：追踪流量与转化 */}
-      {tracker === 'kwai' && (
-        <Script id="kwai" strategy="afterInteractive">
-          {`
-            !function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.install=t():e.install=t()}("undefined"!=typeof window?window:self,(function(){return function(e){var t={};function n(o){if(t[o])return t[o].exports;var r=t[o]={i:o,l:!1,exports:{}};return e[o].call(r.exports,r,r.exports,n),r.l=!0,r.exports}return n.m=e,n.c=t,n.d=function(e,t,o){n.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:o})},n.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},n.t=function(e,t){if(1&t&&(e=n(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var o=Object.create(null);if(n.r(o),Object.defineProperty(o,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var r in e)n.d(o,r,function(t){return e[t]}.bind(null,r));return o},n.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return n.d(t,"a",t),t},n.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n.p="",n(n.s=72)}({72:function(e,t,n){"use strict";var o=this&&this.__spreadArray||function(e,t,n){if(n||2===arguments.length)for(var o,r=0,i=t.length;r<i;r++)!o&&r in t||(o||(o=Array.prototype.slice.call(t,0,r)),o[r]=t[r]);return e.concat(o||Array.prototype.slice.call(t))};Object.defineProperty(t,"__esModule",{value:!0});var r=function(e,t,n){var o,i=e.createElement("script");i.type="text/javascript",i.async=!0,i.src=t,n&&(i.onerror=function(){r(e,n)});var a=e.getElementsByTagName("script")[0];null===(o=a.parentNode)||void 0===o||o.insertBefore(i,a)};!function(e,t,n){e.KwaiAnalyticsObject=n;var i=e[n]=e[n]||[];i.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];var a=function(e,t){e[t]=function(){for(var n=[],r=0;r<arguments.length;r++)n[r]=arguments[r];var o=o([t],n,!0);e.push(o)}};i.methods.forEach((function(e){a(i,e)})),i.instance=function(e){var t,n=(null===(t=i._i)||void 0===t?void 0:t[e])||[];return i.methods.forEach((function(e){a(n,e)})),n},i.load=function(e,o){var a="https://s21-def.ap4r.com/kos/s101/nlav112572/pixel/events.js";i._i=i._i||{},i._i[e]=[],i._i[e]._u=a,i._t=i._t||{},i._t[e]=+new Date,i._o=i._o||{},i._o[e]=o||{};var c="?sdkid=".concat(e,"&lib=").concat(n);r(t,a+c,"https://s21-def.ks-la.net/kos/s101/nlav112572/pixel/events.js"+c)}}(window,document,"kwaiq")}})}));
-            kwaiq.load('${KWAI_SDK_ID}');
-            kwaiq.page();
-          `}
-        </Script>
-      )}
-
+      {/* Kwai 像素已由 page.tsx 在页面起始位置加载（head 前段） */}
       {/* 谷歌投放链（/brplus）：TikTok + GTM + Google Ads 转化 */}
       {tracker !== 'kwai' && (
       <> 
