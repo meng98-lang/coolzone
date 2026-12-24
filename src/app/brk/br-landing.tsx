@@ -123,14 +123,14 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
 
   const trackClick = (product?: string) => {
     if (tracker === 'kwai') {
-      // Kwai 转化：点击 WhatsApp = Lead（官方格式 kwaiq.instance(id).track(event)）
+      // Kwai 转化：点击 WhatsApp = 表单提交（官方格式 kwaiq.instance(id).track(event)，标准事件名 formSubmit）
       try {
         const w = window as unknown as {
           kwaiq?: { instance: (id: string) => { track: (...args: unknown[]) => void } };
         };
         w.kwaiq
           ?.instance(KWAI_SDK_ID)
-          .track('Lead', { content_name: product || 'WhatsApp Click', value: 1, currency: 'USD' });
+          .track('formSubmit', { content_name: product || 'WhatsApp Click', value: 1, currency: 'USD' });
       } catch { /* ignore */ }
       return;
     }
