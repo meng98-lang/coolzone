@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   },
   description:
     '專注台灣股市的繁體中文財經文章部落格：提供台股大盤觀察、半導體產業分析、ETF 投資攻略與新手交易教學。內容僅供資訊參考，不構成投資建議。',
+  manifest: '/tws/manifest.webmanifest',
   robots: 'index, follow',
   openGraph: {
     type: 'website',
