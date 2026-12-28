@@ -11,6 +11,8 @@ export interface TwsArticle {
   readTime: string;
   tags: string[];
   content: string[];
+  /** 是否在正文中插入「股脈」品牌 logo 卡片 */
+  showBrand?: boolean;
 }
 
 export const TWS_SITE_NAME = '股脈｜台灣股市觀察';
@@ -80,6 +82,7 @@ export const TWS_ARTICLES: TwsArticle[] = [
     image: '/tws/tws-mobile.jpg',
     readTime: '8 分鐘',
     tags: ['新手教學', '開戶', '交易規則', '下單'],
+    showBrand: true,
     content: [
       '投資台股的第一步是開立證券戶與銀行交割戶。目前多數券商提供線上開戶服務，準備雙證件與銀行帳戶，約 2 至 3 個工作天即可完成，並可同步開立信用戶（融資券）與複委託戶，方便日後布局美股。',
       '台股交易時間為週一至週五上午 9:00 至下午 13:30（盤後零股交易另計），漲跌幅限制一般為 10%，新上市櫃股票與部分指數型商品另有不同規範。了解交易時間與規則，才能避免誤觸下單限制。',

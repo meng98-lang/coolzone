@@ -66,9 +66,10 @@ export default async function TwsArticlePage({ params }: Props) {
 
       <div className="mt-8 space-y-5">
         {article.content.map((para, i) => (
-          <p key={i} className="text-[17px] leading-[1.9] text-[#3a4148]">
-            {para}
-          </p>
+          <div key={i} className="space-y-5">
+            <p className="text-[17px] leading-[1.9] text-[#3a4148]">{para}</p>
+            {article.showBrand && i === 1 && <TwsBrandCard />}
+          </div>
         ))}
       </div>
 
@@ -97,5 +98,26 @@ export default async function TwsArticlePage({ params }: Props) {
         </section>
       )}
     </article>
+  );
+}
+
+/** 「股脈」品牌 logo 卡片（展示在指定文章正文中） */
+function TwsBrandCard() {
+  return (
+    <div className="flex flex-col items-center gap-5 rounded-2xl border border-[#d8cfa9] bg-gradient-to-br from-[#1d3557] via-[#17305a] to-[#0f2344] p-6 sm:flex-row sm:items-center">
+      <Image
+        src="/tws/logo.png"
+        alt="股脈 logo"
+        width={128}
+        height={128}
+        className="h-24 w-24 shrink-0 rounded-xl shadow-lg sm:h-28 sm:w-28"
+      />
+      <div className="text-center sm:text-left">
+        <div className="text-lg font-black tracking-tight text-[#f1c453] sm:text-xl">股脈｜台灣股市觀察</div>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-[#c9d6e6]">
+          專注台灣股市的財經觀察部落格，從大盤動向、半導體產業到 ETF 攻略，陪您看懂每一次市場脈動。內容僅供資訊參考，不構成投資建議。
+        </p>
+      </div>
+    </div>
   );
 }
