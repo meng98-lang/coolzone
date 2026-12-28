@@ -89,6 +89,10 @@ export function middleware(request: NextRequest) {
   // 根路径与博客子路径统一映射到 /tws 前缀（如 /privacy → /tws/privacy、/articles/x → /tws/articles/x），
   // 已带 /tws 前缀的路径直接放行，避免双重前缀。
   if (/^(www\.)?xkggappabc\.shop$/i.test(host)) {
+    // Android TWA 数字资产链接（.well-known）直通，不参与 /tws 前缀映射
+    if (pathname.startsWith('/.well-known/')) {
+      return NextResponse.next();
+    }
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
       u.pathname = '/tws';

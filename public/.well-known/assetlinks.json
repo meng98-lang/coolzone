@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gumai.stock",
+      "sha256_cert_fingerprints": [
+        "0e8a0b48cd41ca579bdc5dcfeed1fdd247bec59f1640ac0051a42922a6e8cb0a"
+      ]
+    }
+  }
+]
