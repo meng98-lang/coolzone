@@ -85,6 +85,16 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // xkggappabc.shop 台股博客域名（/tws 繁體中文台灣股市部落格）：根路径直达 /tws，其余路径放行
+  if (/^(www\.)?xkggappabc\.shop$/i.test(host)) {
+    if (pathname === '/' || pathname === '') {
+      const u = request.nextUrl.clone();
+      u.pathname = '/tws';
+      return NextResponse.rewrite(u);
+    }
+    return NextResponse.next();
+  }
+
   // snowicemachine.shop 德语落地页：根路径直接返回 HTML 响应
   if (/^(www\.)?snowicemachine\.shop$/i.test(host)) {
     if (pathname === '/' || pathname === '') {
