@@ -34,13 +34,13 @@ GOLD = (241, 196, 83)      # #f1c453
 GOLD_HI = (247, 220, 139)  # #f7dc8b
 GOLD_DK = (197, 153, 46)   # #c5992e
 
-# 蜡烛：x中心, open, close, low, high（价格=y）
+# 蜡烛：x中心, open, close, low, high（价格=y，小 y = 高价 = 上涨末端）
 candles = [
-    (330, 500, 532, 486, 552),
-    (420, 528, 578, 515, 596),
-    (510, 574, 622, 562, 640),
-    (600, 618, 684, 605, 700),
-    (690, 678, 748, 664, 762),
+    (330, 622, 592, 630, 578),  # 低价区
+    (420, 570, 540, 580, 528),
+    (510, 522, 492, 532, 480),
+    (600, 474, 444, 484, 432),
+    (690, 428, 396, 438, 386),  # 高价区（逐级上升）
 ]
 W = 46  # 蜡烛实体宽
 for x, o, c, lo, hi in candles:
@@ -52,9 +52,9 @@ for x, o, c, lo, hi in candles:
     d.rounded_rectangle([x - W // 2, y0, x + W // 2, y1], radius=6, fill=GOLD)
     d.rectangle([x - W // 2, y0, x + W // 2, y0 + 3], fill=GOLD_HI)
 
-# 上升趋势线（贯穿蜡烛，末端箭头）
-tl_start = (candles[0][0] - 20, candles[0][2] - 44)
-tl_end = (candles[-1][0] + 26, candles[-1][2] - 12)
+# 上升趋势线（自低价区贯穿至高价区，末端箭头朝右上）
+tl_start = (candles[0][0] - 22, candles[0][2] + 4)
+tl_end = (candles[-1][0] + 28, candles[-1][2] - 6)
 d.line([tl_start, tl_end], fill=GOLD_HI, width=8)
 # 箭头
 import math
