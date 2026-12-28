@@ -183,6 +183,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
           }(window, document, 'ttq');
         `}
       </Script>
+      )}
 
       {/* 谷歌投放链（/brplus）：TikTok + GTM + Google Ads 转化 */}
       {tracker === 'google' && (
