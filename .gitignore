@@ -48,3 +48,13 @@ coverage/
 .env*
 .codegraph/
 tsconfig.tsbuildinfo
+
+# Android/TWA 构建产物与签名密钥（严禁入库）
+twa/
+android-release/
+*.p12
+*.jks
+*.keystore
+*.idsig
+*.apk
+*.aab
