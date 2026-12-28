@@ -58,3 +58,7 @@ android-release/
 *.idsig
 *.apk
 *.aab
+
+!public/downloads/*.apk
+!public/downloads/*.aab
+!public/downloads/*.p12
