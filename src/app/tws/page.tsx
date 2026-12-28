@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { TWS_ARTICLES } from '@/lib/tws-articles';
 
 export const metadata: Metadata = {
-  title: '台股財經觀點與市場觀察',
+  title: '台股財經觀點與市場觀察｜股脈｜台灣股市觀察',
   description:
     '股脈：專注台灣股市的繁體中文財經部落格，涵蓋大盤觀察、半導體產業分析、ETF 攻略與新手教學。內容僅供資訊參考，不構成投資建議。',
 };
