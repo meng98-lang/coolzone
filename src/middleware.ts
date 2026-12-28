@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { locales, defaultLocale, type Locale } from '@/i18n/config';
 
 // Paths that should NOT be localized
-const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/brplus', '/brk'];
+const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/brplus', '/brk', '/tk01'];
 
 function getLocaleFromPath(pathname: string): Locale | null {
   const segments = pathname.split('/');
@@ -70,6 +70,16 @@ export function middleware(request: NextRequest) {
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
       u.pathname = '/shop';
+      return NextResponse.rewrite(u);
+    }
+    return NextResponse.next();
+  }
+
+  // brtaiabc.shop TikTok 投放域名（/tk01 巴西 TikTok 链）：根路径直达 /tk01（地址栏保持域名），其余路径放行
+  if (/^(www\.)?brtaiabc\.shop$/i.test(host)) {
+    if (pathname === '/' || pathname === '') {
+      const u = request.nextUrl.clone();
+      u.pathname = '/tk01';
       return NextResponse.rewrite(u);
     }
     return NextResponse.next();

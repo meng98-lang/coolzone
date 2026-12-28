@@ -32,6 +32,7 @@ const HOST_OPTIONS = [
   { value: '', label: '全局通用（所有域名轮播）' },
   { value: 'br', label: '巴西谷歌链 /brplus（巴西专属）' },
   { value: 'brk', label: '巴西 Kwai 链 /brk（Kwai 专属）' },
+  { value: 'tk01', label: '巴西 TikTok 链 /tk01（TK 专属）' },
   { value: 'jiangtang.store', label: 'jiangtang.store（主域名）' },
   { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服）' },
   { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服）' },
@@ -344,6 +345,25 @@ export default function WhatsAppAdminPage() {
         </p>
       </div>
 
+      {/* 巴西 TikTok 链专属号码 */}
+      <div className="bg-[#16181d] rounded-2xl shadow p-6 text-white mt-4">
+        <div className="flex items-center gap-2 mb-2">
+          <MessageCircle className="w-5 h-5 text-[#69C9D0]" />
+          <h2 className="text-lg font-bold">巴西 TikTok 链 /tk01 · 更换 WhatsApp</h2>
+        </div>
+        <p className="text-sm text-white/70 leading-relaxed">
+          TikTok 投放页 <strong className="text-[#69C9D0]">brtaiabc.shop/tk01</strong>（jiangtang.store/tk01 同页面）的按钮号码按以下顺序取号：
+          ① 下方列表中选择绑定「巴西 TikTok 链 /tk01」的号码（可多个，自动轮播）→ ② 绑定域名的号码 →
+          ③ 全局通用号码 → ④ 全部启用号码兜底。
+          <strong className="text-white">与谷歌链 /brplus、Kwai 链 /brk 的号码池完全独立</strong>，各自更换互不影响。
+        </p>
+        <p className="mt-3 text-sm text-white/70 leading-relaxed">
+          <strong className="text-white">换号方法：</strong>在下方「添加新号码」填入新客服号码，归属选
+          <span className="mx-1 px-2 py-0.5 rounded bg-[#69C9D0]/20 text-[#69C9D0] font-semibold">巴西 TikTok 链 /tk01（TK 专属）</span>
+          ，保存后立即生效；旧号码可点「眼睛」禁用或删除。
+        </p>
+      </div>
+
       {/* 添加新号码 */}
       <div className="bg-white rounded-2xl shadow p-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -449,6 +469,8 @@ export default function WhatsAppAdminPage() {
                               <span className="inline-block px-2 py-0.5 bg-orange-50 text-orange-600 rounded">巴西谷歌链 /brplus 专属</span>
                             ) : num.host === 'brk' ? (
                               <span className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded">巴西 Kwai 链 /brk 专属</span>
+                            ) : num.host === 'tk01' ? (
+                              <span className="inline-block px-2 py-0.5 bg-cyan-50 text-cyan-600 rounded">巴西 TikTok 链 /tk01 专属</span>
                             ) : (
                               <span className="inline-block px-2 py-0.5 bg-purple-50 text-purple-600 rounded">专属：{num.host}</span>
                             )
