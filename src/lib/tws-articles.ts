@@ -13,7 +13,7 @@ export interface TwsArticle {
   content: string[];
 }
 
-export const TWS_SITE_NAME = '股海蘋報｜台灣股市觀察';
+export const TWS_SITE_NAME = '股脈｜台灣股市觀察';
 
 export const TWS_ARTICLES: TwsArticle[] = [
   {

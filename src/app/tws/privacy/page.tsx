@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: '隱私政策',
-  description: '股海蘋報隱私政策：說明我們如何收集、使用與保護您的個人資料。',
+  description: '股脈隱私政策：說明我們如何收集、使用與保護您的個人資料。',
 };
 
 const SECTIONS = [
@@ -55,7 +55,7 @@ export default function TwsPrivacyPage() {
       <p className="mt-2 text-sm text-[#8a8f98]">最後更新日期：2025 年 1 月</p>
 
       <p className="mt-6 text-[15px] leading-[1.9] text-[#3a4148]">
-        股海蘋報（以下稱「本網站」）重視您的隱私。本政策說明我們如何收集、使用、保存與保護您的個人資料。請您在使用本網站前仔細閱讀本政策內容。
+        股脈（以下稱「本網站」）重視您的隱私。本政策說明我們如何收集、使用、保存與保護您的個人資料。請您在使用本網站前仔細閱讀本政策內容。
       </p>
 
       <div className="mt-8 space-y-8">

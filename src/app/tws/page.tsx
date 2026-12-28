@@ -6,7 +6,7 @@ import { TWS_ARTICLES } from '@/lib/tws-articles';
 export const metadata: Metadata = {
   title: '台股財經觀點與市場觀察',
   description:
-    '股海蘋報：專注台灣股市的繁體中文財經部落格，涵蓋大盤觀察、半導體產業分析、ETF 攻略與新手教學。內容僅供資訊參考，不構成投資建議。',
+    '股脈：專注台灣股市的繁體中文財經部落格，涵蓋大盤觀察、半導體產業分析、ETF 攻略與新手教學。內容僅供資訊參考，不構成投資建議。',
 };
 
 export default function TwsHomePage() {

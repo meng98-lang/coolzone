@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '聯絡我們',
-  description: '與股海蘋報聯繫：歡迎透過表單或電子郵件與我們交流意見、合作洽詢或回饋建議。',
+  description: '與股脈聯繫：歡迎透過表單或電子郵件與我們交流意見、合作洽詢或回饋建議。',
 };
 
 export default function TwsContactPage() {

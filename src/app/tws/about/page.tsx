@@ -4,7 +4,7 @@ import { PenLine, BarChart3, GraduationCap, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '關於我們',
-  description: '了解股海蘋報：我們是專注台灣股市的財經觀察部落格，提供深度、客觀且易於理解的市場資訊。',
+  description: '了解股脈：我們是專注台灣股市的財經觀察部落格，提供深度、客觀且易於理解的市場資訊。',
 };
 
 const VALUES = [
@@ -37,7 +37,7 @@ export default function TwsAboutPage() {
 
       <div className="mt-8 space-y-6 rounded-2xl border border-[#ece6da] bg-white p-6 shadow-sm">
         <p className="text-[15px] leading-[1.9] text-[#3a4148]">
-          <strong className="text-[#22262b]">股海蘋報</strong> 是一個專注於台灣股市的繁體中文財經觀察部落格。我們相信，好的投資資訊應該既專業、又平易近人——因此我們致力於將產業動態、大盤走勢與投資知識，整理成清楚易懂的文章，讓每一位讀者都能從中獲得有價值的觀點。
+          <strong className="text-[#22262b]">股脈</strong> 是一個專注於台灣股市的繁體中文財經觀察部落格。我們相信，好的投資資訊應該既專業、又平易近人——因此我們致力於將產業動態、大盤走勢與投資知識，整理成清楚易懂的文章，讓每一位讀者都能從中獲得有價值的觀點。
         </p>
         <p className="text-[15px] leading-[1.9] text-[#3a4148]">
           從半導體產業的第一手法說觀察，到高股息 ETF 的配置攻略，再到新手的第一堂開戶教學，我們的內容涵蓋市場中最重要的主題，希望成為您投資旅途中值得信賴的閱讀夥伴。

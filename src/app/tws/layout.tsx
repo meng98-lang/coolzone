@@ -34,7 +34,7 @@ export default function TwsLayout({ children }: { children: React.ReactNode }) {
               股
             </span>
             <span className="text-lg font-black tracking-tight text-[#1d3557]">
-              股海蘋報
+              股脈
               <span className="ml-2 hidden text-xs font-medium text-[#8a8f98] sm:inline">台灣股市觀察</span>
             </span>
           </Link>
@@ -62,7 +62,7 @@ export default function TwsLayout({ children }: { children: React.ReactNode }) {
                 <span className="grid h-7 w-7 place-items-center rounded-md bg-[#1d3557] text-sm font-black text-[#f1c453]">
                   股
                 </span>
-                <span className="font-black text-[#1d3557]">股海蘋報</span>
+                <span className="font-black text-[#1d3557]">股脈</span>
               </div>
               <p className="text-sm leading-relaxed text-[#6b7280]">
                 專注台灣股市的財經觀察部落格，提供產業分析、ETF 攻略與新手教學。
@@ -85,7 +85,7 @@ export default function TwsLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="mt-8 border-t border-[#e0d9cb] pt-5 text-center text-xs text-[#8a8f98]">
-            © {new Date().getFullYear()} 股海蘋報 股海蘋報 Taiwan. All rights reserved.
+            © {new Date().getFullYear()} 股脈 · Taiwan. All rights reserved.
           </div>
         </div>
       </footer>
