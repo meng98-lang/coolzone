@@ -107,6 +107,24 @@ export default function SimpleLanding({ initialNumber }: { initialNumber: WhatsA
         />
       </section>
 
+      {/* 图与视频之间的文案 + CTA */}
+      <section className="mx-auto w-full max-w-md px-5 py-8 text-center">
+        <h1 className="text-3xl font-black uppercase tracking-tight leading-tight">
+          <span className="block text-white">Fábrica de Origem</span>
+          <span className="block mt-1 bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">
+            Direto de São Paulo
+          </span>
+        </h1>
+        <p className="mt-4 text-lg text-white/85">Clique no WhatsApp e ganhe o desconto!</p>
+        <button
+          onClick={handleWhatsAppClick}
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-4 text-lg font-bold text-black shadow-[0_20px_60px_rgba(37,211,102,.35)] transition hover:bg-[#1ebe5d] hover:scale-[1.02] active:scale-[.98]"
+        >
+          <MessageCircle className="h-6 w-6" />
+          WhatsApp · Desconto
+        </button>
+      </section>
+
       {/* 视频 */}
       <section className="w-full bg-black">
         <video
