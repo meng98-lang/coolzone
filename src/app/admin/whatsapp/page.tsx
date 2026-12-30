@@ -39,6 +39,7 @@ const HOST_OPTIONS = [
   { value: 'tk05', label: '巴西 TikTok 链 /tk05（TK 专属）' },
   { value: 'tk06', label: '巴西 TikTok 链 /tk06（TK 专属）' },
   { value: 'tk07', label: '巴西 TikTok 链 /tk07（TK 专属）' },
+  { value: 'tk08', label: '巴西 TikTok 链 /tk08（TK 专属）' },
   { value: 'jiangtang.store', label: 'jiangtang.store（主域名）' },
   { value: 'kf1.jiangtang.store', label: 'kf1.jiangtang.store（客服）' },
   { value: 'kf2.jiangtang.store', label: 'kf2.jiangtang.store（客服）' },
@@ -351,17 +352,17 @@ export default function WhatsAppAdminPage() {
         </p>
       </div>
 
-      {/* 巴西 TikTok 链专属号码 (tk01~tk07) */}
+      {/* 巴西 TikTok 链专属号码 (tk01~tk08) */}
       <div className="bg-[#16181d] rounded-2xl shadow p-6 text-white mt-4">
         <div className="flex items-center gap-2 mb-2">
           <MessageCircle className="w-5 h-5 text-[#69C9D0]" />
-          <h2 className="text-lg font-bold">巴西 TikTok 链 /tk01~tk07 · 更换 WhatsApp</h2>
+          <h2 className="text-lg font-bold">巴西 TikTok 链 /tk01~tk08 · 更换 WhatsApp</h2>
         </div>
         <p className="text-sm text-white/70 leading-relaxed">
-          TikTok 投放页 <strong className="text-[#69C9D0]">brtaiabc.shop/tk01</strong>~<strong className="text-[#69C9D0]">/tk07</strong>（jiangtang.store 同路径同页面）的按钮号码按以下顺序取号：
+          TikTok 投放页 <strong className="text-[#69C9D0]">brtaiabc.shop/tk01</strong>~<strong className="text-[#69C9D0]">/tk08</strong>（jiangtang.store 同路径同页面）的按钮号码按以下顺序取号：
           ① 下方列表中选择绑定对应「巴西 TikTok 链 /tkXX」的号码（可多个，自动轮播）→ ② 绑定域名的号码 →
           ③ 全局通用号码 → ④ 全部启用号码兜底。
-          <strong className="text-white">各条链 /tk01~tk07 的号码池互相独立</strong>，且与谷歌链 /brplus、Kwai 链 /brk 完全独立，各自更换互不影响。
+          <strong className="text-white">各条链 /tk01~tk08 的号码池互相独立</strong>，且与谷歌链 /brplus、Kwai 链 /brk 完全独立，各自更换互不影响。
         </p>
         <p className="mt-3 text-sm text-white/70 leading-relaxed">
           <strong className="text-white">换号方法：</strong>在下方「添加新号码」填入新客服号码，归属选对应的
