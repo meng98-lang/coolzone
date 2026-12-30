@@ -49,13 +49,13 @@ interface BrLandingProps {
 }
 
 const PRODUCTS: ProductItem[] = [
-  { id: 'pep-premium', name: 'Peptídeo Premium', cat: 'Linha Premium', tag: 'Alta pureza liofilizada', img: '/br-landing/products/peptide-1.jpg', badge: 'Premium' },
-  { id: 'pep-pesquisa', name: 'Peptídeo de Pesquisa', cat: 'Laboratório', tag: 'Grau de pesquisa, frasco único', img: '/br-landing/products/peptide-2.jpg', badge: 'Qualidade' },
-  { id: 'pep-concentrado', name: 'Peptídeo Concentrado', cat: 'Concentrado', tag: 'Formulação concentrada em frasco', img: '/br-landing/products/peptide-3.jpg', badge: 'Cold Chain' },
-  { id: 'pep-puro', name: 'Peptídeo Puro', cat: 'Linha Pura', tag: 'Amostra de 1 unidade para teste', img: '/br-landing/products/peptide-4.jpg', badge: 'Teste' },
+  { id: 'pep-premium', name: 'Produto Premium', cat: 'Linha Premium', tag: 'Alta pureza liofilizada', img: '/br-landing/products/peptide-1.jpg', badge: 'Premium' },
+  { id: 'pep-pesquisa', name: 'Produto de Pesquisa', cat: 'Laboratório', tag: 'Grau de pesquisa, frasco único', img: '/br-landing/products/peptide-2.jpg', badge: 'Qualidade' },
+  { id: 'pep-concentrado', name: 'Produto Concentrado', cat: 'Concentrado', tag: 'Formulação concentrada em frasco', img: '/br-landing/products/peptide-3.jpg', badge: 'Cold Chain' },
+  { id: 'pep-puro', name: 'Produto Puro', cat: 'Linha Pura', tag: 'Amostra de 1 unidade para teste', img: '/br-landing/products/peptide-4.jpg', badge: 'Teste' },
 ];
 
-const WA_TEXT = 'Olá! Tenho interesse nos peptídeos. Pode me enviar a tabela de preços?';
+const WA_TEXT = 'Olá! Tenho interesse nos produtos. Pode me enviar a tabela de preços?';
 
 const FEATURES = [
   { icon: Factory, t: 'Fábrica Direta', d: 'Produção própria — qualidade premium com preço de fábrica.' },
@@ -246,7 +246,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
               <FlaskConical className="h-5 w-5" />
             </span>
             <div className="leading-tight">
-              <span className="block text-sm font-black uppercase tracking-wide text-white">Peptídica Brasil</span>
+              <span className="block text-sm font-black uppercase tracking-wide text-white">NutriBrasil</span>
               <span className="block text-[11px] text-white/60">Fábrica · São Paulo</span>
             </div>
           </div>
@@ -275,12 +275,12 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
               Fábrica em São Paulo · BR
             </span>
             <h1 className="mt-5 text-4xl font-black uppercase leading-[1.05] tracking-tight md:text-6xl">
-              Peptídeos de{' '}
+              Produtos de{' '}
               <span className="bg-gradient-to-r from-[#f0d78c] to-[#b8962e] bg-clip-text text-transparent">Qualidade</span>{' '}
               Premium, direto da fábrica
             </h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-white/65">
-              Somos uma <strong>fábrica de peptídeos</strong> com armazém próprio em São Paulo. Alta qualidade, preço de
+              Somos uma <strong>fábrica de produtos</strong> com armazém próprio em São Paulo. Alta qualidade, preço de
               fábrica, <strong>amostra de 1 unidade</strong> para teste e <strong>retirada local em SP</strong>.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -304,7 +304,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
             <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
               <Image
                 src="/br-landing/products/peptide-lineup.jpg"
-                alt="Linha de peptídeos da fábrica em São Paulo"
+                alt="Linha de produtos da fábrica em São Paulo"
                 width={1080}
                 height={720}
                 className="h-full w-full object-cover"
@@ -346,7 +346,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
       <section id="produtos" className="mx-auto max-w-6xl px-5 py-16">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#d4af37]">Nosso Catálogo</span>
-          <h2 className="mt-3 text-3xl font-black uppercase tracking-tight md:text-4xl">Peptídeos em destaque</h2>
+          <h2 className="mt-3 text-3xl font-black uppercase tracking-tight md:text-4xl">Produtos em destaque</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/60">
             Frasco de teste (1 unidade) disponível. Toque no produto e peça o preço no WhatsApp — resposta rápida da nossa
             equipe.
@@ -362,7 +362,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
               <div className="relative aspect-[3/2] overflow-hidden bg-[#0d140d]">
                 <Image
                   src={p.img}
-                  alt={`${p.name} — peptídeo em frasco`}
+                  alt={`${p.name} — produto em frasco`}
                   width={1080}
                   height={720}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
@@ -424,7 +424,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
             <div className="overflow-hidden rounded-2xl border border-white/10">
               <Image
                 src="/br-landing/products/peptide-4.jpg"
-                alt="Amostra de peptídeo — 1 frasco para teste"
+                alt="Amostra de produto — 1 frasco para teste"
                 width={1080}
                 height={720}
                 className="h-full w-full object-cover"
@@ -466,7 +466,7 @@ export default function BrLanding({ initialNumber, tracker = 'google' }: BrLandi
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[#d4af37] text-[#0b0f0a]">
               <FlaskConical className="h-4 w-4" />
             </span>
-            <span className="text-sm font-black uppercase">Peptídica Brasil</span>
+            <span className="text-sm font-black uppercase">NutriBrasil</span>
           </div>
           <p className="max-w-md text-center text-xs leading-relaxed text-white/40 md:text-left">
             Aviso: este site apresenta informações gerais sobre categorias de produtos. Os produtos mostrados são apenas
