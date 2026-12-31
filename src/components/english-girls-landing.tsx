@@ -8,7 +8,33 @@ const TIKTOK_PIXEL_ID = 'DBLC7BRC77UFMFQA82O0';
 
 const HEART_EMOJIS = ['💕', '💖', '💗', '💓', '💘', '♥️'];
 
-export default function EnglishGirlsLanding({ downloadUrl }: { downloadUrl: string }) {
+const COPY = {
+  en: {
+    title: 'Real Girls, Real Interaction',
+    subtitle: 'Over 10,000 girls online waiting for your call',
+    online: 'girls online now',
+    download: 'Download App',
+    footer: 'Free Download · 18+ Only',
+  },
+  de: {
+    title: 'Echte Girls, Echte Interaktion',
+    subtitle: 'Über 10.000 Mädchen online und warten auf deinen Anruf',
+    online: 'Mädchen jetzt online',
+    download: 'App herunterladen',
+    footer: 'Kostenloser Download · Nur für 18+',
+  },
+} as const;
+
+type CopyKey = keyof typeof COPY;
+
+export default function EnglishGirlsLanding({
+  downloadUrl,
+  lang = 'en',
+}: {
+  downloadUrl: string;
+  lang?: CopyKey;
+}) {
+  const copy = COPY[lang];
   const heartsRef = useRef<HTMLDivElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
   const downloadedRef = useRef(false);
@@ -272,12 +298,12 @@ export default function EnglishGirlsLanding({ downloadUrl }: { downloadUrl: stri
           <img src="/girl-4.jpeg" alt="Girl 4" />
         </div>
         <h1 className="title">
-          Real Girls, Real Interaction
-          <span>Over 10,000 girls online waiting for your call</span>
+          {copy.title}
+          <span>{copy.subtitle}</span>
         </h1>
         <div className="online-count">
           <span className="online-dot" />
-          <span ref={numRef}>10,247</span> girls online now
+          <span ref={numRef}>10,247</span> {copy.online}
         </div>
         <a href={downloadUrl} className="download-btn" onClick={trackLead}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -285,9 +311,9 @@ export default function EnglishGirlsLanding({ downloadUrl }: { downloadUrl: stri
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Download App
+          {copy.download}
         </a>
-        <p className="footer-text">Free Download · 18+ Only</p>
+        <p className="footer-text">{copy.footer}</p>
       </div>
     </>
   );

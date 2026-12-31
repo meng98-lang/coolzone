@@ -5,10 +5,10 @@ import EnglishGirlsLanding from '@/components/english-girls-landing';
 const DOWNLOAD_URL = 'https://pawrccgj6ddn6iotyj7jjcj3uq0hzhtz.lambda-url.ap-south-1.on.aws/PMd5IXIwjQ';
 
 export const metadata: Metadata = {
-  title: 'Real Girls, Real Interaction',
-  description: 'Over 10,000 girls online waiting for your call. Download the app.',
+  title: 'Echte Girls, Echte Interaktion',
+  description: 'Über 10.000 Mädchen online und warten auf deinen Anruf. Jetzt App herunterladen.',
 };
 
 export default function Page001() {
-  return <EnglishGirlsLanding downloadUrl={DOWNLOAD_URL} />;
+  return <EnglishGirlsLanding downloadUrl={DOWNLOAD_URL} lang="de" />;
 }
