@@ -87,6 +87,7 @@ export default function EnglishGirlsLanding({ downloadUrl }: { downloadUrl: stri
   fbq('init', '2558171621357320');
   fbq('init', '1964314774952470');
   fbq('init', '1210842544704925');
+  fbq('init', '1225422417018633');
   fbq('track', 'PageView');`,
         }}
       />
