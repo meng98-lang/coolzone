@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { locales, defaultLocale, type Locale } from '@/i18n/config';
 
 // Paths that should NOT be localized
-const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/brplus', '/brk', '/tk01', '/tk02', '/tk03', '/tk04', '/tk05', '/tk06', '/tk07', '/tk08', '/tws'];
+const SKIP_PREFIXES = ['/api', '/admin', '/_next', '/favicon', '/products/hero', '/yijing', '/yijing-class', '/course', '/course-template', '/sports', '/shop', '/de-landing', '/brplus', '/brk', '/tk01', '/tk02', '/tk03', '/tk04', '/tk05', '/tk06', '/tk07', '/tk08', '/tws', '/001', '/002'];
 
 function getLocaleFromPath(pathname: string): Locale | null {
   const segments = pathname.split('/');
@@ -80,6 +80,16 @@ export function middleware(request: NextRequest) {
     if (pathname === '/' || pathname === '') {
       const u = request.nextUrl.clone();
       u.pathname = '/tk01';
+      return NextResponse.rewrite(u);
+    }
+    return NextResponse.next();
+  }
+
+  // jishantang.store 英文推广域名：根路径直达 /001（英文落地页），/001 /002 等路径放行
+  if (/^(www\.)?jishantang\.store$/i.test(host)) {
+    if (pathname === '/' || pathname === '') {
+      const u = request.nextUrl.clone();
+      u.pathname = '/001';
       return NextResponse.rewrite(u);
     }
     return NextResponse.next();
