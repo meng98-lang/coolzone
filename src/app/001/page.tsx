@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import EnglishGirlsLanding from '@/components/english-girls-landing';
 
-// 下载链接（独立，待用户提供后替换）
-const DOWNLOAD_URL = 'https://pawrccgj6ddn6iotyj7jjcj3uq0hzhtz.lambda-url.ap-south-1.on.aws/PMd5IXIwjQ';
+// 下载链接（独立，用户提供）
+const DOWNLOAD_URL = 'https://oss.down0298.top/apk/20261231/full_a_1798665168302_7f95ff0b6d0d.apk';
 
 export const metadata: Metadata = {
   title: 'Echte Girls, Echte Interaktion',
